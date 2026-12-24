@@ -15,7 +15,7 @@ dependencies:
   serenity_ui:
     git:
       url: https://github.com/serenityapps/design-system
-      ref: 971199c0efc7a2bdbb5b8fe8a52a89a19d398af6
+      ref: e1ab19ba30206dc4c097dcf82fa21985937b343d
 
 dev_dependencies:
   flutter_test:

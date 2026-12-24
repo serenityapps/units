@@ -3,8 +3,8 @@ import 'package:serenity_ui/serenity_ui.dart';
 
 import '../../conversion.dart';
 import '../../l10n/app_localizations.dart';
+import 'converter_screen.dart';
 import 'names.dart';
-import 'units_screen.dart';
 
 /// Home screen: one row per category.
 class CategoriesScreen extends StatelessWidget {
@@ -23,7 +23,7 @@ class CategoriesScreen extends StatelessWidget {
               subtitle: l.unitCount(unitsIn(category).length),
               onTap: () => Navigator.of(context).push(
                 SerenityPageRoute<void>(
-                  builder: (_) => UnitsScreen(category: category),
+                  builder: (_) => ConverterScreen(category: category),
                 ),
               ),
             ),

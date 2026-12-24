@@ -140,11 +140,11 @@ packages:
     dependency: "direct main"
     description:
       path: "."
-      ref: "971199c0efc7a2bdbb5b8fe8a52a89a19d398af6"
-      resolved-ref: "971199c0efc7a2bdbb5b8fe8a52a89a19d398af6"
+      ref: e1ab19ba30206dc4c097dcf82fa21985937b343d
+      resolved-ref: e1ab19ba30206dc4c097dcf82fa21985937b343d
       url: "https://github.com/serenityapps/design-system"
     source: git
-    version: "0.1.1"
+    version: "0.2.0"
   sky_engine:
     dependency: transitive
     description: flutter
