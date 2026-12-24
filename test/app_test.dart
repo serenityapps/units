@@ -1,0 +1,9 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:units/main.dart';
+
+void main() {
+  testWidgets('app starts and shows its name', (tester) async {
+    await tester.pumpWidget(const UnitsApp());
+    expect(find.text('Units'), findsOneWidget);
+  });
+}
