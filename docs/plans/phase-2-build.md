@@ -1,6 +1,8 @@
 # Phase 2: Build
-- [ ] Generate android/ and ios/ with `flutter create --org org.serenityapps --platforms android,ios .`
-- [ ] Adopt serenityapps/design-system v0.1
+- [x] Generate android/ and ios/ with `flutter create --org org.serenityapps --platforms android,ios .`
+- [x] Adopt serenityapps/design-system v0.1
+- [x] Category list and per-category unit list, translated (en, pt, es)
+- [ ] Numeric text field in design-system v0.2
 - [ ] Converter screen (value input, from/to pickers, swap, copy)
 - [ ] Unit search
 - [ ] Favorites (stored on device)

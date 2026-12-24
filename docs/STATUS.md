@@ -1,15 +1,12 @@
 # Status
 
-Last update: 2026-12-24 (nightly run)
+Last update: 2026-12-24
 
 ## Done
-- PRODUCT.md and phase plans.
-- Conversion engine (8 categories) with round-trip tests.
-- CI: format, analyze, test on every PR.
+- Phase 1: PRODUCT.md, phase plans, conversion engine (8 categories, 60 units) with tests.
+- Phase 2 (part): Android and iOS projects, serenity_ui, category and unit list screens, translations en/pt/es, CI with Android and iOS builds.
 
 ## Next
-- Phase 1: competitor teardown, screen list, store keywords.
-- Phase 0 (org base) continues in design-system, app-core and app-template.
-
-## Blocked
-- None in this repo.
+- design-system v0.2: numeric text field.
+- Converter screen (value, from/to, swap, copy).
+- Phase 1 leftovers: competitor teardown, screen list, store keywords.

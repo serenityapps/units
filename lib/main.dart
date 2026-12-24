@@ -1,25 +1,29 @@
 import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:serenity_ui/serenity_ui.dart';
+
+import 'l10n/app_localizations.dart';
+import 'src/ui/categories_screen.dart';
 
 void main() => runApp(const UnitsApp());
 
-/// Placeholder shell until the serenityapps design system is adopted.
 class UnitsApp extends StatelessWidget {
-  const UnitsApp({super.key});
+  const UnitsApp({super.key, this.locale});
+
+  /// Forces a locale (tests); null follows the device.
+  final Locale? locale;
 
   @override
   Widget build(BuildContext context) {
-    return WidgetsApp(
+    return SerenityApp(
       title: 'Units',
-      color: const Color(0xFF3B6E8F),
-      builder: (context, _) => const ColoredBox(
-        color: Color(0xFFFFFFFF),
-        child: Center(
-          child: Text(
-            'Units',
-            style: TextStyle(fontSize: 24, color: Color(0xFF1B1F23)),
-          ),
-        ),
-      ),
+      locale: locale,
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ],
+      supportedLocales: AppLocalizations.supportedLocales,
+      home: const CategoriesScreen(),
     );
   }
 }
