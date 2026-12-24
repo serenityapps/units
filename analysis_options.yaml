@@ -8,6 +8,9 @@ analyzer:
     missing_return: error
   exclude:
     - build/**
+    - android/**
+    - ios/**
+    - lib/l10n/**
 
 linter:
   rules:
