@@ -77,5 +77,14 @@
   "unit_terabyte": "Terabyte",
   "unit_kibibyte": "Kibibyte",
   "unit_mebibyte": "Mebibyte",
-  "unit_gibibyte": "Gibibyte"
+  "unit_gibibyte": "Gibibyte",
+  "valueLabel": "Value",
+  "fromLabel": "From",
+  "toLabel": "To",
+  "swapUnits": "Swap units",
+  "copyResult": "Copy result",
+  "copied": "Copied",
+  "invalidNumber": "Enter a number",
+  "chooseUnit": "Choose a unit",
+  "resultLabel": "Result"
 }

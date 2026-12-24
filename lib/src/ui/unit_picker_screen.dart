@@ -5,9 +5,9 @@ import '../../conversion.dart';
 import '../../l10n/app_localizations.dart';
 import 'names.dart';
 
-/// Lists the units of one category. The converter lands here next.
-class UnitsScreen extends StatelessWidget {
-  const UnitsScreen({super.key, required this.category});
+/// Lists a category's units; tapping one returns it to the caller.
+class UnitPickerScreen extends StatelessWidget {
+  const UnitPickerScreen({super.key, required this.category});
 
   final UnitCategory category;
 
@@ -16,7 +16,7 @@ class UnitsScreen extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final theme = SerenityTheme.of(context);
     return SerenityScaffold(
-      title: categoryName(l, category),
+      title: l.chooseUnit,
       body: ListView(
         children: [
           for (final unit in unitsIn(category))
@@ -28,6 +28,7 @@ class UnitsScreen extends StatelessWidget {
                   color: theme.colors.onSurfaceMuted,
                 ),
               ),
+              onTap: () => Navigator.of(context).pop(unit),
             ),
         ],
       ),
