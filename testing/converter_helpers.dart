@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:serenity_test/serenity_test.dart';
 import 'package:serenity_ui/serenity_ui.dart';
 import 'package:units/app.dart';
 import 'package:units/ui/converter/widgets/choice_button.dart';
@@ -52,4 +53,29 @@ Finder listScrollable() => find
 String shown(WidgetTester tester) {
   final readout = tester.widget<BigReadout>(find.byType(BigReadout));
   return [readout.text, readout.unit].nonNulls.join(' ');
+}
+
+/// The app as `main` composes it, for serenity_test `launchApp`/`relaunch`.
+///
+/// A relaunch is a new process, which starts detached: relaunch() goes from
+/// paused straight to resumed, which AppLifecycleListener rejects (paused →
+/// resumed isn't a real transition), so the death is marked here until the
+/// kit's relaunch does it.
+ComposeApp composeReal(WidgetTester tester) => (launch) {
+  if (launch.number > 1) {
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.detached);
+  }
+  return app(
+    composeDependencies(
+      stores: launch.stores,
+      clock: launch.clock,
+      clipboard: FakeClipboardService(),
+    ),
+  );
+};
+
+/// serenity_test relaunch, then settles.
+Future<void> relaunchApp(WidgetTester tester) async {
+  await relaunch(tester);
+  await tester.pumpAndSettle();
 }

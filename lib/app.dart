@@ -4,6 +4,8 @@ import 'package:serenity_core/serenity_core.dart';
 import 'package:serenity_ui/serenity_ui.dart';
 
 import 'package:units/data/repositories/converter_state_repository.dart';
+import 'package:units/data/repositories/favorites_repository.dart';
+import 'package:units/data/repositories/recents_repository.dart';
 import 'package:units/data/repositories/unit_catalog_repository.dart';
 import 'package:units/data/repositories/units_settings_repository.dart';
 import 'package:units/data/services/unsaved_key_value_stores.dart';
@@ -23,6 +25,8 @@ class AppDependencies {
     required this.engine,
     required this.converterState,
     required this.settings,
+    required this.favorites,
+    required this.recents,
     required this.clipboard,
     required this.haptics,
     required this.clock,
@@ -32,6 +36,8 @@ class AppDependencies {
   final ConversionEngine engine;
   final ConverterStateRepository converterState;
   final UnitsSettingsRepository settings;
+  final FavoritesRepository favorites;
+  final RecentsRepository recents;
   final ClipboardService clipboard;
   final Haptics haptics;
   final Clock clock;
@@ -55,6 +61,8 @@ AppDependencies composeDependencies({
     engine: const ConversionEngine(),
     converterState: PrefsConverterStateRepository(prefs),
     settings: PrefsUnitsSettingsRepository(prefs),
+    favorites: PrefsFavoritesRepository(prefs),
+    recents: PrefsRecentsRepository(prefs),
     clipboard: clipboard ?? SystemClipboardService(),
     // serenity.yaml `haptics: true`.
     haptics: SystemHaptics(available: true, prefs: prefs),

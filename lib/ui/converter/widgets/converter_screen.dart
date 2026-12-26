@@ -11,6 +11,7 @@ import 'package:units/l10n/app_localizations.dart';
 import 'package:units/routing/routes.dart';
 import 'package:units/ui/converter/view_models/converter_view_model.dart';
 import 'package:units/ui/converter/widgets/category_sheet.dart';
+import 'package:units/ui/converter/widgets/chips_row.dart';
 import 'package:units/ui/converter/widgets/choice_button.dart';
 import 'package:units/ui/converter/widgets/result_readout.dart';
 import 'package:units/ui/core/unit_labels.dart';
@@ -31,6 +32,8 @@ class ConverterScreen extends StatelessWidget {
           engine: deps.engine,
           stateRepository: deps.converterState,
           settings: deps.settings,
+          favorites: deps.favorites,
+          recents: deps.recents,
           clipboard: deps.clipboard,
           haptics: deps.haptics,
           clock: deps.clock,
@@ -163,13 +166,38 @@ class _ConverterViewState extends State<ConverterView> {
     );
   }
 
-  void _toast(String message) {
+  void _toast(String message, {VoidCallback? undo}) {
     final l = AppLocalizations.of(context);
     SerenityToast.show(
       context,
       message: message,
       closeLabel: l.close,
+      actionLabel: undo == null ? null : l.undo,
+      onAction: undo,
+      announcement: undo == null ? null : l.undoAvailable(message),
       clock: AppScope.of<AppDependencies>(context).clock,
+    );
+  }
+
+  Future<void> _toggleFavorite() async {
+    await _vm.toggleFavorite.execute();
+    if (mounted && _vm.toggleFavorite.error) {
+      _toast(AppLocalizations.of(context).favoritesNotSaved);
+    }
+  }
+
+  /// Removes a favorite chip, with Undo (F6).
+  Future<void> _removeFavorite(PairChip chip) async {
+    final (before, result) = await _vm.removeFavorite(chip.pair);
+    if (!mounted) return;
+    final l = AppLocalizations.of(context);
+    if (result is Error<void>) {
+      _toast(l.favoritesNotSaved);
+      return;
+    }
+    _toast(
+      l.favoriteRemoved(l.pairChip(chip.from.symbol, chip.to.symbol)),
+      undo: () => unawaited(_vm.restoreFavorites(before)),
     );
   }
 
@@ -202,6 +230,14 @@ class _ConverterViewState extends State<ConverterView> {
     return ListView(
       padding: const EdgeInsets.all(SerenitySpacing.m),
       children: [
+        if (_vm.chips.isNotEmpty) ...[
+          ChipsRow(
+            chips: _vm.chips,
+            onTap: _vm.applyPair,
+            onRemove: (c) => unawaited(_removeFavorite(c)),
+          ),
+          const SizedBox(height: SerenitySpacing.s),
+        ],
         ChoiceButton(
           value: categoryName,
           header: true,
@@ -260,6 +296,17 @@ class _ConverterViewState extends State<ConverterView> {
           clock: AppScope.of<AppDependencies>(context).clock,
           onCopy: _copyTapped,
           onCopyFromMenu: _copyFromMenu,
+        ),
+        const SizedBox(height: SerenitySpacing.s),
+        Row(
+          children: [
+            SerenityIconButton(
+              icon: SerenityIcons.star,
+              label: l.favoriteToggle,
+              selected: _vm.isFavorite,
+              onPressed: _toggleFavorite,
+            ),
+          ],
         ),
       ],
     );

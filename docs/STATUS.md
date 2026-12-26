@@ -21,9 +21,10 @@ Last update: 2026-12-26
 - F2 test on serenity_test `launchApp`/`relaunch` (real preferences file, app composed through `composeDependencies` as `main` does).
 - New converter layout (UNT-9): category header + `SerenitySheet`, Swap icon button with announcement, `BigReadout` (announce `always`, settle 500 ms) inside `CopyableValue` (tap → number, ⋮/long press → both forms, toast for menu copies and failures), haptic `success` through core `Haptics`; max width 600 dp; goldens ×4 + tablet + sheet.
 - Search (UNT-10): `UnitSearch` (domain, folded index per locale via `foldForSearch`, ranked exact > prefix > symbol prefix > contains > category), home search field with grouped results and back-clears-search (`PopScope`), `UnitPickerViewModel` + picker with category scope and "Search all categories"; cross-category picks bring the category's default partner.
+- Favorites and recents (UNT-11): `ConversionPair`, `units.v1.favorites`/`units.v1.recents` (pair-list codec, `expectPrefKeyContract`), `units.v1.rememberRecents`; recents recorded when a typed value settles with a result; chips row (`Wrap` ≤ 2 lines by measured label widths, column of 3 at ≥1.5× text, "More (n)" sheet); Undo toasts; recents rows on the interim Settings screen.
 
 ## Next
-- UNT-11 onwards in roadmap `specs/units.md` §10.
+- UNT-12 onwards in roadmap `specs/units.md` §10.
 - Free-text input in the kit's NumberField (PLT-12) so F3 text like "5 km" can be typed.
 - Unit search and favorites.
 - Settings and support notice from app-core v0.2.

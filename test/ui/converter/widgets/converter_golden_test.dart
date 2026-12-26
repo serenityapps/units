@@ -1,8 +1,15 @@
+import 'dart:async';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:serenity_core/serenity_core.dart';
 import 'package:serenity_test/serenity_test.dart';
 import 'package:serenity_ui/serenity_ui.dart';
+import 'package:units/app.dart';
+import 'package:units/data/repositories/favorites_repository.dart';
+import 'package:units/data/repositories/recents_repository.dart';
 import 'package:units/domain/models/category.dart';
+import 'package:units/domain/models/conversion_pair.dart';
 import 'package:units/domain/models/converter_state.dart';
 import 'package:units/domain/models/unit.dart';
 
@@ -20,6 +27,33 @@ FakeConverterStateRepository _saved(String text) =>
         text: text,
       ),
     );
+
+AppDependencies _withChips() {
+  final prefs = Prefs(appKey: 'units', stores: memoryKeyValueStores());
+  final favorites = PrefsFavoritesRepository(prefs);
+  final recents = PrefsRecentsRepository(prefs);
+  ConversionPair p(String a, String b) => ConversionPair(UnitId(a), UnitId(b));
+  unawaited(
+    favorites.replaceAll([
+      p('celsius', 'fahrenheit'),
+      p('psi', 'bar'),
+      p('metre', 'foot'),
+    ]),
+  );
+  unawaited(
+    recents.replaceAll([
+      p('kilogram', 'pound'),
+      p('kilometre', 'mile'),
+      p('litre', 'usGallon'),
+      p('hectare', 'acre'),
+    ]),
+  );
+  return fakeDependencies(
+    converterState: _saved('100'),
+    favorites: favorites,
+    recents: recents,
+  );
+}
 
 void main() {
   testAppGoldens(
@@ -88,5 +122,17 @@ void main() {
     act: (tester) async {
       await tester.tap(find.bySemanticsLabel(RegExp('^To unit: ')));
     },
+  );
+
+  testAppGoldens(
+    'converter: favorites and recents row',
+    file: 'converter_chips',
+    dependencies: _withChips,
+    variants: ValueVariant({
+      GoldenVariant.light,
+      GoldenVariant.dark,
+      GoldenVariant.light2x,
+      GoldenVariant.highContrastDark,
+    }),
   );
 }

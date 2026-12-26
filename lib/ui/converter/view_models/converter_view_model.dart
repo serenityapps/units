@@ -5,12 +5,15 @@ import 'package:serenity_core/serenity_core.dart';
 import 'package:serenity_text/serenity_text.dart';
 
 import 'package:units/data/repositories/converter_state_repository.dart';
+import 'package:units/data/repositories/favorites_repository.dart';
+import 'package:units/data/repositories/recents_repository.dart';
 import 'package:units/data/repositories/unit_catalog_repository.dart';
 import 'package:units/data/repositories/units_settings_repository.dart';
 import 'package:units/domain/conversion/conversion_engine.dart';
 import 'package:units/domain/conversion/unit_input_splitter.dart';
 import 'package:units/domain/conversion/unit_search.dart';
 import 'package:units/domain/models/category.dart';
+import 'package:units/domain/models/conversion_pair.dart';
 import 'package:units/domain/models/converter_state.dart';
 import 'package:units/domain/models/unit.dart';
 import 'package:units/domain/models/unit_labels.dart';
@@ -85,6 +88,29 @@ final class ReadAsIgnoring extends InputHint {
   int get hashCode => Object.hash(number, suffix);
 }
 
+/// A favorite or recent pair with its units, for the chips row (F6, F7).
+@immutable
+final class PairChip {
+  const PairChip({
+    required this.pair,
+    required this.from,
+    required this.to,
+    required this.favorite,
+  });
+
+  final ConversionPair pair;
+  final Unit from;
+  final Unit to;
+  final bool favorite;
+
+  @override
+  bool operator ==(Object other) =>
+      other is PairChip && other.pair == pair && other.favorite == favorite;
+
+  @override
+  int get hashCode => Object.hash(pair, favorite);
+}
+
 /// The converter screen's state and actions (units.md §8.1).
 ///
 /// The view pushes the text field's value in with [setText] and reads
@@ -100,6 +126,8 @@ class ConverterViewModel extends ChangeNotifier {
     required this._engine,
     required this._stateRepository,
     required this._settings,
+    required this._favorites,
+    required this._recents,
     required this._clipboard,
     required this._haptics,
     required this._clock,
@@ -108,6 +136,8 @@ class ConverterViewModel extends ChangeNotifier {
     _parser = LocaleNumberParser(_locale);
     _formatter = SignificantFormatter(_locale);
     _settings.precision.addListener(_onPrecision);
+    _favorites.pairs.addListener(_onPairsChanged);
+    _recents.pairs.addListener(_onPairsChanged);
     _splitter = UnitInputSplitter(_allUnits);
     _state = _restore();
     _from = _unit(_state.from);
@@ -115,6 +145,8 @@ class ConverterViewModel extends ChangeNotifier {
     _recompute();
     copyResult = Command0<void>(() => _copy(_copyText!));
     copyResultWithUnit = Command0<void>(() => _copy(copyTextWithUnit!));
+    toggleFavorite = Command0<void>(_toggleFavorite);
+    _onPairsChanged();
   }
 
   /// How long the state waits after the last change before it is saved.
@@ -128,6 +160,9 @@ class ConverterViewModel extends ChangeNotifier {
   final ConversionEngine _engine;
   final ConverterStateRepository _stateRepository;
   final UnitsSettingsRepository _settings;
+  final FavoritesRepository _favorites;
+  final RecentsRepository _recents;
+  List<PairChip> _chips = const [];
   final ClipboardService _clipboard;
   final Haptics _haptics;
   final Clock _clock;
@@ -160,6 +195,19 @@ class ConverterViewModel extends ChangeNotifier {
 
   /// Copies the result with its unit symbol ("212 °F"), F8's second form.
   late final Command0<void> copyResultWithUnit;
+
+  /// Adds the current pair to favorites, or removes it (F6); an error means
+  /// the change holds for this session only.
+  late final Command0<void> toggleFavorite;
+
+  ConversionPair get pair => ConversionPair(_from.id, _to.id);
+
+  /// Whether the current pair is a favorite (the ☆ toggle).
+  bool get isFavorite => _favorites.pairs.value.contains(pair);
+
+  /// Favorites (in the order added) then recents (newest first, favorites
+  /// left out), each with units the catalog still has.
+  List<PairChip> get chips => _chips;
 
   /// What [copyResult] copies ("212"); null while there is nothing to copy.
   String? get copyText => _copyText;
@@ -203,6 +251,75 @@ class ConverterViewModel extends ChangeNotifier {
     _formatter = SignificantFormatter(locale);
     _recompute();
     notifyListeners();
+  }
+
+  void _onPairsChanged() {
+    final favorites = _favorites.pairs.value;
+    PairChip? chip(ConversionPair p, {required bool favorite}) {
+      final from = _catalog.byId(p.from);
+      final to = _catalog.byId(p.to);
+      if (from case Ok(value: final f) when to is Ok<Unit>) {
+        if (f.category == to.value.category) {
+          return PairChip(pair: p, from: f, to: to.value, favorite: favorite);
+        }
+      }
+      Log.warn('A saved pair names unknown units; left out');
+      return null;
+    }
+
+    _chips = List.unmodifiable([
+      for (final p in favorites) ?chip(p, favorite: true),
+      for (final p in _recents.pairs.value)
+        if (!favorites.contains(p)) ?chip(p, favorite: false),
+    ]);
+    notifyListeners();
+  }
+
+  Future<Result<void>> _toggleFavorite() async {
+    final current = pair;
+    if (isFavorite) return _favorites.remove(current);
+    final added = await _favorites.add(current);
+    // A favorite isn't also a recent.
+    if (_recents.pairs.value.contains(current)) {
+      await _recents.remove(current);
+    }
+    return added;
+  }
+
+  /// Removes a favorite chip (F6); returns the list before, for [restoreFavorites]
+  /// (the view's Undo).
+  Future<(List<ConversionPair>, Result<void>)> removeFavorite(
+    ConversionPair pair,
+  ) async {
+    final before = _favorites.pairs.value;
+    return (before, await _favorites.remove(pair));
+  }
+
+  Future<Result<void>> restoreFavorites(List<ConversionPair> pairs) =>
+      _favorites.replaceAll(pairs);
+
+  /// A chip was tapped: its pair (and category) become current; the typed
+  /// value stays.
+  void applyPair(PairChip chip) => _update(
+    _state.copyWith(
+      category: chip.from.category,
+      from: chip.from.id,
+      to: chip.to.id,
+    ),
+  );
+
+  /// Records the current pair as a recent once a typed value settles with a
+  /// result (F7), unless recents are off or the pair is a favorite.
+  void _recordRecent() {
+    if (_result is! ResultValue || !_settings.rememberRecents.value) return;
+    if (isFavorite) return;
+    unawaited(_saveRecent(pair));
+  }
+
+  Future<void> _saveRecent(ConversionPair pair) async {
+    if (await _recents.record(pair) case Error(:final error)) {
+      Log.warn('A recent pair could not be saved', error);
+    }
   }
 
   /// The precision setting changed (F11): reformat the visible result.
@@ -327,6 +444,11 @@ class ConverterViewModel extends ChangeNotifier {
     _settleTimer = null;
     final split = _splitter.split(_state.text, _parser, _state.category);
     if (split is! SplitNumber) return;
+    _settleSplit(split);
+    _recordRecent();
+  }
+
+  void _settleSplit(SplitNumber split) {
     final unit = split.unit;
     if (unit != null) {
       final ConverterState next;
@@ -472,6 +594,9 @@ class ConverterViewModel extends ChangeNotifier {
     _settings.precision.removeListener(_onPrecision);
     copyResult.dispose();
     copyResultWithUnit.dispose();
+    toggleFavorite.dispose();
+    _favorites.pairs.removeListener(_onPairsChanged);
+    _recents.pairs.removeListener(_onPairsChanged);
     _autoSwitch.dispose();
     super.dispose();
   }

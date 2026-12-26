@@ -198,5 +198,21 @@
   "searchInCategory": "Buscar em {category}",
   "searchAllCategories": "Buscar em todas as categorias",
   "fromUnitTitle": "Converter de",
-  "toUnitTitle": "Converter para"
+  "toUnitTitle": "Converter para",
+  "favoriteToggle": "Favorito",
+  "pairChip": "{from} → {to}",
+  "chipsLabel": "Favoritos e recentes",
+  "moreChips": "Mais ({count})",
+  "favoriteOptions": "Opções do favorito",
+  "removeFavorite": "Remover",
+  "favoriteRemoved": "{pair} removido",
+  "undo": "Desfazer",
+  "undoAvailable": "{message}. Desfazer disponível",
+  "favoritesNotSaved": "Não foi possível salvar os favoritos; a alteração vale até fechar o app.",
+  "favoritesTitle": "Favoritos",
+  "recentsTitle": "Recentes",
+  "conversionSection": "Conversão",
+  "rememberRecents": "Lembrar conversões recentes",
+  "clearRecents": "Limpar recentes",
+  "recentsCleared": "Recentes apagados"
 }

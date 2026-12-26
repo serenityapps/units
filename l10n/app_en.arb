@@ -901,5 +901,96 @@
   "toUnitTitle": "Convert to",
   "@toUnitTitle": {
     "description": "Title of the unit list opened from the unit converted to."
+  },
+  "favoriteToggle": "Favorite",
+  "@favoriteToggle": {
+    "description": "Label of the ☆ toggle that adds the current pair to favorites or removes it (screen readers also say on/off)."
+  },
+  "pairChip": "{from} → {to}",
+  "@pairChip": {
+    "description": "A pair of unit symbols on a favorite or recent chip, e.g. \"psi → bar\". Keep the arrow pointing from the first to the second.",
+    "placeholders": {
+      "from": {
+        "type": "String",
+        "example": "psi"
+      },
+      "to": {
+        "type": "String",
+        "example": "bar"
+      }
+    }
+  },
+  "chipsLabel": "Favorites and recents",
+  "@chipsLabel": {
+    "description": "Screen reader label of the row of favorite and recent pairs; also the title of the sheet listing them all."
+  },
+  "moreChips": "More ({count})",
+  "@moreChips": {
+    "description": "Chip that opens the list of favorites and recents that did not fit in the row. {count} is how many are hidden.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "favoriteOptions": "Favorite options",
+  "@favoriteOptions": {
+    "description": "Label of the ⋮ button on a favorite chip that opens its menu (also its long-press action)."
+  },
+  "removeFavorite": "Remove",
+  "@removeFavorite": {
+    "description": "Menu entry on a favorite chip that removes it from favorites."
+  },
+  "favoriteRemoved": "Removed {pair}",
+  "@favoriteRemoved": {
+    "description": "Message after a favorite was removed, shown with Undo. {pair} is e.g. \"psi → bar\".",
+    "placeholders": {
+      "pair": {
+        "type": "String",
+        "example": "psi → bar"
+      }
+    }
+  },
+  "undo": "Undo",
+  "@undo": {
+    "description": "Button on a message that reverses what was just done."
+  },
+  "undoAvailable": "{message}. Undo available",
+  "@undoAvailable": {
+    "description": "What screen readers hear when a message with Undo appears. {message} is the message, e.g. \"Removed psi → bar\".",
+    "placeholders": {
+      "message": {
+        "type": "String",
+        "example": "Removed psi → bar"
+      }
+    }
+  },
+  "favoritesNotSaved": "Couldn't save favorites; the change lasts until the app closes.",
+  "@favoritesNotSaved": {
+    "description": "Message when favorites could not be written to storage."
+  },
+  "favoritesTitle": "Favorites",
+  "@favoritesTitle": {
+    "description": "Heading of the favorites in the sheet listing all favorites and recents."
+  },
+  "recentsTitle": "Recent",
+  "@recentsTitle": {
+    "description": "Heading of the recent pairs in the sheet listing all favorites and recents."
+  },
+  "conversionSection": "Conversion",
+  "@conversionSection": {
+    "description": "Heading of units' own settings section (precision, recents)."
+  },
+  "rememberRecents": "Remember recent conversions",
+  "@rememberRecents": {
+    "description": "Settings switch: when on, recent pairs are kept and shown on the converter."
+  },
+  "clearRecents": "Clear recents",
+  "@clearRecents": {
+    "description": "Settings action that empties the list of recent pairs (with Undo)."
+  },
+  "recentsCleared": "Recents cleared",
+  "@recentsCleared": {
+    "description": "Message after the recent pairs were cleared, shown with Undo."
   }
 }

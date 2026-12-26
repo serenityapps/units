@@ -4,10 +4,13 @@ import 'package:serenity_core/serenity_core.dart';
 import 'package:serenity_core/testing.dart';
 import 'package:serenity_text/serenity_text.dart';
 import 'package:serenity_time/testing.dart';
+import 'package:units/data/repositories/favorites_repository.dart';
+import 'package:units/data/repositories/recents_repository.dart';
 import 'package:units/data/repositories/unit_catalog_repository.dart';
 import 'package:units/data/repositories/units_settings_repository.dart';
 import 'package:units/domain/conversion/conversion_engine.dart';
 import 'package:units/domain/models/category.dart';
+import 'package:units/domain/models/conversion_pair.dart';
 import 'package:units/domain/models/converter_state.dart';
 import 'package:units/domain/models/unit.dart';
 import 'package:units/domain/models/unit_converter.dart';
@@ -23,6 +26,8 @@ void main() {
   late FakeClipboardService clipboard;
   late FakeHaptics haptics;
   late InMemoryUnitsSettingsRepository settings;
+  late PrefsFavoritesRepository favorites;
+  late PrefsRecentsRepository recents;
   final catalog = ConstUnitCatalogRepository();
 
   Unit unit(String id) => (catalog.byId(UnitId(id)) as Ok<Unit>).value;
@@ -38,6 +43,8 @@ void main() {
       engine: const ConversionEngine(),
       stateRepository: repo,
       settings: settings,
+      favorites: favorites,
+      recents: recents,
       clipboard: clipboard,
       haptics: haptics,
       clock: clock,
@@ -51,6 +58,9 @@ void main() {
     clipboard = FakeClipboardService();
     haptics = FakeHaptics();
     settings = InMemoryUnitsSettingsRepository();
+    final prefs = Prefs(appKey: 'units', stores: memoryKeyValueStores());
+    favorites = PrefsFavoritesRepository(prefs);
+    recents = PrefsRecentsRepository(prefs);
   });
 
   test('with nothing saved: first category, its first two units, "1"', () {
@@ -535,6 +545,152 @@ void main() {
       expect(vm.to, unit('gram'));
       expect(vm.from.category, UnitCategory.mass);
       expect(vm.from, isNot(unit('gram')));
+    });
+  });
+
+  group('F6, F7: favorites and recents', () {
+    ConversionPair pairOf(String a, String b) =>
+        ConversionPair(UnitId(a), UnitId(b));
+
+    Future<void> convert(ConverterViewModel vm, String text) async {
+      vm.setText(text);
+      clock.elapse(ConverterViewModel.settleDelay);
+      await Future<void>.delayed(Duration.zero);
+    }
+
+    test('☆ adds the current pair, again removes it', () async {
+      final vm = make();
+      expect(vm.isFavorite, isFalse);
+      await vm.toggleFavorite.execute();
+      expect(vm.isFavorite, isTrue);
+      expect(vm.chips.single.pair, pairOf('metre', 'kilometre'));
+      expect(vm.chips.single.favorite, isTrue);
+      await vm.toggleFavorite.execute();
+      expect(vm.isFavorite, isFalse);
+      expect(vm.chips, isEmpty);
+    });
+
+    test('a settled typed value records the pair as a recent', () async {
+      final vm = make();
+      await convert(vm, '5');
+      vm.pickTo(unit('foot'));
+      await convert(vm, '6');
+      vm.setCategory(UnitCategory.mass);
+      await convert(vm, '7');
+      expect(vm.chips.map((c) => c.pair), [
+        pairOf('kilogram', 'gram'),
+        pairOf('metre', 'foot'),
+        pairOf('metre', 'kilometre'),
+      ]);
+      expect(vm.chips.every((c) => !c.favorite), isTrue);
+    });
+
+    test(
+      'no recent for an invalid value, with recents off, or a favorite',
+      () async {
+        final vm = make();
+        await convert(vm, 'x');
+        expect(vm.chips, isEmpty);
+        await settings.setRememberRecents(false);
+        await convert(vm, '2');
+        expect(vm.chips, isEmpty);
+        await settings.setRememberRecents(true);
+        await vm.toggleFavorite.execute();
+        await convert(vm, '3');
+        expect(vm.chips.map((c) => c.favorite), [true]);
+      },
+    );
+
+    test('favoriting a recent moves it out of recents', () async {
+      final vm = make();
+      await convert(vm, '5');
+      expect(vm.chips.single.favorite, isFalse);
+      await vm.toggleFavorite.execute();
+      expect(vm.chips.single.favorite, isTrue);
+      expect(recents.pairs.value, isEmpty);
+    });
+
+    test('remove returns the list before; restore puts it back', () async {
+      final vm = make();
+      await favorites.replaceAll([
+        pairOf('psi', 'bar'),
+        pairOf('metre', 'foot'),
+      ]);
+      final chip = vm.chips.first;
+      final (before, result) = await vm.removeFavorite(chip.pair);
+      expect(result, isA<Ok<void>>());
+      expect(vm.chips.map((c) => c.pair), [pairOf('metre', 'foot')]);
+      await vm.restoreFavorites(before);
+      expect(vm.chips.map((c) => c.pair), [
+        pairOf('psi', 'bar'),
+        pairOf('metre', 'foot'),
+      ]);
+    });
+
+    test('a chip applies its pair and category, keeping the value', () async {
+      final vm = make()..setText('2');
+      await favorites.add(pairOf('psi', 'bar'));
+      vm.applyPair(vm.chips.single);
+      expect(vm.category, UnitCategory.pressure);
+      expect(vm.from, unit('psi'));
+      expect(vm.to, unit('bar'));
+      expect(vm.text, '2');
+    });
+
+    test('saved pairs with unknown or mismatched units are left out', () async {
+      await favorites.replaceAll([
+        pairOf('nope', 'bar'),
+        pairOf('psi', 'metre'),
+        pairOf('psi', 'nope'),
+        pairOf('psi', 'bar'),
+      ]);
+      final vm = make();
+      expect(vm.chips.map((c) => c.pair), [pairOf('psi', 'bar')]);
+    });
+
+    test('a failed recent write is logged, not fatal', () async {
+      final store = MemoryKeyValueStore()..writeError = Exception('full');
+      recents = PrefsRecentsRepository(
+        Prefs(
+          appKey: 'units',
+          stores: KeyValueStores(
+            backedUp: store,
+            deviceLocal: MemoryKeyValueStore(),
+            session: MemoryKeyValueStore(),
+          ),
+        ),
+      );
+      final vm = make();
+      await convert(vm, '5');
+      expect(vm.chips.single.pair, pairOf('metre', 'kilometre'));
+    });
+
+    test('chips compare by pair and kind', () {
+      final a = PairChip(
+        pair: pairOf('psi', 'bar'),
+        from: unit('psi'),
+        to: unit('bar'),
+        favorite: true,
+      );
+      final b = PairChip(
+        pair: pairOf('psi', 'bar'),
+        from: unit('psi'),
+        to: unit('bar'),
+        favorite: true,
+      );
+      expect(a, b);
+      expect(a.hashCode, b.hashCode);
+      expect(
+        a,
+        isNot(
+          PairChip(
+            pair: pairOf('psi', 'bar'),
+            from: unit('psi'),
+            to: unit('bar'),
+            favorite: false,
+          ),
+        ),
+      );
     });
   });
 

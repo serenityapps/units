@@ -2,7 +2,6 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:serenity_test/serenity_test.dart';
 import 'package:serenity_ui/serenity_ui.dart';
-import 'package:units/app.dart';
 
 import '../../../../testing/converter_helpers.dart';
 import '../../../../testing/fakes/app_dependencies.dart';
@@ -327,35 +326,13 @@ void main() {
   group('F2: opens on the last conversion', () {
     // A real kill and restart (serenity_test relaunch): the app is composed
     // as main.dart does, over preferences re-opened from the same file.
-    ComposeApp compose(WidgetTester tester) => (launch) {
-      // The old process died: a new engine starts detached. relaunch() goes
-      // from paused straight to resumed, which AppLifecycleListener rejects
-      // (paused → resumed isn't a real transition), so the death is marked
-      // here until the kit's relaunch does it.
-      if (launch.number > 1) {
-        tester.binding.handleAppLifecycleStateChanged(
-          AppLifecycleState.detached,
-        );
-      }
-      return app(
-        composeDependencies(
-          stores: launch.stores,
-          clock: launch.clock,
-          clipboard: FakeClipboardService(),
-        ),
-      );
-    };
-
     Future<FakeClock> start(WidgetTester tester) async {
-      final launch = await launchApp(tester, compose(tester));
+      final launch = await launchApp(tester, composeReal(tester));
       await tester.pumpAndSettle();
       return launch.clock;
     }
 
-    Future<void> restart(WidgetTester tester) async {
-      await relaunch(tester);
-      await tester.pumpAndSettle();
-    }
+    Future<void> restart(WidgetTester tester) => relaunchApp(tester);
 
     testWidgets('convert 3 ft → m, relaunch: same category, pair, value', (
       tester,
