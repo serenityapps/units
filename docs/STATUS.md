@@ -23,9 +23,10 @@ Last update: 2026-12-26
 - Search (UNT-10): `UnitSearch` (domain, folded index per locale via `foldForSearch`, ranked exact > prefix > symbol prefix > contains > category), home search field with grouped results and back-clears-search (`PopScope`), `UnitPickerViewModel` + picker with category scope and "Search all categories"; cross-category picks bring the category's default partner.
 - Favorites and recents (UNT-11): `ConversionPair`, `units.v1.favorites`/`units.v1.recents` (pair-list codec, `expectPrefKeyContract`), `units.v1.rememberRecents`; recents recorded when a typed value settles with a result; chips row (`Wrap` ≤ 2 lines by measured label widths, column of 3 at ≥1.5× text, "More (n)" sheet); Undo toasts; recents rows on the interim Settings screen.
 - All units and mixed results (UNT-12): `MixedUnitFormatter` (domain, carry at 1 decimal, shown from 1 ft/lb), `MixedResult`/`AllUnitsRow` in the view model, `all_units_sheet.dart` (no own VM; copy + Use; "Enter a number first" state).
+- Regional defaults (UNT-13): `RegionSource` (platform locale; `FakeRegionSource` in tests), `RegionalDefaults` maps serenity_text `RegionDefaults` systems (metric / US / UK) to a pair per category; partner of a unit = default to (or default from when it is the default to); number locale = device locale when its language matches the app's.
 
 ## Next
-- UNT-13 onwards in roadmap `specs/units.md` §10.
+- UNT-14 (core Settings shell, F14, F17), UNT-15 (supporter) after PLT-13; UNT-16 goldens; then UNT-17 onwards in roadmap `specs/units.md` §10.
 - Free-text input in the kit's NumberField (PLT-12) so F3 text like "5 km" can be typed.
 - Unit search and favorites.
 - Settings and support notice from app-core v0.2.

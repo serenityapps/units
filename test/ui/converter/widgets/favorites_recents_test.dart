@@ -116,7 +116,7 @@ void main() {
       await _convert(tester, clock, '6');
       await pick(tester, 'Category', 'Mass');
       await _convert(tester, clock, '7');
-      expect(_chipLabels(tester), ['kg → g', 'm → ft', 'm → km']);
+      expect(_chipLabels(tester), ['kg → lb', 'm → ft', 'm → km']);
     });
 
     testWidgets('Settings: Clear recents, with Undo', (tester) async {

@@ -39,12 +39,23 @@ class ConverterScreen extends StatelessWidget {
           clipboard: deps.clipboard,
           haptics: deps.haptics,
           clock: deps.clock,
-          locale: Localizations.localeOf(context).toLanguageTag(),
+          locale: numberLocale(context, deps.region.localeTag),
+          region: deps.region.region,
         );
       },
       builder: (context, viewModel) => ConverterView(viewModel: viewModel),
     );
   }
+}
+
+/// The locale numbers are read and written in (F3, F13): the device's own
+/// (its decimal mark and grouping) when it speaks the app's language, else
+/// the app's.
+String numberLocale(BuildContext context, String device) {
+  final app = Localizations.localeOf(context);
+  return device.split('-').first == app.languageCode
+      ? device
+      : app.toLanguageTag();
 }
 
 /// The widest the converter's column grows; wider screens centre it (§8.10).
@@ -107,7 +118,12 @@ class _ConverterViewState extends State<ConverterView> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     _vm
-      ..setLocale(Localizations.localeOf(context).toLanguageTag())
+      ..setLocale(
+        numberLocale(
+          context,
+          AppScope.of<AppDependencies>(context).region.localeTag,
+        ),
+      )
       ..setLabels(AppUnitLabels(AppLocalizations.of(context)));
   }
 

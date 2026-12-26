@@ -11,6 +11,7 @@ import 'package:units/data/repositories/unit_catalog_repository.dart';
 import 'package:units/data/repositories/units_settings_repository.dart';
 import 'package:units/domain/conversion/conversion_engine.dart';
 import 'package:units/domain/conversion/mixed_unit_formatter.dart';
+import 'package:units/domain/conversion/regional_defaults.dart';
 import 'package:units/domain/conversion/unit_input_splitter.dart';
 import 'package:units/domain/conversion/unit_search.dart';
 import 'package:units/domain/models/category.dart';
@@ -171,6 +172,7 @@ class ConverterViewModel extends ChangeNotifier {
     required this._haptics,
     required this._clock,
     this._locale = 'en',
+    this._region,
   }) {
     _parser = LocaleNumberParser(_locale);
     _formatter = SignificantFormatter(_locale);
@@ -207,6 +209,9 @@ class ConverterViewModel extends ChangeNotifier {
   final Haptics _haptics;
   final Clock _clock;
   String _locale;
+
+  /// The device's region (F13); null uses the world (metric) defaults.
+  final String? _region;
   late LocaleNumberParser _parser;
   late SignificantFormatter _formatter;
   late UnitInputSplitter _splitter;
@@ -550,10 +555,11 @@ class ConverterViewModel extends ChangeNotifier {
     }
   }
 
-  /// The default to unit when [unit] becomes the from unit of its category.
+  /// The unit to pair with [unit] in its category: the default to unit,
+  /// or the default from unit when [unit] is the default to unit.
   Unit _partnerOf(Unit unit) {
     final (from, to) = _defaultPair(unit.category);
-    return from.id == unit.id ? to : from;
+    return to.id == unit.id ? from : to;
   }
 
   void _update(ConverterState next) {
@@ -664,8 +670,15 @@ class ConverterViewModel extends ChangeNotifier {
     );
   }
 
-  /// The first two units of [category] (regional defaults come in UNT-13).
+  /// The regional default pair of [category] (F13), falling back to its
+  /// first two units if the catalog lacks one of them.
   (Unit, Unit) _defaultPair(UnitCategory category) {
+    final (fromId, toId) = RegionalDefaults.forRegion(category, _region);
+    if ((_catalog.byId(fromId), _catalog.byId(toId))
+        case (Ok(value: final from), Ok(value: final to))
+        when from.category == category && to.category == category) {
+      return (from, to);
+    }
     final units = _catalog.unitsIn(category);
     return (units[0], units.length > 1 ? units[1] : units[0]);
   }

@@ -8,6 +8,7 @@ import 'package:units/data/repositories/favorites_repository.dart';
 import 'package:units/data/repositories/recents_repository.dart';
 import 'package:units/data/repositories/unit_catalog_repository.dart';
 import 'package:units/data/repositories/units_settings_repository.dart';
+import 'package:units/data/services/region_source.dart';
 import 'package:units/data/services/unsaved_key_value_stores.dart';
 import 'package:units/domain/conversion/conversion_engine.dart';
 import 'package:units/l10n/app_localizations.dart';
@@ -29,6 +30,7 @@ class AppDependencies {
     required this.recents,
     required this.clipboard,
     required this.haptics,
+    required this.region,
     required this.clock,
   });
 
@@ -40,6 +42,7 @@ class AppDependencies {
   final RecentsRepository recents;
   final ClipboardService clipboard;
   final Haptics haptics;
+  final RegionSource region;
   final Clock clock;
 }
 
@@ -51,6 +54,7 @@ AppDependencies composeDependencies({
   required KeyValueStores? stores,
   required Clock clock,
   ClipboardService? clipboard,
+  RegionSource? region,
 }) {
   final prefs = Prefs(
     appKey: appKey,
@@ -66,6 +70,7 @@ AppDependencies composeDependencies({
     clipboard: clipboard ?? SystemClipboardService(),
     // serenity.yaml `haptics: true`.
     haptics: SystemHaptics(available: true, prefs: prefs),
+    region: region ?? PlatformRegionSource(),
     clock: clock,
   );
 }

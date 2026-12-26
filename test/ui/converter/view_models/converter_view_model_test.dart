@@ -21,6 +21,13 @@ import 'package:units/ui/core/unit_labels.dart';
 
 import '../../../../testing/fakes/fake_converter_state_repository.dart';
 
+const metreToKilometre = ConverterState(
+  category: UnitCategory.length,
+  from: UnitId('metre'),
+  to: UnitId('kilometre'),
+  text: '1',
+);
+
 void main() {
   late FakeClock clock;
   late FakeConverterStateRepository repo;
@@ -33,12 +40,16 @@ void main() {
 
   Unit unit(String id) => (catalog.byId(UnitId(id)) as Ok<Unit>).value;
 
+  /// Most tests start on metre → kilometre, "1" (the pre-F13 default, kept
+  /// so their numbers stay readable); [fresh] starts with nothing saved.
   ConverterViewModel make({
     ConverterState? saved,
     UnitCatalogRepository? units,
     String locale = 'en',
+    bool fresh = false,
+    String? region,
   }) {
-    repo.stored = saved;
+    repo.stored = fresh ? null : (saved ?? metreToKilometre);
     return ConverterViewModel(
       catalog: units ?? catalog,
       engine: const ConversionEngine(),
@@ -50,6 +61,7 @@ void main() {
       haptics: haptics,
       clock: clock,
       locale: locale,
+      region: region,
     );
   }
 
@@ -64,13 +76,13 @@ void main() {
     recents = PrefsRecentsRepository(prefs);
   });
 
-  test('with nothing saved: first category, its first two units, "1"', () {
-    final vm = make();
+  test('with nothing saved: length, the regional pair, "1"', () {
+    final vm = make(fresh: true);
     expect(vm.category, UnitCategory.length);
     expect(vm.from, unit('metre'));
-    expect(vm.to, unit('kilometre'));
+    expect(vm.to, unit('foot'));
     expect(vm.text, '1');
-    expect(vm.result, const ResultValue('0.001'));
+    expect(vm.result, const ResultValue('3.280839895'));
     expect(vm.inputInvalid, isFalse);
     expect(vm.canCopy, isTrue);
     expect(vm.categories, UnitCategory.values);
@@ -109,7 +121,7 @@ void main() {
     ]) {
       final vm = make(saved: saved);
       expect(vm.from, unit('metre'));
-      expect(vm.to, unit('kilometre'));
+      expect(vm.to, unit('foot'));
       expect(vm.text, '1');
     }
   });
@@ -243,8 +255,8 @@ void main() {
         ..setText('100')
         ..setCategory(UnitCategory.temperature);
       expect(vm.category, UnitCategory.temperature);
-      expect(vm.from, unit('kelvin'));
-      expect(vm.to, unit('celsius'));
+      expect(vm.from, unit('celsius'));
+      expect(vm.to, unit('fahrenheit'));
       expect(vm.text, '100');
       var notified = 0;
       vm
@@ -373,11 +385,11 @@ void main() {
       clock.elapse(settle);
       expect(vm.category, UnitCategory.mass);
       expect(vm.from, unit('kilogram'));
-      expect(vm.to, unit('gram'));
-      expect(vm.result, const ResultValue('2,000'));
-      vm.setText('3 g');
+      expect(vm.to, unit('pound'));
+      expect(vm.result, const ResultValue('4.409245244'));
+      vm.setText('3 lb');
       clock.elapse(settle);
-      expect(vm.from, unit('gram'));
+      expect(vm.from, unit('pound'));
       expect(vm.to, unit('kilogram'));
     });
 
@@ -386,7 +398,7 @@ void main() {
       clock.elapse(settle);
       expect(vm.category, UnitCategory.temperature);
       expect(vm.from, unit('fahrenheit'));
-      expect(vm.to, unit('kelvin'));
+      expect(vm.to, unit('celsius'), reason: 'the default from of °C → °F');
     });
 
     test('the same unit twice notifies autoSwitch twice', () {
@@ -579,7 +591,7 @@ void main() {
       vm.setCategory(UnitCategory.mass);
       await convert(vm, '7');
       expect(vm.chips.map((c) => c.pair), [
-        pairOf('kilogram', 'gram'),
+        pairOf('kilogram', 'pound'),
         pairOf('metre', 'foot'),
         pairOf('metre', 'kilometre'),
       ]);
@@ -766,6 +778,31 @@ void main() {
     });
   });
 
+  group('F13: regional defaults', () {
+    test('US opens on ft → m; BR on m → ft; GB on mi → km', () {
+      expect(make(fresh: true, region: 'US').from, unit('foot'));
+      expect(make(fresh: true, region: 'US').to, unit('metre'));
+      expect(make(fresh: true, region: 'BR').from, unit('metre'));
+      expect(make(fresh: true, region: 'BR').to, unit('foot'));
+      expect(make(fresh: true, region: 'GB').from, unit('mile'));
+    });
+
+    test('a category switch uses the region; the saved state wins', () {
+      final vm = make(fresh: true, region: 'US')
+        ..setCategory(UnitCategory.temperature);
+      expect(vm.from, unit('fahrenheit'));
+      expect(vm.to, unit('celsius'));
+      expect(make(region: 'US').to, unit('kilometre'));
+    });
+
+    test('a catalog without a regional unit falls back to its first two', () {
+      final vm = make(fresh: true, units: _OnlyKelvinAndCelsius(catalog))
+        ..setCategory(UnitCategory.temperature);
+      expect(vm.from, unit('kelvin'));
+      expect(vm.to, unit('celsius'));
+    });
+  });
+
   group('copy', () {
     test('copies the number without the unit', () async {
       final vm = make()..setText('2500');
@@ -815,4 +852,24 @@ void main() {
       expect(vm.copyTextWithUnit, isNull);
     });
   });
+}
+
+/// The real catalog, with only kelvin and Celsius for temperature.
+class _OnlyKelvinAndCelsius implements UnitCatalogRepository {
+  _OnlyKelvinAndCelsius(this._real);
+
+  final UnitCatalogRepository _real;
+
+  @override
+  List<UnitCategory> get categories => _real.categories;
+
+  @override
+  List<Unit> unitsIn(UnitCategory category) => [
+    for (final u in _real.unitsIn(category))
+      if (category != UnitCategory.temperature || u.id.value != 'fahrenheit') u,
+  ];
+
+  @override
+  Result<Unit> byId(UnitId id) =>
+      id.value == 'fahrenheit' ? Result.error(UnknownUnit(id)) : _real.byId(id);
 }

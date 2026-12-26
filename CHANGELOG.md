@@ -18,6 +18,7 @@ All notable changes to this app are recorded here, following
 - Favorites and recents (F6, F7): ☆ keeps the current pair as a chip that survives a restart; typed conversions become recent chips (newest first, up to 6); chips that don't fit two lines collapse into "More (n)". Remove a favorite from its chip menu, with Undo. Settings → "Remember recent conversions" and "Clear recents", both with Undo.
 - "All units" (F9): the value in every unit of the category, each copyable, with "Use" to make it the unit converted to.
 - Feet and inches, pounds and ounces (F10): "5 ft 10.9 in" or "7 lb 4.4 oz" under the result when converting to those units, carried so it never shows "12 in" or "16 oz".
+- Defaults that fit where you are (F13): on first launch in the US the converter opens on ft → m, in the UK on mi → km, elsewhere on m → ft, and every category's default pair follows the same rule. Numbers use the phone's own decimal mark and grouping when it speaks the app's language.
 - The result is read once it settles (not per keystroke), and a "Read result aloud" button appears while a screen reader is on (F16).
 
 ### Fixed
