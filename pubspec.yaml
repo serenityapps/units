@@ -37,6 +37,8 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  integration_test:
+    sdk: flutter
   serenity_tool:
     git:
       url: https://github.com/serenityapps/kit
