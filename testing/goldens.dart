@@ -18,6 +18,7 @@ void testAppGoldens(
   Locale locale = const Locale('en'),
   ValueVariant<GoldenVariant>? variants,
   Future<void> Function(WidgetTester tester)? act,
+  List<LocalizationsDelegate<Object?>>? localizationsDelegates,
 }) {
   final all = variants ?? goldenVariants();
   setUpAll(loadSerenityFonts);
@@ -31,6 +32,7 @@ void testAppGoldens(
           key: goldenBoundaryKey,
           child: UnitsApp(
             locale: locale,
+            localizationsDelegates: localizationsDelegates,
             dependencies: (dependencies ?? fakeDependencies)(),
           ),
         ),

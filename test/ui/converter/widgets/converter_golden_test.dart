@@ -12,11 +12,13 @@ import 'package:units/domain/models/category.dart';
 import 'package:units/domain/models/conversion_pair.dart';
 import 'package:units/domain/models/converter_state.dart';
 import 'package:units/domain/models/unit.dart';
+import 'package:units/ui/converter/widgets/choice_button.dart';
 
 import '../../../../testing/converter_helpers.dart';
 import '../../../../testing/fakes/app_dependencies.dart';
 import '../../../../testing/fakes/fake_converter_state_repository.dart';
 import '../../../../testing/goldens.dart';
+import '../../../../testing/pseudo/pseudo.dart';
 
 /// Opens on 100 °C → °F (F1's example).
 FakeConverterStateRepository _saved(String text) =>
@@ -67,7 +69,6 @@ void main() {
     'converter: invalid input',
     file: 'converter_invalid',
     dependencies: () => fakeDependencies(converterState: _saved('abc')),
-    variants: ValueVariant({GoldenVariant.light}),
   );
 
   testAppGoldens(
@@ -90,7 +91,6 @@ void main() {
   testAppGoldens(
     'converter: search results',
     file: 'converter_search',
-    variants: ValueVariant({GoldenVariant.light, GoldenVariant.light2x}),
     act: (tester) async {
       await tester.enterText(
         find.descendant(
@@ -150,7 +150,6 @@ void main() {
         ),
       ),
     ),
-    variants: ValueVariant({GoldenVariant.light}),
   );
 
   testAppGoldens(
@@ -166,5 +165,39 @@ void main() {
     dependencies: () => fakeDependencies(converterState: _saved('abc')),
     variants: ValueVariant({GoldenVariant.light}),
     act: openAllUnits,
+  );
+
+  testAppGoldens(
+    'settings',
+    file: 'settings',
+    act: (tester) async {
+      await tester.tap(find.bySemanticsLabel('Settings'));
+    },
+  );
+
+  testAppGoldens(
+    'converter: pseudo-locale en-XA (D33)',
+    file: 'converter_pseudo',
+    dependencies: () => fakeDependencies(converterState: _saved('100')),
+    localizationsDelegates: pseudoDelegates(rtl: false),
+    variants: ValueVariant({GoldenVariant.light, GoldenVariant.light2x}),
+  );
+
+  testAppGoldens(
+    'converter: pseudo-RTL ar-XB (D33)',
+    file: 'converter_pseudo_rtl',
+    dependencies: () => fakeDependencies(converterState: _saved('100')),
+    localizationsDelegates: pseudoDelegates(rtl: true),
+    variants: ValueVariant({GoldenVariant.light}),
+  );
+
+  testAppGoldens(
+    'unit picker: pseudo-RTL ar-XB',
+    file: 'unit_picker_pseudo_rtl',
+    localizationsDelegates: pseudoDelegates(rtl: true),
+    variants: ValueVariant({GoldenVariant.light}),
+    act: (tester) async {
+      await tester.tap(find.byType(ChoiceButton).at(2));
+    },
   );
 }

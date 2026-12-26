@@ -100,11 +100,10 @@ class SettingsView extends StatelessWidget {
                     title: label(p),
                     subtitle: p.isAuto ? l.precisionAutoHint : null,
                     trailing: p == viewModel.precision
-                        ? Text(
-                            '✓',
-                            style: theme.typography.body.copyWith(
-                              color: theme.colors.onBackground,
-                            ),
+                        ? Icon(
+                            SerenityIcons.check,
+                            size: SerenityIconSize.m,
+                            color: theme.colors.primary,
                           )
                         : null,
                     onTap: () => viewModel.setPrecision.execute(p),

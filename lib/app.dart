@@ -77,12 +77,20 @@ AppDependencies composeDependencies({
 
 /// The app: localization, theme and the first route.
 class UnitsApp extends StatelessWidget {
-  const UnitsApp({super.key, required this.dependencies, this.locale});
+  const UnitsApp({
+    super.key,
+    required this.dependencies,
+    this.locale,
+    this.localizationsDelegates,
+  });
 
   final AppDependencies dependencies;
 
   /// Forces a locale (tests); null follows the device.
   final Locale? locale;
+
+  /// Replaces the app's delegates (tests: the pseudo-locales, D33).
+  final List<LocalizationsDelegate<Object?>>? localizationsDelegates;
 
   @override
   Widget build(BuildContext context) {
@@ -91,10 +99,12 @@ class UnitsApp extends StatelessWidget {
       child: SerenityApp(
         title: 'Units',
         locale: locale,
-        localizationsDelegates: const [
-          AppLocalizations.delegate,
-          GlobalWidgetsLocalizations.delegate,
-        ],
+        localizationsDelegates:
+            localizationsDelegates ??
+            const [
+              AppLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+            ],
         supportedLocales: AppLocalizations.supportedLocales,
         home: Routes.home(),
       ),
