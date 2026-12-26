@@ -8,6 +8,7 @@ import 'package:serenity_ui/serenity_ui.dart';
 import 'package:units/app.dart';
 import 'package:units/data/repositories/favorites_repository.dart';
 import 'package:units/data/repositories/recents_repository.dart';
+import 'package:units/data/repositories/units_settings_repository.dart';
 import 'package:units/domain/models/category.dart';
 import 'package:units/domain/models/conversion_pair.dart';
 import 'package:units/domain/models/converter_state.dart';
@@ -63,6 +64,16 @@ void main() {
     'converter: normal',
     file: 'converter_normal',
     dependencies: () => fakeDependencies(converterState: _saved('100')),
+  );
+
+  testAppGoldens(
+    'converter: first visit, with the copy tip (F17)',
+    file: 'converter_tip',
+    dependencies: () => fakeDependencies(
+      converterState: _saved('100'),
+      settings: InMemoryUnitsSettingsRepository(),
+    ),
+    variants: ValueVariant({GoldenVariant.light}),
   );
 
   testAppGoldens(

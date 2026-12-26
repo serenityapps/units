@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:serenity_core/serenity_core.dart';
 import 'package:serenity_core/testing.dart';
 import 'package:serenity_time/testing.dart';
@@ -33,6 +34,10 @@ AppDependencies fakeDependencies({
   Haptics? haptics,
   RegionSource? region,
   Clock? clock,
+  AppearanceSettings? appearance,
+  UrlLauncherPort? launcher,
+  SupportActions? supporter,
+  LicenceSources? licences,
 }) => AppDependencies(
   catalog: ConstUnitCatalogRepository(),
   engine: const ConversionEngine(),
@@ -41,7 +46,9 @@ AppDependencies fakeDependencies({
   converterState:
       converterState ??
       (InMemoryConverterStateRepository()..save(metreToKilometre).ignore()),
-  settings: settings ?? InMemoryUnitsSettingsRepository(),
+  // A returning user's: the copy tip (F17) is closed unless a test passes
+  // fresh settings.
+  settings: settings ?? (InMemoryUnitsSettingsRepository()..closeCopyTip()),
   favorites:
       favorites ??
       PrefsFavoritesRepository(
@@ -56,4 +63,21 @@ AppDependencies fakeDependencies({
   haptics: haptics ?? FakeHaptics(),
   region: region ?? FakeRegionSource(),
   clock: clock ?? FakeClock(),
+  appearance:
+      appearance ??
+      AppearanceSettings(
+        Prefs(appKey: 'units', stores: memoryKeyValueStores()),
+      ),
+  launcher: SafeLauncher(port: launcher ?? FakeUrlLauncherPort()),
+  supporter: supporter ?? FakeSupportActions(),
+  licences: licences ?? noLicences,
+);
+
+/// Licences without Flutter's registry or the asset bundle (fast, stable
+/// goldens): one package.
+final noLicences = LicenceSources(
+  packages: () => Stream.value(
+    const LicenseEntryWithLineBreaks(['units'], 'Apache License 2.0'),
+  ),
+  assets: () async => const [],
 );

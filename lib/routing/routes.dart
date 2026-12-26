@@ -24,5 +24,5 @@ abstract final class Routes {
   );
 
   static Route<void> settings() =>
-      SerenityPageRoute<void>(builder: (_) => const SettingsScreen());
+      SerenityPageRoute<void>(builder: (_) => const UnitsSettingsScreen());
 }
