@@ -37,8 +37,6 @@ const localeTag = String.fromEnvironment('SERENITY_LOCALE', defaultValue: 'en');
 /// same run checks every locale.
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
-  var surfaceReady = false;
-
   Widget units(AppDependencies deps) => UnitsApp(
     locale: localeOfTag(localeTag),
     localizationsDelegates: delegatesForTag(localeTag),
@@ -75,10 +73,8 @@ void main() {
   }
 
   Future<void> shot(WidgetTester tester, String name) async {
-    if (Platform.isAndroid && !surfaceReady) {
-      await binding.convertFlutterSurfaceToImage();
-      surfaceReady = true;
-    }
+    // Needed once per test: the binding resets it after each one.
+    if (Platform.isAndroid) await binding.convertFlutterSurfaceToImage();
     await tester.pumpAndSettle();
     await binding.takeScreenshot(name);
   }
@@ -190,33 +186,29 @@ void main() {
       expect(shown(tester), '212 °F');
     });
 
-    testWidgets('F2: 3 ft → m survives a relaunch', (tester) async {
-      final clock = (await launchApp(tester, (launch) {
-        // A relaunch starts detached (serenity_test goes from paused to
-        // resumed, which AppLifecycleListener rejects).
-        if (launch.number > 1) {
-          tester.binding.handleAppLifecycleStateChanged(
-            AppLifecycleState.detached,
-          );
-        }
-        return units(
-          composeDependencies(
-            stores: launch.stores,
-            clock: launch.clock,
-            clipboard: FakeClipboardService(),
-            supporterStore: FakeSupporterStore(),
-            region: FakeRegionSource(),
-          ),
-        );
-      })).clock;
-      await tester.pumpAndSettle();
+    // serenity_test's relaunch() pumps while the app is paused, which a
+    // live binding never renders, so on the emulator the app is rebuilt
+    // over the same stores instead; the widget tests use relaunch().
+    testWidgets('F2: 3 ft → m comes back when the app is rebuilt', (
+      tester,
+    ) async {
+      final stores = memoryKeyValueStores();
+      final clock = FakeClock();
+      AppDependencies compose() => composeDependencies(
+        stores: stores,
+        clock: clock,
+        clipboard: FakeClipboardService(),
+        supporterStore: FakeSupporterStore(),
+        region: FakeRegionSource(),
+      );
+      await start(tester, compose());
       await pickUnit(tester, 1, 'foot');
       await pickUnit(tester, 2, 'metre');
       await type(tester, '3');
       clock.elapse(const Duration(milliseconds: 300));
       await tester.pumpAndSettle();
-      await relaunch(tester);
-      await tester.pumpAndSettle();
+      await tester.pumpWidget(const SizedBox.shrink());
+      await start(tester, compose());
       expect(find.textContaining(name(tester, 'foot')), findsOneWidget);
       expect(tester.widget<EditableText>(valueField).controller.text, '3');
       expect(shown(tester), decimalComma(tester) ? '0,9144 m' : '0.9144 m');
