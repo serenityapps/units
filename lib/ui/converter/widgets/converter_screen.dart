@@ -27,6 +27,7 @@ class ConverterScreen extends StatelessWidget {
           catalog: deps.catalog,
           engine: deps.engine,
           stateRepository: deps.converterState,
+          settings: deps.settings,
           clipboard: deps.clipboard,
           clock: deps.clock,
           locale: Localizations.localeOf(context).toLanguageTag(),
@@ -145,6 +146,13 @@ class _ConverterViewState extends State<ConverterView> {
         };
         return SerenityScaffold(
           title: l.appTitle,
+          actions: [
+            SerenityButton(
+              label: l.settingsTitle,
+              variant: SerenityButtonVariant.secondary,
+              onPressed: () => Navigator.of(context).push(Routes.settings()),
+            ),
+          ],
           body: ListView(
             padding: const EdgeInsets.all(SerenitySpacing.m),
             children: [

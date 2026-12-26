@@ -5,6 +5,7 @@ import 'package:serenity_ui/serenity_ui.dart';
 
 import 'package:units/data/repositories/converter_state_repository.dart';
 import 'package:units/data/repositories/unit_catalog_repository.dart';
+import 'package:units/data/repositories/units_settings_repository.dart';
 import 'package:units/domain/conversion/conversion_engine.dart';
 import 'package:units/l10n/app_localizations.dart';
 import 'package:units/routing/routes.dart';
@@ -17,6 +18,7 @@ class AppDependencies {
     required this.catalog,
     required this.engine,
     required this.converterState,
+    required this.settings,
     required this.clipboard,
     required this.clock,
   });
@@ -24,6 +26,7 @@ class AppDependencies {
   final UnitCatalogRepository catalog;
   final ConversionEngine engine;
   final ConverterStateRepository converterState;
+  final UnitsSettingsRepository settings;
   final ClipboardService clipboard;
   final Clock clock;
 }

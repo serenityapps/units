@@ -5,6 +5,7 @@ import 'package:units/domain/models/category.dart';
 import 'package:units/domain/models/unit.dart';
 import 'package:units/ui/category_picker/widgets/category_picker_screen.dart';
 import 'package:units/ui/converter/widgets/converter_screen.dart';
+import 'package:units/ui/settings/widgets/settings_screen.dart';
 import 'package:units/ui/unit_picker/widgets/unit_picker_screen.dart';
 
 /// Typed route factories (Navigator 1.0, ENGINEERING §8).
@@ -29,4 +30,7 @@ abstract final class Routes {
   static Route<Unit> unitPicker(List<Unit> units) => SerenityPageRoute<Unit>(
     builder: (_) => UnitPickerScreen(units: units),
   );
+
+  static Route<void> settings() =>
+      SerenityPageRoute<void>(builder: (_) => const SettingsScreen());
 }

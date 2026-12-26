@@ -6,8 +6,8 @@ import 'package:serenity_text/serenity_text.dart';
 
 import 'package:units/data/repositories/converter_state_repository.dart';
 import 'package:units/data/repositories/unit_catalog_repository.dart';
+import 'package:units/data/repositories/units_settings_repository.dart';
 import 'package:units/domain/conversion/conversion_engine.dart';
-import 'package:units/domain/conversion/number_format.dart';
 import 'package:units/domain/conversion/unit_input_splitter.dart';
 import 'package:units/domain/models/category.dart';
 import 'package:units/domain/models/converter_state.dart';
@@ -98,11 +98,14 @@ class ConverterViewModel extends ChangeNotifier {
     required this._catalog,
     required this._engine,
     required this._stateRepository,
+    required this._settings,
     required ClipboardService clipboard,
     required this._clock,
     this._locale = 'en',
   }) {
     _parser = LocaleNumberParser(_locale);
+    _formatter = SignificantFormatter(_locale);
+    _settings.precision.addListener(_onPrecision);
     _splitter = UnitInputSplitter(_allUnits);
     _state = _restore();
     _from = _unit(_state.from);
@@ -121,9 +124,11 @@ class ConverterViewModel extends ChangeNotifier {
   final UnitCatalogRepository _catalog;
   final ConversionEngine _engine;
   final ConverterStateRepository _stateRepository;
+  final UnitsSettingsRepository _settings;
   final Clock _clock;
   String _locale;
   late LocaleNumberParser _parser;
+  late SignificantFormatter _formatter;
   late UnitInputSplitter _splitter;
 
   late ConverterState _state;
@@ -176,6 +181,13 @@ class ConverterViewModel extends ChangeNotifier {
     if (locale == _locale) return;
     _locale = locale;
     _parser = LocaleNumberParser(locale);
+    _formatter = SignificantFormatter(locale);
+    _recompute();
+    notifyListeners();
+  }
+
+  /// The precision setting changed (F11): reformat the visible result.
+  void _onPrecision() {
     _recompute();
     notifyListeners();
   }
@@ -313,7 +325,7 @@ class ConverterViewModel extends ChangeNotifier {
     }
     switch (_engine.convert(value, _from, _to)) {
       case Ok(:final value):
-        final text = formatResult(value, _locale);
+        final text = _formatter.format(value, p: _settings.precision.value);
         _result = ResultValue(text);
         _copyText = text;
       case Error(error: ZeroInReciprocal()):
@@ -365,6 +377,7 @@ class ConverterViewModel extends ChangeNotifier {
       unawaited(_save());
     }
     _settleTimer?.cancel();
+    _settings.precision.removeListener(_onPrecision);
     copyResult.dispose();
     _autoSwitch.dispose();
     super.dispose();

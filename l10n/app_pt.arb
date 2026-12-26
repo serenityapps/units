@@ -177,5 +177,11 @@
   "aliases_litrePer100Kilometres": "l/100km, L/100km",
   "aliases_milePerUsGallon": "mpg eua",
   "aliases_milePerImperialGallon": "mpg imperial",
-  "zeroInReciprocal": "0 {unit} não pode ser convertido"
+  "zeroInReciprocal": "0 {unit} não pode ser convertido",
+  "settingsTitle": "Configurações",
+  "precisionLabel": "Precisão",
+  "precisionAuto": "Automática",
+  "precisionAutoHint": "Até 10 algarismos significativos",
+  "precisionDecimals": "{count, plural, =0{Sem casas decimais} =1{1 casa decimal} other{{count} casas decimais}}",
+  "settingNotSaved": "Não foi possível salvar esta configuração; ela vale até o app fechar."
 }

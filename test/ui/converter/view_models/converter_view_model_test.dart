@@ -2,8 +2,10 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:serenity_core/serenity_core.dart';
 import 'package:serenity_core/testing.dart';
+import 'package:serenity_text/serenity_text.dart';
 import 'package:serenity_time/testing.dart';
 import 'package:units/data/repositories/unit_catalog_repository.dart';
+import 'package:units/data/repositories/units_settings_repository.dart';
 import 'package:units/domain/conversion/conversion_engine.dart';
 import 'package:units/domain/models/category.dart';
 import 'package:units/domain/models/converter_state.dart';
@@ -19,6 +21,7 @@ void main() {
   late FakeClock clock;
   late FakeConverterStateRepository repo;
   late FakeClipboardService clipboard;
+  late InMemoryUnitsSettingsRepository settings;
   final catalog = ConstUnitCatalogRepository();
 
   Unit unit(String id) => (catalog.byId(UnitId(id)) as Ok<Unit>).value;
@@ -33,6 +36,7 @@ void main() {
       catalog: units ?? catalog,
       engine: const ConversionEngine(),
       stateRepository: repo,
+      settings: settings,
       clipboard: clipboard,
       clock: clock,
       locale: locale,
@@ -43,6 +47,7 @@ void main() {
     clock = FakeClock();
     repo = FakeConverterStateRepository();
     clipboard = FakeClipboardService();
+    settings = InMemoryUnitsSettingsRepository();
   });
 
   test('with nothing saved: first category, its first two units, "1"', () {
@@ -160,6 +165,40 @@ void main() {
       vm.setLocale('en');
       expect(vm.result, const ResultValue('1,500'));
       expect(notified, 1);
+    });
+
+    test('auto shows up to 10 significant digits (F11)', () {
+      final vm = make()
+        ..pickTo(unit('kilometre'))
+        ..pickFrom(unit('mile'))
+        ..setText('1');
+      expect(vm.result, const ResultValue('1.609344'));
+      vm
+        ..pickFrom(unit('foot'))
+        ..pickTo(unit('yard'));
+      expect(vm.result, const ResultValue('0.3333333333'));
+      vm
+        ..pickFrom(unit('micrometre'))
+        ..pickTo(unit('kilometre'));
+      expect(vm.result, const ResultValue('1E-9'));
+    });
+
+    test('a precision change applies to the visible result at once', () async {
+      final vm = make()
+        ..pickFrom(unit('foot'))
+        ..pickTo(unit('yard'));
+      var heard = 0;
+      vm.addListener(() => heard++);
+      await settings.setPrecision(const DigitPrecision.fixed(2));
+      expect(vm.result, const ResultValue('0.33'));
+      expect(heard, 1);
+      await settings.setPrecision(const DigitPrecision.fixed(0));
+      expect(vm.result, const ResultValue('0'));
+      await vm.copyResult.execute();
+      expect(clipboard.copies.single.text, '0');
+      vm.dispose();
+      await settings.setPrecision(const DigitPrecision.fixed(4));
+      expect(heard, 2, reason: 'no longer listening');
     });
 
     test('ResultValue equality', () {

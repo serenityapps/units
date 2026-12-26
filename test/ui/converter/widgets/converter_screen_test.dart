@@ -63,7 +63,24 @@ void main() {
 
     await tester.tap(find.text('Swap units'));
     await tester.pump();
-    expect(find.text('37.777778 °C'), findsOneWidget);
+    expect(find.text('37.77777778 °C'), findsOneWidget);
+    handle.dispose();
+  });
+
+  testWidgets('the category list marks the current category', (tester) async {
+    final handle = tester.ensureSemantics();
+    await tester.pumpWidget(app(fakeDependencies()));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Category'));
+    await tester.pumpAndSettle();
+    expect(
+      tester.getSemantics(find.text('Length')),
+      isSemantics(isSelected: true, isButton: true),
+    );
+    expect(
+      tester.getSemantics(find.text('Mass')),
+      isSemantics(isSelected: false, isButton: true),
+    );
     handle.dispose();
   });
 
@@ -111,7 +128,7 @@ void main() {
     expect(find.text("0 L/100 km can't be converted"), findsOneWidget);
     await tester.enterText(find.byType(EditableText), '5');
     await tester.pump();
-    expect(find.text('47.042917 mpg'), findsOneWidget);
+    expect(find.text('47.04291667 mpg'), findsOneWidget);
   });
 
   testWidgets('copy puts the number on the clipboard', (tester) async {

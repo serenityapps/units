@@ -29,12 +29,15 @@ class CategoryPickerScreen extends StatelessWidget {
       body: ListView(
         children: [
           for (final category in categories)
-            Semantics(
-              selected: category == selected,
-              child: SerenityListTile(
-                title: categoryNameOf(l, category),
-                subtitle: l.unitCount(unitCount(category)),
-                onTap: () => Navigator.of(context).pop(category),
+            MergeSemantics(
+              child: Semantics(
+                selected: category == selected,
+                inMutuallyExclusiveGroup: true,
+                child: SerenityListTile(
+                  title: categoryNameOf(l, category),
+                  subtitle: l.unitCount(unitCount(category)),
+                  onTap: () => Navigator.of(context).pop(category),
+                ),
               ),
             ),
         ],

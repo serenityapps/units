@@ -4,17 +4,20 @@ import 'package:serenity_time/testing.dart';
 import 'package:units/app.dart';
 import 'package:units/data/repositories/converter_state_repository.dart';
 import 'package:units/data/repositories/unit_catalog_repository.dart';
+import 'package:units/data/repositories/units_settings_repository.dart';
 import 'package:units/domain/conversion/conversion_engine.dart';
 
 /// [AppDependencies] with fakes; pass any piece to replace it.
 AppDependencies fakeDependencies({
   ConverterStateRepository? converterState,
+  UnitsSettingsRepository? settings,
   ClipboardService? clipboard,
   Clock? clock,
 }) => AppDependencies(
   catalog: ConstUnitCatalogRepository(),
   engine: const ConversionEngine(),
   converterState: converterState ?? InMemoryConverterStateRepository(),
+  settings: settings ?? InMemoryUnitsSettingsRepository(),
   clipboard: clipboard ?? FakeClipboardService(),
   clock: clock ?? FakeClock(),
 );

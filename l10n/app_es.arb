@@ -177,5 +177,11 @@
   "aliases_litrePer100Kilometres": "l/100km, L/100km",
   "aliases_milePerUsGallon": "mpg ee. uu.",
   "aliases_milePerImperialGallon": "mpg imperial",
-  "zeroInReciprocal": "0 {unit} no se puede convertir"
+  "zeroInReciprocal": "0 {unit} no se puede convertir",
+  "settingsTitle": "Ajustes",
+  "precisionLabel": "Precisión",
+  "precisionAuto": "Automática",
+  "precisionAutoHint": "Hasta 10 cifras significativas",
+  "precisionDecimals": "{count, plural, =0{Sin decimales} =1{1 decimal} other{{count} decimales}}",
+  "settingNotSaved": "No se pudo guardar este ajuste; se aplica hasta que se cierre la app."
 }

@@ -389,5 +389,34 @@
         "example": "L/100 km"
       }
     }
+  },
+  "settingsTitle": "Settings",
+  "@settingsTitle": {
+    "description": "Title of the settings screen, and label of the button that opens it."
+  },
+  "precisionLabel": "Precision",
+  "@precisionLabel": {
+    "description": "Header of the list of rounding choices for results."
+  },
+  "precisionAuto": "Auto",
+  "@precisionAuto": {
+    "description": "Rounding choice: show as many digits as useful (up to 10 significant digits)."
+  },
+  "precisionAutoHint": "Up to 10 significant digits",
+  "@precisionAutoHint": {
+    "description": "Explains the Auto rounding choice."
+  },
+  "precisionDecimals": "{count, plural, =0{No decimals} =1{1 decimal} other{{count} decimals}}",
+  "@precisionDecimals": {
+    "description": "Rounding choice: always show exactly this many digits after the decimal mark.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingNotSaved": "Couldn't save this setting; it applies until the app closes.",
+  "@settingNotSaved": {
+    "description": "Shown when a setting could not be written to storage; the new value still applies for now."
   }
 }

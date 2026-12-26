@@ -16,6 +16,8 @@ All notable changes to this app are recorded here, following
 
 ### Fixed
 - "1,000" in English was read as 1.
+- Settings → Precision (F11): Auto (up to 10 significant digits, trailing zeros trimmed, scientific below 1e-6 and from 1e15) or a fixed 0, 1, 2, 3, 4, 6 or 8 decimals; a change applies to the result at once.
 
 ### Changed
+- Results are formatted by serenity_text's SignificantFormatter: Auto shows up to 10 significant digits instead of at most 6 decimals.
 - The category is picked from a row on the converter instead of a separate start screen.
