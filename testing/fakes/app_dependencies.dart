@@ -12,6 +12,7 @@ AppDependencies fakeDependencies({
   ConverterStateRepository? converterState,
   UnitsSettingsRepository? settings,
   ClipboardService? clipboard,
+  Haptics? haptics,
   Clock? clock,
 }) => AppDependencies(
   catalog: ConstUnitCatalogRepository(),
@@ -19,5 +20,6 @@ AppDependencies fakeDependencies({
   converterState: converterState ?? InMemoryConverterStateRepository(),
   settings: settings ?? InMemoryUnitsSettingsRepository(),
   clipboard: clipboard ?? FakeClipboardService(),
+  haptics: haptics ?? FakeHaptics(),
   clock: clock ?? FakeClock(),
 );

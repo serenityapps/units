@@ -6,6 +6,7 @@ import 'package:serenity_ui/serenity_ui.dart';
 import 'package:units/data/repositories/converter_state_repository.dart';
 import 'package:units/data/repositories/unit_catalog_repository.dart';
 import 'package:units/data/repositories/units_settings_repository.dart';
+import 'package:units/data/services/unsaved_key_value_stores.dart';
 import 'package:units/domain/conversion/conversion_engine.dart';
 import 'package:units/l10n/app_localizations.dart';
 import 'package:units/routing/routes.dart';
@@ -23,6 +24,7 @@ class AppDependencies {
     required this.converterState,
     required this.settings,
     required this.clipboard,
+    required this.haptics,
     required this.clock,
   });
 
@@ -31,6 +33,7 @@ class AppDependencies {
   final ConverterStateRepository converterState;
   final UnitsSettingsRepository settings;
   final ClipboardService clipboard;
+  final Haptics haptics;
   final Clock clock;
 }
 
@@ -43,17 +46,18 @@ AppDependencies composeDependencies({
   required Clock clock,
   ClipboardService? clipboard,
 }) {
-  final prefs = stores == null ? null : Prefs(appKey: appKey, stores: stores);
+  final prefs = Prefs(
+    appKey: appKey,
+    stores: stores ?? unsavedKeyValueStores(),
+  );
   return AppDependencies(
     catalog: ConstUnitCatalogRepository(),
     engine: const ConversionEngine(),
-    converterState: prefs == null
-        ? InMemoryConverterStateRepository()
-        : PrefsConverterStateRepository(prefs),
-    settings: prefs == null
-        ? InMemoryUnitsSettingsRepository()
-        : PrefsUnitsSettingsRepository(prefs),
+    converterState: PrefsConverterStateRepository(prefs),
+    settings: PrefsUnitsSettingsRepository(prefs),
     clipboard: clipboard ?? SystemClipboardService(),
+    // serenity.yaml `haptics: true`.
+    haptics: SystemHaptics(available: true, prefs: prefs),
     clock: clock,
   );
 }

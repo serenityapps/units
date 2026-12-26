@@ -13,6 +13,8 @@ All notable changes to this app are recorded here, following
 - Pressure, energy and power categories (Pa to kgf/cm², J to eV, W to BTU/h), plus decimetre, carat, imperial pint and fluid ounce, metric cup and US legal cup: 95 units in 12 categories with fuel economy, each factor cited.
 - Fuel economy: km/L, L/100 km, mpg (US) and mpg (imperial); 0 L/100 km says it can't be converted instead of showing infinity.
 - Unit names and aliases in English, Portuguese and Spanish ("polegadas", "kph", "lbs") are recognised after a typed number.
+- New converter layout (F1, F4, F8): the category is a header that opens a sheet of the 12 categories, Swap is a labelled icon button that announces the new pair, and the result is a big readout you tap to copy ("Copied 212", with a haptic) or long-press / ⋮ for "Copy 212" and "Copy 212 °F".
+- The result is read once it settles (not per keystroke), and a "Read result aloud" button appears while a screen reader is on (F16).
 
 ### Fixed
 - "1,000" in English was read as 1.
@@ -20,5 +22,5 @@ All notable changes to this app are recorded here, following
 
 ### Changed
 - Results are formatted by serenity_text's SignificantFormatter: Auto shows up to 10 significant digits instead of at most 6 decimals.
-- The category is picked from a row on the converter instead of a separate start screen.
+- The category is picked from a sheet on the converter instead of a separate screen; Settings is the gear icon.
 - American English (en-US) shows meter, liter and metric ton; other English keeps metre, litre and tonne.

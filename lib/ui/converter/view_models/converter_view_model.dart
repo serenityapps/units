@@ -99,7 +99,8 @@ class ConverterViewModel extends ChangeNotifier {
     required this._engine,
     required this._stateRepository,
     required this._settings,
-    required ClipboardService clipboard,
+    required this._clipboard,
+    required this._haptics,
     required this._clock,
     this._locale = 'en',
   }) {
@@ -111,7 +112,8 @@ class ConverterViewModel extends ChangeNotifier {
     _from = _unit(_state.from);
     _to = _unit(_state.to);
     _recompute();
-    copyResult = Command0<void>(() => clipboard.copy(_copyText!));
+    copyResult = Command0<void>(() => _copy(_copyText!));
+    copyResultWithUnit = Command0<void>(() => _copy(copyTextWithUnit!));
   }
 
   /// How long the state waits after the last change before it is saved.
@@ -125,6 +127,8 @@ class ConverterViewModel extends ChangeNotifier {
   final ConversionEngine _engine;
   final ConverterStateRepository _stateRepository;
   final UnitsSettingsRepository _settings;
+  final ClipboardService _clipboard;
+  final Haptics _haptics;
   final Clock _clock;
   String _locale;
   late LocaleNumberParser _parser;
@@ -149,6 +153,18 @@ class ConverterViewModel extends ChangeNotifier {
   /// Copies the result number (locale format, no unit). Enabled only while
   /// [canCopy].
   late final Command0<void> copyResult;
+
+  /// Copies the result with its unit symbol ("212 °F"), F8's second form.
+  late final Command0<void> copyResultWithUnit;
+
+  /// What [copyResult] copies ("212"); null while there is nothing to copy.
+  String? get copyText => _copyText;
+
+  /// What [copyResultWithUnit] copies ("212 °F").
+  String? get copyTextWithUnit {
+    final text = _copyText;
+    return text == null ? null : '$text ${_to.symbol}';
+  }
 
   UnitCategory get category => _state.category;
   Unit get from => _from;
@@ -281,12 +297,21 @@ class ConverterViewModel extends ChangeNotifier {
     _to = _unit(next.to);
     _recompute();
     copyResult.clearResult();
+    copyResultWithUnit.clearResult();
     notifyListeners();
     _saveTimer?.cancel();
     _saveTimer = _clock.timer(saveDelay, () {
       _saveTimer = null;
       unawaited(_save());
     });
+  }
+
+  /// Copies [text]; a haptic `success` follows when it worked (Haptics is
+  /// silent when the user's switch is off).
+  Future<Result<void>> _copy(String text) async {
+    final copied = await _clipboard.copy(text);
+    if (copied is Ok<void>) await _haptics.success();
+    return copied;
   }
 
   Future<void> _save() async {
@@ -374,6 +399,7 @@ class ConverterViewModel extends ChangeNotifier {
     _settleTimer?.cancel();
     _settings.precision.removeListener(_onPrecision);
     copyResult.dispose();
+    copyResultWithUnit.dispose();
     _autoSwitch.dispose();
     super.dispose();
   }

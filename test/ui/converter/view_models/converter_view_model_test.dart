@@ -21,6 +21,7 @@ void main() {
   late FakeClock clock;
   late FakeConverterStateRepository repo;
   late FakeClipboardService clipboard;
+  late FakeHaptics haptics;
   late InMemoryUnitsSettingsRepository settings;
   final catalog = ConstUnitCatalogRepository();
 
@@ -38,6 +39,7 @@ void main() {
       stateRepository: repo,
       settings: settings,
       clipboard: clipboard,
+      haptics: haptics,
       clock: clock,
       locale: locale,
     );
@@ -47,6 +49,7 @@ void main() {
     clock = FakeClock();
     repo = FakeConverterStateRepository();
     clipboard = FakeClipboardService();
+    haptics = FakeHaptics();
     settings = InMemoryUnitsSettingsRepository();
   });
 
@@ -466,11 +469,43 @@ void main() {
       expect(vm.copyResult.completed, isFalse, reason: 'a change clears it');
     });
 
-    test('a failed copy is an error', () async {
+    test('a failed copy is an error, with no haptic', () async {
       clipboard.error = Exception('no clipboard');
       final vm = make();
       await vm.copyResult.execute();
       expect(vm.copyResult.error, isTrue);
+      expect(haptics.played, isEmpty);
+    });
+
+    test('a copy plays the success haptic (F8)', () async {
+      final vm = make();
+      await vm.copyResult.execute();
+      expect(haptics.played, ['success']);
+    });
+
+    test('the haptic respects the user switch', () async {
+      haptics.enabled = false;
+      final vm = make();
+      await vm.copyResult.execute();
+      expect(clipboard.copies, hasLength(1));
+      expect(haptics.played, isEmpty);
+    });
+
+    test('copies with the unit symbol as the second form (F8)', () async {
+      final vm = make()..setText('2500');
+      expect(vm.copyText, '2.5');
+      expect(vm.copyTextWithUnit, '2.5 km');
+      await vm.copyResultWithUnit.execute();
+      expect(clipboard.copies.single.text, '2.5 km');
+      expect(vm.copyResultWithUnit.completed, isTrue);
+      vm.swap();
+      expect(vm.copyResultWithUnit.completed, isFalse);
+    });
+
+    test('nothing to copy while the input is invalid', () {
+      final vm = make()..setText('abc');
+      expect(vm.copyText, isNull);
+      expect(vm.copyTextWithUnit, isNull);
     });
   });
 }

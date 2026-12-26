@@ -4,10 +4,6 @@
   "@appTitle": {
     "description": "Name of the app, shown as the launcher label and the title of the converter screen."
   },
-  "categoriesTitle": "Convert",
-  "@categoriesTitle": {
-    "description": "Title of the category list (verb: \"convert\" units)."
-  },
   "unitCount": "{count, plural, =1{1 unit} other{{count} units}}",
   "@unitCount": {
     "description": "How many units a category has, under its name in the category list.",
@@ -293,25 +289,9 @@
   "@valueLabel": {
     "description": "Label of the field where the user types the number to convert."
   },
-  "fromLabel": "From",
-  "@fromLabel": {
-    "description": "Label before the unit converted from (e.g. \"From: Metre\")."
-  },
-  "toLabel": "To",
-  "@toLabel": {
-    "description": "Label before the unit converted to (e.g. \"To: Foot\")."
-  },
   "swapUnits": "Swap units",
   "@swapUnits": {
     "description": "Accessible label of the button that exchanges the from and to units."
-  },
-  "copyResult": "Copy result",
-  "@copyResult": {
-    "description": "Label of the action that copies the result to the clipboard."
-  },
-  "copied": "Copied",
-  "@copied": {
-    "description": "Short confirmation after the result was copied to the clipboard."
   },
   "invalidNumber": "Enter a number",
   "@invalidNumber": {
@@ -321,17 +301,9 @@
   "@chooseUnit": {
     "description": "Title of the screen or sheet where the user picks a unit."
   },
-  "resultLabel": "Result",
-  "@resultLabel": {
-    "description": "Accessible label of the converted result."
-  },
   "chooseCategory": "Choose a category",
   "@chooseCategory": {
     "description": "Title of the screen that lists the categories (length, mass, ...) to pick one."
-  },
-  "categoryLabel": "Category",
-  "@categoryLabel": {
-    "description": "Label of the row on the converter that shows the current category; tapping it opens the category list."
   },
   "resultTooLarge": "Too large to show",
   "@resultTooLarge": {
@@ -773,5 +745,125 @@
   "settingNotSaved": "Couldn't save this setting; it applies until the app closes.",
   "@settingNotSaved": {
     "description": "Shown when a setting could not be written to storage; the new value still applies for now."
+  },
+  "categoryButton": "Category: {category}. Change category",
+  "@categoryButton": {
+    "description": "Screen reader label of the tappable category header on the converter; opens the category list.",
+    "placeholders": {
+      "category": {
+        "type": "String",
+        "example": "Length"
+      }
+    }
+  },
+  "fromUnitButton": "From unit: {unit}. Change",
+  "@fromUnitButton": {
+    "description": "Screen reader label of the tappable unit converted from; opens the unit list. {unit} is the unit name.",
+    "placeholders": {
+      "unit": {
+        "type": "String",
+        "example": "Metre"
+      }
+    }
+  },
+  "toUnitButton": "To unit: {unit}. Change",
+  "@toUnitButton": {
+    "description": "Screen reader label of the tappable unit converted to; opens the unit list. {unit} is the unit name.",
+    "placeholders": {
+      "unit": {
+        "type": "String",
+        "example": "Foot"
+      }
+    }
+  },
+  "resultSpoken": "Result: {value}, {unit}",
+  "@resultSpoken": {
+    "description": "What screen readers say for the result: the number, then the unit name after a pause (no plural forms needed).",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "212"
+      },
+      "unit": {
+        "type": "String",
+        "example": "Fahrenheit"
+      }
+    }
+  },
+  "resultSpokenText": "Result: {text}",
+  "@resultSpokenText": {
+    "description": "What screen readers say for the result when it is a message instead of a number, e.g. \"Too large to show\".",
+    "placeholders": {
+      "text": {
+        "type": "String",
+        "example": "Too large to show"
+      }
+    }
+  },
+  "announceResult": "Read result aloud",
+  "@announceResult": {
+    "description": "Button shown only while a screen reader is on; reads the current result."
+  },
+  "copyHint": "copy",
+  "@copyHint": {
+    "description": "Screen reader hint for tapping the result, read as \"double tap to copy\". Lowercase verb."
+  },
+  "copiedValue": "Copied {value}",
+  "@copiedValue": {
+    "description": "Confirmation after a value was copied to the clipboard, shown and read by screen readers.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "212"
+      }
+    }
+  },
+  "copyValue": "Copy {value}",
+  "@copyValue": {
+    "description": "Menu entry that copies the value as shown, e.g. \"Copy 212\" or \"Copy 212 °F\".",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "212 °F"
+      }
+    }
+  },
+  "moreCopyOptions": "More copy options",
+  "@moreCopyOptions": {
+    "description": "Label of the ⋮ button beside the result that opens the copy menu (also its long-press action)."
+  },
+  "closeMenu": "Close menu",
+  "@closeMenu": {
+    "description": "Screen reader label of the area outside an open menu; tapping it closes the menu."
+  },
+  "close": "Close",
+  "@close": {
+    "description": "Label of the × button that closes a sheet or a message."
+  },
+  "unitsSwapped": "Converting from {from} to {to}",
+  "@unitsSwapped": {
+    "description": "Screen reader announcement after the Swap button exchanged the units. {from} and {to} are unit names.",
+    "placeholders": {
+      "from": {
+        "type": "String",
+        "example": "Fahrenheit"
+      },
+      "to": {
+        "type": "String",
+        "example": "Celsius"
+      }
+    }
+  },
+  "fromLabel": "From",
+  "@fromLabel": {
+    "description": "Caption above the unit converted from (e.g. \"From\" over \"Metre (m)\")."
+  },
+  "toLabel": "To",
+  "@toLabel": {
+    "description": "Caption above the unit converted to (e.g. \"To\" over \"Foot (ft)\")."
+  },
+  "copyFailed": "Couldn't copy. Try again.",
+  "@copyFailed": {
+    "description": "Message when copying to the clipboard failed."
   }
 }

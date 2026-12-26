@@ -1,37 +1,11 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:serenity_test/serenity_test.dart';
+import 'package:serenity_ui/serenity_ui.dart';
 import 'package:units/app.dart';
-import 'package:units/ui/converter/widgets/converter_screen.dart';
 
+import '../../../../testing/converter_helpers.dart';
 import '../../../../testing/fakes/app_dependencies.dart';
-
-Widget app(AppDependencies deps, [String locale = 'en']) =>
-    UnitsApp(locale: Locale(locale), dependencies: deps);
-
-/// Puts [text] into the converter as a paste would. The kit's
-/// SerenityNumberField still filters keystrokes to digits and one separator
-/// (until PLT-12's NumberField takes free text), so text like "5 km" can only
-/// reach the view model this way for now.
-Future<void> input(WidgetTester tester, String text) async {
-  tester
-      .widget<ConverterView>(find.byType(ConverterView))
-      .viewModel
-      .setText(text);
-  await tester.pump();
-}
-
-Future<void> pick(WidgetTester tester, String row, String item) async {
-  await tester.tap(find.text(row));
-  await tester.pumpAndSettle();
-  await tester.scrollUntilVisible(
-    find.text(item),
-    200,
-    scrollable: find.byType(Scrollable).last,
-  );
-  await tester.tap(find.text(item));
-  await tester.pumpAndSettle();
-}
 
 void main() {
   testWidgets('opens on the converter and converts 100 °C to °F (F1)', (
@@ -51,14 +25,18 @@ void main() {
 
     await tester.enterText(find.byType(EditableText), '100');
     await tester.pump();
-    expect(find.text('212 °F'), findsOneWidget);
-    expect(find.bySemanticsLabel('Result: 212 Fahrenheit'), findsOneWidget);
+    expect(shown(tester), '212 °F');
+    expect(find.bySemanticsLabel('Result: 212, Fahrenheit'), findsOneWidget);
     await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
     await expectLater(tester, meetsGuideline(textContrastGuideline));
 
-    await tester.tap(find.text('Swap units'));
+    await tester.tap(find.bySemanticsLabel('Swap units'));
     await tester.pump();
-    expect(find.text('37.77777778 °C'), findsOneWidget);
+    expect(
+      tester.takeAnnouncements().map((a) => a.message),
+      contains('Converting from Fahrenheit to Celsius'),
+    );
+    expect(shown(tester), '37.77777778 °C');
     handle.dispose();
   });
 
@@ -66,10 +44,10 @@ void main() {
     final handle = tester.ensureSemantics();
     await tester.pumpWidget(app(fakeDependencies()));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Category'));
+    await tester.tap(choice('Category'));
     await tester.pumpAndSettle();
     expect(
-      tester.getSemantics(find.text('Length')),
+      tester.getSemantics(find.text('Length').last),
       isSemantics(isSelected: true, isButton: true),
     );
     expect(
@@ -83,7 +61,7 @@ void main() {
     await tester.pumpWidget(app(fakeDependencies()));
     await tester.pumpAndSettle();
     for (final row in ['Category', 'From']) {
-      await tester.tap(find.text(row));
+      await tester.tap(choice(row));
       await tester.pumpAndSettle();
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
@@ -99,7 +77,7 @@ void main() {
     await tester.enterText(find.byType(EditableText), '');
     await tester.pump();
     expect(find.text('Enter a number'), findsOneWidget);
-    expect(find.text('—'), findsOneWidget);
+    expect(shown(tester), '—');
   });
 
   testWidgets('a result too large to show', (tester) async {
@@ -109,7 +87,7 @@ void main() {
     await pick(tester, 'To', 'Micrometre');
     await tester.enterText(find.byType(EditableText), '1${'0' * 300}');
     await tester.pump();
-    expect(find.text('Too large to show'), findsOneWidget);
+    expect(shown(tester), 'Too large to show');
   });
 
   testWidgets('0 L/100 km says it cannot be converted', (tester) async {
@@ -120,10 +98,10 @@ void main() {
     await pick(tester, 'To', 'Miles per US gallon');
     await tester.enterText(find.byType(EditableText), '0');
     await tester.pump();
-    expect(find.text("0 L/100 km can't be converted"), findsOneWidget);
+    expect(shown(tester), "0 L/100 km can't be converted");
     await tester.enterText(find.byType(EditableText), '5');
     await tester.pump();
-    expect(find.text('47.04291667 mpg'), findsOneWidget);
+    expect(shown(tester), '47.04291667 mpg');
   });
 
   testWidgets('copy puts the number on the clipboard', (tester) async {
@@ -132,10 +110,10 @@ void main() {
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(EditableText), '2500');
     await tester.pump();
-    await tester.tap(find.text('Copy result'));
+    await tester.tap(find.byType(BigReadout));
     await tester.pump();
     expect(clipboard.copies.single.text, '2.5');
-    expect(find.text('Copied'), findsOneWidget);
+    expect(find.text('Copied 2.5'), findsOneWidget);
   });
 
   testWidgets('uses the decimal comma in Portuguese', (tester) async {
@@ -144,7 +122,7 @@ void main() {
     expect(find.text('Comprimento'), findsOneWidget);
     await tester.enterText(find.byType(EditableText), '1,5');
     await tester.pump();
-    expect(find.text('0,0015 km'), findsOneWidget);
+    expect(shown(tester), '0,0015 km');
   });
 
   testWidgets('speaks Spanish', (tester) async {
@@ -152,6 +130,142 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Longitud'), findsOneWidget);
   });
+
+  group('F8: copy', () {
+    testWidgets('⋮ offers both forms; each confirms with a toast', (
+      tester,
+    ) async {
+      final clipboard = FakeClipboardService();
+      final haptics = FakeHaptics();
+      await tester.pumpWidget(
+        app(fakeDependencies(clipboard: clipboard, haptics: haptics)),
+      );
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(EditableText), '2500');
+      await tester.pump();
+      await tester.tap(find.bySemanticsLabel('More copy options'));
+      await tester.pumpAndSettle();
+      expect(find.text('Copy 2.5'), findsOneWidget);
+      await tester.tap(find.text('Copy 2.5 km'));
+      await tester.pumpAndSettle();
+      expect(clipboard.copies.single.text, '2.5 km');
+      expect(find.text('Copied 2.5 km'), findsOneWidget);
+      expect(haptics.played, ['success']);
+
+      await tester.longPress(find.byType(BigReadout));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Copy 2.5'));
+      await tester.pumpAndSettle();
+      expect(clipboard.copies.last.text, '2.5');
+      expect(find.text('Copied 2.5'), findsOneWidget);
+    });
+
+    testWidgets('a failed copy says so', (tester) async {
+      final clipboard = FakeClipboardService()..error = Exception('no');
+      await tester.pumpWidget(app(fakeDependencies(clipboard: clipboard)));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byType(BigReadout));
+      await tester.pumpAndSettle();
+      expect(find.text("Couldn't copy. Try again."), findsOneWidget);
+      await tester.tap(find.bySemanticsLabel('More copy options'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Copy 0.001 km'));
+      await tester.pumpAndSettle();
+      expect(find.text("Couldn't copy. Try again."), findsOneWidget);
+    });
+
+    testWidgets('nothing to copy while the input is invalid', (tester) async {
+      final clipboard = FakeClipboardService();
+      await tester.pumpWidget(app(fakeDependencies(clipboard: clipboard)));
+      await tester.pumpAndSettle();
+      await input(tester, 'x');
+      await tester.tap(find.byType(BigReadout));
+      await tester.pump();
+      expect(clipboard.copies, isEmpty);
+    });
+  });
+
+  group('F16: the result', () {
+    testWidgets('is one node and is announced once it settles', (tester) async {
+      final clock = FakeClock();
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(app(fakeDependencies(clock: clock)));
+      await tester.pumpAndSettle();
+      tester.takeAnnouncements();
+      for (final text in ['2', '25', '250']) {
+        await tester.enterText(find.byType(EditableText), text);
+        await tester.pump();
+        clock.elapse(const Duration(milliseconds: 100));
+      }
+      expect(tester.takeAnnouncements(), isEmpty, reason: 'not per keystroke');
+      clock.elapse(const Duration(milliseconds: 500));
+      await tester.pump();
+      expect(tester.takeAnnouncements().map((a) => a.message), [
+        'Result: 0.25, Kilometre',
+      ]);
+      expect(find.bySemanticsLabel('Result: 0.25, Kilometre'), findsOneWidget);
+      handle.dispose();
+    });
+
+    testWidgets('a screen reader gets a Read result aloud button', (
+      tester,
+    ) async {
+      setAccessibility(tester, screenReader: true);
+      await tester.pumpWidget(app(fakeDependencies()));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Read result aloud'));
+      await tester.pump();
+      expect(
+        tester.takeAnnouncements().map((a) => a.message),
+        contains('Result: 0.001, Kilometre'),
+      );
+    });
+
+    testWidgets('messages are spoken as text', (tester) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(app(fakeDependencies()));
+      await tester.pumpAndSettle();
+      await input(tester, 'x');
+      expect(find.bySemanticsLabel('Result: Enter a number'), findsOneWidget);
+      handle.dispose();
+    });
+  });
+
+  testWidgets('the gear opens Settings', (tester) async {
+    await tester.pumpWidget(app(fakeDependencies()));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsLabel('Settings'));
+    await tester.pumpAndSettle();
+    expect(find.text('Precision'), findsOneWidget);
+  });
+
+  testWidgets('the unit labels and category header are labelled', (
+    tester,
+  ) async {
+    final handle = tester.ensureSemantics();
+    await tester.pumpWidget(app(fakeDependencies()));
+    await tester.pumpAndSettle();
+    expect(
+      find.bySemanticsLabel('Category: Length. Change category'),
+      findsOneWidget,
+    );
+    expect(find.bySemanticsLabel('From unit: Metre. Change'), findsOneWidget);
+    expect(find.bySemanticsLabel('To unit: Kilometre. Change'), findsOneWidget);
+    handle.dispose();
+  });
+
+  for (final scale in [1.0, 2.0]) {
+    testWidgets('passes the accessibility suite at ${scale}x text', (
+      tester,
+    ) async {
+      tester.platformDispatcher.textScaleFactorTestValue = scale;
+      addTearDown(tester.platformDispatcher.clearAllTestValues);
+      await tester.pumpWidget(app(fakeDependencies()));
+      await tester.pumpAndSettle();
+      await expectAccessible(tester);
+      expect(tester.takeException(), isNull);
+    });
+  }
 
   group('F3: forgiving input', () {
     testWidgets('"1,000" in en reads as a thousand, with a hint', (
@@ -161,7 +275,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.enterText(find.byType(EditableText), '1,000');
       await tester.pump();
-      expect(find.text('1 km'), findsOneWidget);
+      expect(shown(tester), '1 km');
       expect(find.text('Read as 1000'), findsOneWidget);
     });
 
@@ -177,7 +291,7 @@ void main() {
       clock.elapse(const Duration(milliseconds: 500));
       await tester.pump();
       expect(find.text('Kilometre (km)'), findsOneWidget);
-      expect(find.text('5,000 m'), findsOneWidget);
+      expect(shown(tester), '5,000 m');
       expect(
         tester.widget<EditableText>(find.byType(EditableText)).controller.text,
         '5',
@@ -198,7 +312,7 @@ void main() {
       clock.elapse(const Duration(milliseconds: 500));
       await tester.pump();
       expect(find.text('Lido como 5 ("kmh" ignorado)'), findsOneWidget);
-      expect(find.text('0,005 km'), findsOneWidget);
+      expect(shown(tester), '0,005 km');
     });
 
     testWidgets('invalid input keeps the text and asks for a number', (
@@ -212,7 +326,7 @@ void main() {
         'abc',
       );
       expect(find.text('Introduce un número'), findsOneWidget);
-      expect(find.text('—'), findsOneWidget);
+      expect(shown(tester), '—');
     });
   });
 
@@ -265,7 +379,7 @@ void main() {
       expect(find.text('Foot (ft)'), findsOneWidget);
       expect(find.text('Metre (m)'), findsOneWidget);
       expect(find.text('3'), findsOneWidget);
-      expect(find.text('0.9144 m'), findsOneWidget);
+      expect(shown(tester), '0.9144 m');
       expect(find.text('Choose a category'), findsNothing);
     });
 
