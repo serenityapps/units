@@ -9,6 +9,7 @@ import 'package:units/data/repositories/unit_catalog_repository.dart';
 import 'package:units/data/repositories/units_settings_repository.dart';
 import 'package:units/domain/conversion/conversion_engine.dart';
 import 'package:units/domain/conversion/unit_input_splitter.dart';
+import 'package:units/domain/conversion/unit_search.dart';
 import 'package:units/domain/models/category.dart';
 import 'package:units/domain/models/converter_state.dart';
 import 'package:units/domain/models/unit.dart';
@@ -134,6 +135,9 @@ class ConverterViewModel extends ChangeNotifier {
   late LocaleNumberParser _parser;
   late SignificantFormatter _formatter;
   late UnitInputSplitter _splitter;
+  UnitSearch? _search;
+  String _query = '';
+  List<UnitSearchGroup> _searchResults = const [];
 
   late ConverterState _state;
   late Unit _from;
@@ -189,7 +193,6 @@ class ConverterViewModel extends ChangeNotifier {
 
   /// The categories and units the pickers offer.
   List<UnitCategory> get categories => _catalog.categories;
-  List<Unit> get unitsInCategory => _catalog.unitsIn(_state.category);
   List<Unit> unitsIn(UnitCategory category) => _catalog.unitsIn(category);
 
   /// Follows the app's locale, for parsing and formatting.
@@ -211,10 +214,51 @@ class ConverterViewModel extends ChangeNotifier {
   /// The current language's unit names and aliases, so typed suffixes like
   /// "5 polegadas" or "5 kph" name a unit (F3).
   void setLabels(UnitLabels labels) {
+    final all = _allUnits;
     _splitter = UnitInputSplitter(
-      _allUnits,
+      all,
       aliases: (u) => [labels.name(u), ...labels.aliases(u)],
     );
+    _search = UnitSearch(all, labels);
+    _runSearch();
+  }
+
+  /// What the home search field holds (F5).
+  String get query => _query;
+
+  /// True while the search field has text: results replace the converter.
+  bool get searching => _query.trim().isNotEmpty;
+
+  /// Units matching [query], grouped by category, best group first.
+  List<UnitSearchGroup> get searchResults => _searchResults;
+
+  void setQuery(String query) {
+    if (query == _query) return;
+    _query = query;
+    _runSearch();
+    notifyListeners();
+  }
+
+  void clearSearch() => setQuery('');
+
+  void _runSearch() {
+    _searchResults = _search?.searchGrouped(_query) ?? const [];
+  }
+
+  /// A search result was tapped (§6.3): a unit of another category becomes
+  /// the from unit, with that category's default partner; one of this
+  /// category becomes the to unit (the units swap when it is the from
+  /// unit). The search clears.
+  void applySearchResult(Unit unit) {
+    _query = '';
+    _runSearch();
+    if (unit.category != _state.category) {
+      pickFrom(unit);
+    } else if (unit.id == _state.from) {
+      swap();
+    } else {
+      pickTo(unit);
+    }
   }
 
   List<Unit> get _allUnits => [
@@ -231,9 +275,37 @@ class ConverterViewModel extends ChangeNotifier {
 
   void swap() => _update(_state.copyWith(from: _to.id, to: _from.id));
 
-  void pickFrom(Unit unit) => _update(_state.copyWith(from: unit.id));
+  /// [unit] becomes the from unit; from another category it brings that
+  /// category and its default partner as the to unit.
+  void pickFrom(Unit unit) {
+    if (unit.category == _state.category) {
+      _update(_state.copyWith(from: unit.id));
+    } else {
+      _update(
+        _state.copyWith(
+          category: unit.category,
+          from: unit.id,
+          to: _partnerOf(unit).id,
+        ),
+      );
+    }
+  }
 
-  void pickTo(Unit unit) => _update(_state.copyWith(to: unit.id));
+  /// [unit] becomes the to unit; from another category it brings that
+  /// category and its default partner as the from unit.
+  void pickTo(Unit unit) {
+    if (unit.category == _state.category) {
+      _update(_state.copyWith(to: unit.id));
+    } else {
+      _update(
+        _state.copyWith(
+          category: unit.category,
+          from: _partnerOf(unit).id,
+          to: unit.id,
+        ),
+      );
+    }
+  }
 
   /// Switches category with its default pair; the typed value stays.
   void setCategory(UnitCategory category) {

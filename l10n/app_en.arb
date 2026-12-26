@@ -297,10 +297,6 @@
   "@invalidNumber": {
     "description": "Error under the value field when the text is not a number."
   },
-  "chooseUnit": "Choose a unit",
-  "@chooseUnit": {
-    "description": "Title of the screen or sheet where the user picks a unit."
-  },
   "chooseCategory": "Choose a category",
   "@chooseCategory": {
     "description": "Title of the screen that lists the categories (length, mass, ...) to pick one."
@@ -865,5 +861,45 @@
   "copyFailed": "Couldn't copy. Try again.",
   "@copyFailed": {
     "description": "Message when copying to the clipboard failed."
+  },
+  "searchUnits": "Search units",
+  "@searchUnits": {
+    "description": "Hint and screen reader label of the search field at the top of the converter."
+  },
+  "clearSearch": "Clear search",
+  "@clearSearch": {
+    "description": "Button that empties the search field (also under \"no unit matches\")."
+  },
+  "noUnitMatches": "No unit matches \"{query}\"",
+  "@noUnitMatches": {
+    "description": "Shown when a unit search finds nothing. {query} is what the user typed.",
+    "placeholders": {
+      "query": {
+        "type": "String",
+        "example": "fathom"
+      }
+    }
+  },
+  "searchInCategory": "Search in {category}",
+  "@searchInCategory": {
+    "description": "Hint of the search field in the unit list, which searches one category. {category} is the category name.",
+    "placeholders": {
+      "category": {
+        "type": "String",
+        "example": "Pressure"
+      }
+    }
+  },
+  "searchAllCategories": "Search all categories",
+  "@searchAllCategories": {
+    "description": "Switch in the unit list: when on, the search covers every category, not only the current one."
+  },
+  "fromUnitTitle": "Convert from",
+  "@fromUnitTitle": {
+    "description": "Title of the unit list opened from the unit converted from."
+  },
+  "toUnitTitle": "Convert to",
+  "@toUnitTitle": {
+    "description": "Title of the unit list opened from the unit converted to."
   }
 }

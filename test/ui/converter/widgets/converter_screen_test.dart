@@ -23,7 +23,7 @@ void main() {
     await pick(tester, 'From', 'Celsius');
     await pick(tester, 'To', 'Fahrenheit');
 
-    await tester.enterText(find.byType(EditableText), '100');
+    await tester.enterText(valueField, '100');
     await tester.pump();
     expect(shown(tester), '212 °F');
     expect(find.bySemanticsLabel('Result: 212, Fahrenheit'), findsOneWidget);
@@ -74,7 +74,7 @@ void main() {
   testWidgets('empty input shows an error and no result', (tester) async {
     await tester.pumpWidget(app(fakeDependencies()));
     await tester.pumpAndSettle();
-    await tester.enterText(find.byType(EditableText), '');
+    await tester.enterText(valueField, '');
     await tester.pump();
     expect(find.text('Enter a number'), findsOneWidget);
     expect(shown(tester), '—');
@@ -85,7 +85,7 @@ void main() {
     await tester.pumpAndSettle();
     await pick(tester, 'From', 'Kilometre');
     await pick(tester, 'To', 'Micrometre');
-    await tester.enterText(find.byType(EditableText), '1${'0' * 300}');
+    await tester.enterText(valueField, '1${'0' * 300}');
     await tester.pump();
     expect(shown(tester), 'Too large to show');
   });
@@ -96,10 +96,10 @@ void main() {
     await pick(tester, 'Category', 'Fuel economy');
     await pick(tester, 'From', 'Litres per 100 kilometres');
     await pick(tester, 'To', 'Miles per US gallon');
-    await tester.enterText(find.byType(EditableText), '0');
+    await tester.enterText(valueField, '0');
     await tester.pump();
     expect(shown(tester), "0 L/100 km can't be converted");
-    await tester.enterText(find.byType(EditableText), '5');
+    await tester.enterText(valueField, '5');
     await tester.pump();
     expect(shown(tester), '47.04291667 mpg');
   });
@@ -108,7 +108,7 @@ void main() {
     final clipboard = FakeClipboardService();
     await tester.pumpWidget(app(fakeDependencies(clipboard: clipboard)));
     await tester.pumpAndSettle();
-    await tester.enterText(find.byType(EditableText), '2500');
+    await tester.enterText(valueField, '2500');
     await tester.pump();
     await tester.tap(find.byType(BigReadout));
     await tester.pump();
@@ -120,7 +120,7 @@ void main() {
     await tester.pumpWidget(app(fakeDependencies(), 'pt'));
     await tester.pumpAndSettle();
     expect(find.text('Comprimento'), findsOneWidget);
-    await tester.enterText(find.byType(EditableText), '1,5');
+    await tester.enterText(valueField, '1,5');
     await tester.pump();
     expect(shown(tester), '0,0015 km');
   });
@@ -141,7 +141,7 @@ void main() {
         app(fakeDependencies(clipboard: clipboard, haptics: haptics)),
       );
       await tester.pumpAndSettle();
-      await tester.enterText(find.byType(EditableText), '2500');
+      await tester.enterText(valueField, '2500');
       await tester.pump();
       await tester.tap(find.bySemanticsLabel('More copy options'));
       await tester.pumpAndSettle();
@@ -193,7 +193,7 @@ void main() {
       await tester.pumpAndSettle();
       tester.takeAnnouncements();
       for (final text in ['2', '25', '250']) {
-        await tester.enterText(find.byType(EditableText), text);
+        await tester.enterText(valueField, text);
         await tester.pump();
         clock.elapse(const Duration(milliseconds: 100));
       }
@@ -273,7 +273,7 @@ void main() {
     ) async {
       await tester.pumpWidget(app(fakeDependencies()));
       await tester.pumpAndSettle();
-      await tester.enterText(find.byType(EditableText), '1,000');
+      await tester.enterText(valueField, '1,000');
       await tester.pump();
       expect(shown(tester), '1 km');
       expect(find.text('Read as 1000'), findsOneWidget);
@@ -292,10 +292,7 @@ void main() {
       await tester.pump();
       expect(find.text('Kilometre (km)'), findsOneWidget);
       expect(shown(tester), '5,000 m');
-      expect(
-        tester.widget<EditableText>(find.byType(EditableText)).controller.text,
-        '5',
-      );
+      expect(tester.widget<EditableText>(valueField).controller.text, '5');
       expect(
         tester.takeAnnouncements().map((a) => a.message),
         contains('Converting from Kilometre (km)'),
@@ -321,10 +318,7 @@ void main() {
       await tester.pumpWidget(app(fakeDependencies(), 'es'));
       await tester.pumpAndSettle();
       await input(tester, 'abc');
-      expect(
-        tester.widget<EditableText>(find.byType(EditableText)).controller.text,
-        'abc',
-      );
+      expect(tester.widget<EditableText>(valueField).controller.text, 'abc');
       expect(find.text('Introduce un número'), findsOneWidget);
       expect(shown(tester), '—');
     });
@@ -369,7 +363,7 @@ void main() {
       final clock = await start(tester);
       await pick(tester, 'From', 'Foot');
       await pick(tester, 'To', 'Metre');
-      await tester.enterText(find.byType(EditableText), '3');
+      await tester.enterText(valueField, '3');
       await tester.pump();
       clock.elapse(const Duration(milliseconds: 300));
       await tester.pump();
@@ -388,7 +382,7 @@ void main() {
     ) async {
       await start(tester);
       await pick(tester, 'Category', 'Mass');
-      await tester.enterText(find.byType(EditableText), '2');
+      await tester.enterText(valueField, '2');
       await tester.pump();
 
       // No time passes: only the pause relaunch sends can have saved it.

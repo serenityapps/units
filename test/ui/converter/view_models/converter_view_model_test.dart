@@ -63,7 +63,6 @@ void main() {
     expect(vm.inputInvalid, isFalse);
     expect(vm.canCopy, isTrue);
     expect(vm.categories, UnitCategory.values);
-    expect(vm.unitsInCategory, catalog.unitsIn(UnitCategory.length));
     expect(vm.unitsIn(UnitCategory.mass), catalog.unitsIn(UnitCategory.mass));
   });
 
@@ -456,6 +455,86 @@ void main() {
         const ReadAsIgnoring('1', 'x'),
         isNot(const ReadAsIgnoring('1', 'y')),
       );
+    });
+  });
+
+  group('F5: search', () {
+    ConverterViewModel withLabels([String locale = 'en']) =>
+        make()
+          ..setLabels(AppUnitLabels(lookupAppLocalizations(Locale(locale))));
+
+    test('no results before labels or for a blank query', () {
+      final vm = make()..setQuery('psi');
+      expect(vm.searching, isTrue);
+      expect(vm.searchResults, isEmpty);
+      vm.setQuery('  ');
+      expect(vm.searching, isFalse);
+    });
+
+    test('"psi" groups Pressure first, psi first; notifies once', () {
+      final vm = withLabels();
+      var notified = 0;
+      vm
+        ..addListener(() => notified++)
+        ..setQuery('psi')
+        ..setQuery('psi');
+      expect(notified, 1);
+      expect(vm.query, 'psi');
+      expect(vm.searchResults.first.category, UnitCategory.pressure);
+      expect(vm.searchResults.first.units.first, unit('psi'));
+    });
+
+    test('labels set later re-run the current query', () {
+      final vm = make()..setQuery('polegada');
+      vm.setLabels(AppUnitLabels(lookupAppLocalizations(const Locale('pt'))));
+      expect(vm.searchResults.first.units.first, unit('inch'));
+    });
+
+    test('a unit of another category becomes from, with its partner', () {
+      final vm = withLabels()..setQuery('psi');
+      vm.applySearchResult(unit('psi'));
+      expect(vm.category, UnitCategory.pressure);
+      expect(vm.from, unit('psi'));
+      expect(vm.to, isNot(unit('psi')));
+      expect(vm.query, isEmpty);
+      expect(vm.searchResults, isEmpty);
+    });
+
+    test('a unit of this category becomes the to unit', () {
+      final vm = withLabels()..applySearchResult(unit('foot'));
+      expect(vm.from, unit('metre'));
+      expect(vm.to, unit('foot'));
+    });
+
+    test('the from unit itself swaps the pair', () {
+      final vm = withLabels()..applySearchResult(unit('metre'));
+      expect(vm.from, unit('kilometre'));
+      expect(vm.to, unit('metre'));
+    });
+
+    test('clearSearch empties the query', () {
+      final vm = withLabels()
+        ..setQuery('psi')
+        ..clearSearch();
+      expect(vm.searching, isFalse);
+    });
+  });
+
+  group('picking across categories', () {
+    test('pickFrom another category brings its partner as to', () {
+      final vm = make()..pickFrom(unit('bar'));
+      expect(vm.category, UnitCategory.pressure);
+      expect(vm.from, unit('bar'));
+      expect(vm.to.category, UnitCategory.pressure);
+      expect(vm.to, isNot(unit('bar')));
+    });
+
+    test('pickTo another category brings its partner as from', () {
+      final vm = make()..pickTo(unit('gram'));
+      expect(vm.category, UnitCategory.mass);
+      expect(vm.to, unit('gram'));
+      expect(vm.from.category, UnitCategory.mass);
+      expect(vm.from, isNot(unit('gram')));
     });
   });
 

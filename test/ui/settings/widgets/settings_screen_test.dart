@@ -22,7 +22,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.enterText(find.byType(EditableText), '1234.5678');
+    await tester.enterText(valueField, '1234.5678');
     await tester.pump();
     expect(shown(tester), '1.2345678 km');
 

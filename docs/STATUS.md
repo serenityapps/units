@@ -20,9 +20,10 @@ Last update: 2026-12-26
 - Strict l10n: `@` description on every key, `app_en_US.arb` (meter, liter, metric ton), `test/l10n/arb_files_test.dart` fails CI on a missing or emptied translation, a lost placeholder or an undescribed key; locale smoke tests for en, en-US, pt, es (UNT-5).
 - F2 test on serenity_test `launchApp`/`relaunch` (real preferences file, app composed through `composeDependencies` as `main` does).
 - New converter layout (UNT-9): category header + `SerenitySheet`, Swap icon button with announcement, `BigReadout` (announce `always`, settle 500 ms) inside `CopyableValue` (tap → number, ⋮/long press → both forms, toast for menu copies and failures), haptic `success` through core `Haptics`; max width 600 dp; goldens ×4 + tablet + sheet.
+- Search (UNT-10): `UnitSearch` (domain, folded index per locale via `foldForSearch`, ranked exact > prefix > symbol prefix > contains > category), home search field with grouped results and back-clears-search (`PopScope`), `UnitPickerViewModel` + picker with category scope and "Search all categories"; cross-category picks bring the category's default partner.
 
 ## Next
-- UNT-10 onwards in roadmap `specs/units.md` §10.
+- UNT-11 onwards in roadmap `specs/units.md` §10.
 - Free-text input in the kit's NumberField (PLT-12) so F3 text like "5 km" can be typed.
 - Unit search and favorites.
 - Settings and support notice from app-core v0.2.

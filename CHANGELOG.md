@@ -14,6 +14,7 @@ All notable changes to this app are recorded here, following
 - Fuel economy: km/L, L/100 km, mpg (US) and mpg (imperial); 0 L/100 km says it can't be converted instead of showing infinity.
 - Unit names and aliases in English, Portuguese and Spanish ("polegadas", "kph", "lbs") are recognised after a typed number.
 - New converter layout (F1, F4, F8): the category is a header that opens a sheet of the 12 categories, Swap is a labelled icon button that announces the new pair, and the result is a big readout you tap to copy ("Copied 212", with a haptic) or long-press / ⋮ for "Copy 212" and "Copy 212 °F".
+- Search every unit by name, symbol or alias in your language from the top of the converter (F5): "psi", "polegada", "kph", accents and case ignored; results grouped by category; back clears the search. The unit list searches its category, or all of them with "Search all categories".
 - The result is read once it settles (not per keystroke), and a "Read result aloud" button appears while a screen reader is on (F16).
 
 ### Fixed

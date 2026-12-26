@@ -14,6 +14,7 @@ import 'package:units/ui/converter/widgets/category_sheet.dart';
 import 'package:units/ui/converter/widgets/choice_button.dart';
 import 'package:units/ui/converter/widgets/result_readout.dart';
 import 'package:units/ui/core/unit_labels.dart';
+import 'package:units/ui/core/unit_list.dart';
 
 /// Home: type a value, pick two units, read the result. Creates the
 /// [ConverterViewModel] for [ConverterView].
@@ -60,6 +61,8 @@ class _ConverterViewState extends State<ConverterView> {
     text: widget.viewModel.text,
   );
   late final AppLifecycleListener _lifecycle;
+  final _search = TextEditingController();
+  final _searchFocus = FocusNode();
 
   ConverterViewModel get _vm => widget.viewModel;
 
@@ -110,6 +113,8 @@ class _ConverterViewState extends State<ConverterView> {
       ..autoSwitch.removeListener(_announceSwitch);
     _lifecycle.dispose();
     _input.dispose();
+    _search.dispose();
+    _searchFocus.dispose();
     super.dispose();
   }
 
@@ -124,10 +129,29 @@ class _ConverterViewState extends State<ConverterView> {
   }
 
   Future<void> _pickUnit({required bool from}) async {
-    final picked = await Navigator.of(context)
-        .push(Routes.unitPicker(_vm.unitsInCategory));
+    final picked = await Navigator.of(context).push(
+      Routes.unitPicker(
+        category: _vm.category,
+        selected: from ? _vm.from.id : _vm.to.id,
+        from: from,
+      ),
+    );
     if (picked == null) return;
     from ? _vm.pickFrom(picked) : _vm.pickTo(picked);
+  }
+
+  /// Empties the search and returns to the converter (also system back with
+  /// text in the field, D38).
+  void _clearSearch() {
+    _search.clear();
+    _vm.clearSearch();
+    _searchFocus.unfocus();
+  }
+
+  void _useResult(Unit unit) {
+    _search.clear();
+    _searchFocus.unfocus();
+    _vm.applySearchResult(unit);
   }
 
   /// Swaps and says the new pair (F4).
@@ -169,16 +193,84 @@ class _ConverterViewState extends State<ConverterView> {
     _toast(command.error ? l.copyFailed : l.copiedValue(text!));
   }
 
+  Widget _converter(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final theme = SerenityTheme.of(context);
+    final from = _vm.from;
+    final to = _vm.to;
+    final categoryName = categoryNameOf(l, _vm.category);
+    return ListView(
+      padding: const EdgeInsets.all(SerenitySpacing.m),
+      children: [
+        ChoiceButton(
+          value: categoryName,
+          header: true,
+          semanticLabel: l.categoryButton(categoryName),
+          onTap: _pickCategory,
+        ),
+        const SizedBox(height: SerenitySpacing.s),
+        SerenityNumberField(
+          label: l.valueLabel,
+          controller: _input,
+          allowNegative: _vm.category == UnitCategory.temperature,
+          errorText: _vm.inputInvalid ? l.invalidNumber : null,
+          onChanged: _vm.setText,
+        ),
+        if (_vm.hint case final hint?)
+          Padding(
+            padding: const EdgeInsets.only(top: SerenitySpacing.xs),
+            child: Text(
+              switch (hint) {
+                ReadAs(:final number) => l.readAs(number),
+                ReadAsIgnoring(:final number, :final suffix) => l.readAsIgnored(
+                  number,
+                  suffix,
+                ),
+              },
+              style: theme.typography.caption.copyWith(
+                color: theme.colors.onSurfaceMuted,
+              ),
+            ),
+          ),
+        const SizedBox(height: SerenitySpacing.s),
+        ChoiceButton(
+          caption: l.fromLabel,
+          value: '${_name(from)} (${from.symbol})',
+          semanticLabel: l.fromUnitButton(_name(from)),
+          onTap: () => _pickUnit(from: true),
+        ),
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: SerenityIconButton(
+            icon: SerenityIcons.arrowUpDown,
+            label: l.swapUnits,
+            onPressed: _swap,
+          ),
+        ),
+        ChoiceButton(
+          caption: l.toLabel,
+          value: '${_name(to)} (${to.symbol})',
+          semanticLabel: l.toUnitButton(_name(to)),
+          onTap: () => _pickUnit(from: false),
+        ),
+        const SizedBox(height: SerenitySpacing.l),
+        ResultReadout(
+          viewModel: _vm,
+          unitName: _name,
+          clock: AppScope.of<AppDependencies>(context).clock,
+          onCopy: _copyTapped,
+          onCopyFromMenu: _copyFromMenu,
+        ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final theme = SerenityTheme.of(context);
     return ListenableBuilder(
       listenable: _vm,
       builder: (context, _) {
-        final from = _vm.from;
-        final to = _vm.to;
-        final categoryName = categoryNameOf(l, _vm.category);
         return SerenityScaffold(
           title: l.appTitle,
           actions: [
@@ -188,71 +280,46 @@ class _ConverterViewState extends State<ConverterView> {
               onPressed: () => Navigator.of(context).push(Routes.settings()),
             ),
           ],
-          body: Align(
-            alignment: Alignment.topCenter,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: converterMaxWidth),
-              child: ListView(
-                padding: const EdgeInsets.all(SerenitySpacing.m),
-                children: [
-                  ChoiceButton(
-                    value: categoryName,
-                    header: true,
-                    semanticLabel: l.categoryButton(categoryName),
-                    onTap: _pickCategory,
-                  ),
-                  const SizedBox(height: SerenitySpacing.s),
-                  SerenityNumberField(
-                    label: l.valueLabel,
-                    controller: _input,
-                    allowNegative: _vm.category == UnitCategory.temperature,
-                    errorText: _vm.inputInvalid ? l.invalidNumber : null,
-                    onChanged: _vm.setText,
-                  ),
-                  if (_vm.hint case final hint?)
+          body: PopScope(
+            canPop: !_vm.searching,
+            onPopInvokedWithResult: (didPop, _) {
+              if (!didPop) _clearSearch();
+            },
+            child: Align(
+              alignment: Alignment.topCenter,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: converterMaxWidth),
+                child: Column(
+                  children: [
                     Padding(
-                      padding: const EdgeInsets.only(top: SerenitySpacing.xs),
-                      child: Text(
-                        switch (hint) {
-                          ReadAs(:final number) => l.readAs(number),
-                          ReadAsIgnoring(:final number, :final suffix) =>
-                            l.readAsIgnored(number, suffix),
-                        },
-                        style: theme.typography.caption.copyWith(
-                          color: theme.colors.onSurfaceMuted,
-                        ),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: SerenitySpacing.m,
+                      ),
+                      child: SerenitySearchField(
+                        controller: _search,
+                        focusNode: _searchFocus,
+                        hint: l.searchUnits,
+                        clearLabel: l.clearSearch,
+                        onChanged: _vm.setQuery,
                       ),
                     ),
-                  const SizedBox(height: SerenitySpacing.s),
-                  ChoiceButton(
-                    caption: l.fromLabel,
-                    value: '${_name(from)} (${from.symbol})',
-                    semanticLabel: l.fromUnitButton(_name(from)),
-                    onTap: () => _pickUnit(from: true),
-                  ),
-                  Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: SerenityIconButton(
-                      icon: SerenityIcons.arrowUpDown,
-                      label: l.swapUnits,
-                      onPressed: _swap,
+                    Expanded(
+                      child: _vm.searching
+                          ? UnitList(
+                              groups: _vm.searchResults,
+                              padding: const EdgeInsets.symmetric(
+                                vertical: SerenitySpacing.s,
+                              ),
+                              emptyMessage: _vm.searchResults.isEmpty
+                                  ? l.noUnitMatches(_vm.query.trim())
+                                  : null,
+                              onClear: _clearSearch,
+                              onTap: _useResult,
+                            )
+                          : _converter(context),
                     ),
-                  ),
-                  ChoiceButton(
-                    caption: l.toLabel,
-                    value: '${_name(to)} (${to.symbol})',
-                    semanticLabel: l.toUnitButton(_name(to)),
-                    onTap: () => _pickUnit(from: false),
-                  ),
-                  const SizedBox(height: SerenitySpacing.l),
-                  ResultReadout(
-                    viewModel: _vm,
-                    unitName: _name,
-                    clock: AppScope.of<AppDependencies>(context).clock,
-                    onCopy: _copyTapped,
-                    onCopyFromMenu: _copyFromMenu,
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),

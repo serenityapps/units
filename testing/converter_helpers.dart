@@ -20,6 +20,12 @@ Future<void> input(WidgetTester tester, String text) async {
   await tester.pump();
 }
 
+/// The converter's value field (the search field is an EditableText too).
+final valueField = find.descendant(
+  of: find.byType(SerenityNumberField),
+  matching: find.byType(EditableText),
+);
+
 /// The category header, the from unit or the to unit.
 Finder choice(String row) => row == 'Category'
     ? find.byWidgetPredicate((w) => w is ChoiceButton && w.header)
@@ -28,14 +34,19 @@ Finder choice(String row) => row == 'Category'
 Future<void> pick(WidgetTester tester, String row, String item) async {
   await tester.tap(choice(row));
   await tester.pumpAndSettle();
-  await tester.scrollUntilVisible(
-    find.text(item).last,
-    200,
-    scrollable: find.byType(Scrollable).last,
-  );
-  await tester.tap(find.text(item).last);
+  final entry = find.widgetWithText(SerenityListTile, item);
+  await tester.scrollUntilVisible(entry, 200, scrollable: listScrollable());
+  await tester.tap(entry);
   await tester.pumpAndSettle();
 }
+
+/// The scrollable of the list on top (sheet or picker), not a text field's.
+Finder listScrollable() => find
+    .ancestor(
+      of: find.byType(SerenityListTile).last,
+      matching: find.byType(Scrollable),
+    )
+    .first;
 
 /// The result as shown: value and unit symbol ("212 °F").
 String shown(WidgetTester tester) {

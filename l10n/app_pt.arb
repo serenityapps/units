@@ -73,7 +73,6 @@
   "valueLabel": "Valor",
   "swapUnits": "Inverter unidades",
   "invalidNumber": "Digite um número",
-  "chooseUnit": "Escolha uma unidade",
   "chooseCategory": "Escolha uma categoria",
   "resultTooLarge": "Grande demais para mostrar",
   "readAs": "Lido como {number}",
@@ -192,5 +191,12 @@
   "unitsSwapped": "Convertendo de {from} para {to}",
   "fromLabel": "De",
   "toLabel": "Para",
-  "copyFailed": "Não foi possível copiar. Tente de novo."
+  "copyFailed": "Não foi possível copiar. Tente de novo.",
+  "searchUnits": "Buscar unidades",
+  "clearSearch": "Limpar busca",
+  "noUnitMatches": "Nenhuma unidade corresponde a \"{query}\"",
+  "searchInCategory": "Buscar em {category}",
+  "searchAllCategories": "Buscar em todas as categorias",
+  "fromUnitTitle": "Converter de",
+  "toUnitTitle": "Converter para"
 }
