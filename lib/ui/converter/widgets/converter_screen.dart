@@ -11,10 +11,12 @@ import 'package:units/domain/models/unit.dart';
 import 'package:units/l10n/app_localizations.dart';
 import 'package:units/routing/routes.dart';
 import 'package:units/ui/all_units/widgets/all_units_sheet.dart';
+import 'package:units/ui/converter/view_models/converter_idle.dart';
 import 'package:units/ui/converter/view_models/converter_view_model.dart';
 import 'package:units/ui/converter/widgets/category_sheet.dart';
 import 'package:units/ui/converter/widgets/chips_row.dart';
 import 'package:units/ui/converter/widgets/choice_button.dart';
+import 'package:units/ui/converter/widgets/gap_when_shown.dart';
 import 'package:units/ui/converter/widgets/result_readout.dart';
 import 'package:units/ui/core/unit_labels.dart';
 import 'package:units/ui/core/unit_list.dart';
@@ -80,14 +82,67 @@ class _ConverterViewState extends State<ConverterView> {
   final _search = TextEditingController();
   final _searchFocus = FocusNode();
 
+  /// The supporter card's idle moment (F15); made once the app's
+  /// dependencies are reachable.
+  ConverterIdle? _idle;
+
   ConverterViewModel get _vm => widget.viewModel;
 
   @override
   void initState() {
     super.initState();
     _lifecycle = AppLifecycleListener(onPause: () => unawaited(_vm.onPaused()));
-    _vm.addListener(_syncText);
+    _vm
+      ..addListener(_syncText)
+      ..addListener(_syncResult);
     _vm.autoSwitch.addListener(_announceSwitch);
+    FocusManager.instance.addListener(_syncFocus);
+  }
+
+  void _syncResult() => _idle?.result = (_vm.result, _vm.to.id);
+
+  /// Whether a text field (value or search) has focus; read after the
+  /// frame, when the focused element is settled in the tree.
+  void _syncFocus() {
+    WidgetsBinding.instance
+      ..addPostFrameCallback((_) {
+        final focused = FocusManager.instance.primaryFocus?.context;
+        if (!mounted) return;
+        _idle?.fieldFocused =
+            focused != null &&
+            focused.mounted &&
+            focused.findAncestorWidgetOfExactType<EditableText>() != null;
+      })
+      ..ensureVisualUpdate();
+  }
+
+  /// Before each idle moment: record this session's use so far, and ask
+  /// the store for the price once the card's other rules pass (core's slot
+  /// asks only when it is first built, which can be before this session
+  /// was counted).
+  Future<void> _beforeIdle(AppDependencies deps) async {
+    await deps.usage.checkpoint();
+    final supporter = deps.supporter;
+    if (deps.supportPolicy.eligible &&
+        !supporter.isSupporter &&
+        supporter.availability != SupportAvailability.available) {
+      await supporter.refresh();
+    }
+  }
+
+  /// Route and keyboard state, read after the frame (they change while the
+  /// tree builds, and the card's slot listens).
+  void _syncScreen() {
+    final idle = _idle;
+    if (idle == null) return;
+    final onScreen = ModalRoute.isCurrentOf(context) ?? true;
+    final keyboard = MediaQuery.viewInsetsOf(context).bottom > 0;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      idle
+        ..onScreen = onScreen
+        ..keyboardOpen = keyboard;
+    });
   }
 
   /// The view model rewrote the text ("5 km" → "5"): show it, cursor at end.
@@ -125,13 +180,26 @@ class _ConverterViewState extends State<ConverterView> {
         ),
       )
       ..setLabels(AppUnitLabels(AppLocalizations.of(context)));
+    if (_idle == null) {
+      final deps = AppScope.of<AppDependencies>(context);
+      _idle = ConverterIdle(
+        clock: deps.clock,
+        beforeIdle: () => _beforeIdle(deps),
+      );
+      _syncResult();
+      _syncFocus();
+    }
+    _syncScreen();
   }
 
   @override
   void dispose() {
     _vm
       ..removeListener(_syncText)
+      ..removeListener(_syncResult)
       ..autoSwitch.removeListener(_announceSwitch);
+    FocusManager.instance.removeListener(_syncFocus);
+    _idle?.dispose();
     _lifecycle.dispose();
     _input.dispose();
     _search.dispose();
@@ -339,6 +407,7 @@ class _ConverterViewState extends State<ConverterView> {
             onClose: () => unawaited(_vm.closeCopyTip()),
           ),
         ],
+        _supportSlot(context),
         const SizedBox(height: SerenitySpacing.s),
         Row(
           children: [
@@ -363,6 +432,24 @@ class _ConverterViewState extends State<ConverterView> {
           ],
         ),
       ],
+    );
+  }
+
+  /// The supporter card's place: below the result, in the flow, never over
+  /// it (F15, units.md §8.6). Core decides whether it shows.
+  Widget _supportSlot(BuildContext context) {
+    final deps = AppScope.of<AppDependencies>(context);
+    return GapWhenShown(
+      // Keeps the slot's state when lines above it come and go.
+      key: const ValueKey('supportSlot'),
+      gap: SerenitySpacing.s,
+      child: SupportPromptSlot(
+        policy: deps.supportPolicy,
+        supporter: deps.supporter,
+        isIdle: _idle!,
+        about: aboutUnits(AppLocalizations.of(context)),
+        launcher: deps.launcher,
+      ),
     );
   }
 

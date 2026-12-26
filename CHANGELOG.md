@@ -22,6 +22,7 @@ All notable changes to this app are recorded here, following
 - The result is read once it settles (not per keystroke), and a "Read result aloud" button appears while a screen reader is on (F16).
 - Settings is the platform's (F14): Conversion (Precision, Remember recent conversions, Clear recents), then Appearance (system, light, dark), Haptics, Support and rate, and Help and about with version, source code, open-source licences, privacy and diagnostics. 7 rows.
 - A one-time tip under the result, "Tap the result to copy it", closes for good with × (F17); it and three more tips are in Settings → Help and about → Help and tips.
+- The platform's supporter card (F15) appears below the result, never over it, only at an idle moment (no field focused, keyboard closed, the converter on top, the result unchanged for 2 s), from the 3rd session on a 2nd day after 10 minutes of use, never on install day or to a supporter, and only once: ignoring it counts as "No thanks". It shows the store's price and "once"; Support and rate in Settings always works.
 
 ### Fixed
 - "1,000" in English was read as 1.

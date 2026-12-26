@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/widgets.dart';
 import 'package:serenity_core/serenity_core.dart';
 
@@ -39,6 +41,8 @@ class AppDependencies {
     required this.appearance,
     required this.launcher,
     required this.supporter,
+    required this.supportPolicy,
+    required this.usage,
     this.licences = const LicenceSources(),
   });
 
@@ -59,8 +63,15 @@ class AppDependencies {
   /// The only way the app opens a link (source code, store pages).
   final SafeLauncher launcher;
 
-  /// The supporter purchase, for Settings → Support and rate.
+  /// The supporter purchase, for Settings → Support and rate and the card.
   final SupportActions supporter;
+
+  /// When the unrequested supporter card may show (F15, PLATFORM §7.5).
+  final SupportPromptPolicy supportPolicy;
+
+  /// Counts sessions and foreground time for [supportPolicy]; [UnitsApp]
+  /// starts it.
+  final UsageTracker usage;
 
   /// Where Open-source licences reads from.
   final LicenceSources licences;
@@ -86,6 +97,7 @@ AppDependencies composeDependencies({
     appKey: appKey,
     stores: stores ?? unsavedKeyValueStores(),
   );
+  final supportPolicy = SupportPromptPolicy(prefs: prefs, clock: clock);
   return AppDependencies(
     catalog: ConstUnitCatalogRepository(),
     engine: const ConversionEngine(),
@@ -105,11 +117,14 @@ AppDependencies composeDependencies({
       prefs: prefs,
       clock: clock,
     ),
+    supportPolicy: supportPolicy,
+    usage: UsageTracker(supportPolicy, clock: clock),
   );
 }
 
-/// The app: localization, theme and the first route.
-class UnitsApp extends StatelessWidget {
+/// The app: localization, theme and the first route. Counts the session
+/// and foreground time ([AppDependencies.usage]) while it is mounted.
+class UnitsApp extends StatefulWidget {
   const UnitsApp({
     super.key,
     required this.dependencies,
@@ -127,15 +142,45 @@ class UnitsApp extends StatelessWidget {
   final List<LocalizationsDelegate<Object?>>? localizationsDelegates;
 
   @override
+  State<UnitsApp> createState() => _UnitsAppState();
+}
+
+class _UnitsAppState extends State<UnitsApp> {
+  @override
+  void initState() {
+    super.initState();
+    unawaited(widget.dependencies.usage.start());
+  }
+
+  /// New dependencies are a new app (a relaunch in tests can reuse this
+  /// state): the old tracker stops, the new one counts.
+  @override
+  void didUpdateWidget(UnitsApp old) {
+    super.didUpdateWidget(old);
+    if (old.dependencies == widget.dependencies) return;
+    unawaited(old.dependencies.usage.stop());
+    unawaited(widget.dependencies.usage.start());
+  }
+
+  @override
+  void dispose() {
+    unawaited(widget.dependencies.usage.stop());
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final deps = widget.dependencies;
     return AppScope<AppDependencies>(
-      dependencies: dependencies,
+      dependencies: deps,
       child: SerenityShell(
+        // Everything below is built from deps: new ones rebuild it all.
+        key: ObjectKey(deps),
         title: 'Units',
-        appearance: dependencies.appearance,
-        locale: locale,
+        appearance: deps.appearance,
+        locale: widget.locale,
         localizationsDelegates:
-            localizationsDelegates ?? const [AppLocalizations.delegate],
+            widget.localizationsDelegates ?? const [AppLocalizations.delegate],
         supportedLocales: AppLocalizations.supportedLocales,
         home: Routes.home(),
       ),
