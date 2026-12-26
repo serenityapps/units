@@ -20,9 +20,7 @@ Future<void> input(WidgetTester tester, String text) async {
   tester
       .widget<ConverterView>(find.byType(ConverterView))
       .viewModel
-      .setText(
-        text,
-      );
+      .setText(text);
   await tester.pump();
 }
 

@@ -60,9 +60,7 @@ class _ConverterViewState extends State<ConverterView> {
   @override
   void initState() {
     super.initState();
-    _lifecycle = AppLifecycleListener(
-      onPause: () => unawaited(_vm.onPaused()),
-    );
+    _lifecycle = AppLifecycleListener(onPause: () => unawaited(_vm.onPaused()));
     _vm.addListener(_syncText);
     _vm.autoSwitch.addListener(_announceSwitch);
   }
@@ -120,9 +118,8 @@ class _ConverterViewState extends State<ConverterView> {
   }
 
   Future<void> _pickUnit({required bool from}) async {
-    final picked = await Navigator.of(
-      context,
-    ).push(Routes.unitPicker(_vm.unitsInCategory));
+    final picked = await Navigator.of(context)
+        .push(Routes.unitPicker(_vm.unitsInCategory));
     if (picked == null) return;
     from ? _vm.pickFrom(picked) : _vm.pickTo(picked);
   }

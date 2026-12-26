@@ -361,8 +361,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/serenity_core"
-      ref: cb7c32bd7343bed17b7654a639846b6b22a316fc
-      resolved-ref: cb7c32bd7343bed17b7654a639846b6b22a316fc
+      ref: caaff5072d9711207e756708640673fc8afae074
+      resolved-ref: caaff5072d9711207e756708640673fc8afae074
       url: "https://github.com/serenityapps/kit"
     source: git
     version: "0.3.0"
@@ -370,8 +370,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/serenity_text"
-      ref: cb7c32bd7343bed17b7654a639846b6b22a316fc
-      resolved-ref: cb7c32bd7343bed17b7654a639846b6b22a316fc
+      ref: caaff5072d9711207e756708640673fc8afae074
+      resolved-ref: caaff5072d9711207e756708640673fc8afae074
       url: "https://github.com/serenityapps/kit"
     source: git
     version: "0.3.0"
@@ -379,8 +379,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/serenity_time"
-      ref: cb7c32bd7343bed17b7654a639846b6b22a316fc
-      resolved-ref: cb7c32bd7343bed17b7654a639846b6b22a316fc
+      ref: caaff5072d9711207e756708640673fc8afae074
+      resolved-ref: caaff5072d9711207e756708640673fc8afae074
       url: "https://github.com/serenityapps/kit"
     source: git
     version: "0.3.0"
@@ -388,8 +388,8 @@ packages:
     dependency: "direct dev"
     description:
       path: "packages/serenity_tool"
-      ref: cb7c32bd7343bed17b7654a639846b6b22a316fc
-      resolved-ref: cb7c32bd7343bed17b7654a639846b6b22a316fc
+      ref: caaff5072d9711207e756708640673fc8afae074
+      resolved-ref: caaff5072d9711207e756708640673fc8afae074
       url: "https://github.com/serenityapps/kit"
     source: git
     version: "0.3.0"
@@ -397,8 +397,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/serenity_ui"
-      ref: cb7c32bd7343bed17b7654a639846b6b22a316fc
-      resolved-ref: cb7c32bd7343bed17b7654a639846b6b22a316fc
+      ref: caaff5072d9711207e756708640673fc8afae074
+      resolved-ref: caaff5072d9711207e756708640673fc8afae074
       url: "https://github.com/serenityapps/kit"
     source: git
     version: "0.3.0"

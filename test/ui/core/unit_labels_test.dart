@@ -22,10 +22,7 @@ void main() {
 
   test('aliases are trimmed lists; units without aliases have none', () {
     final en = lookupAppLocalizations(const Locale('en'));
-    expect(unitAliases(en, const UnitId('kilometrePerHour')), [
-      'kph',
-      'km/hr',
-    ]);
+    expect(unitAliases(en, const UnitId('kilometrePerHour')), ['kph', 'km/hr']);
     expect(unitAliases(en, const UnitId('kelvin')), isEmpty);
     final pt = lookupAppLocalizations(const Locale('pt'));
     expect(unitAliases(pt, const UnitId('inch')), contains('polegadas'));

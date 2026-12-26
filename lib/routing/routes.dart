@@ -27,9 +27,8 @@ abstract final class Routes {
   );
 
   /// Pops with the picked unit, or null when the user goes back.
-  static Route<Unit> unitPicker(List<Unit> units) => SerenityPageRoute<Unit>(
-    builder: (_) => UnitPickerScreen(units: units),
-  );
+  static Route<Unit> unitPicker(List<Unit> units) =>
+      SerenityPageRoute<Unit>(builder: (_) => UnitPickerScreen(units: units));
 
   static Route<void> settings() =>
       SerenityPageRoute<void>(builder: (_) => const SettingsScreen());

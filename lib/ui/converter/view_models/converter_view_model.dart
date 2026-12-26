@@ -223,9 +223,7 @@ class ConverterViewModel extends ChangeNotifier {
   void setCategory(UnitCategory category) {
     if (category == _state.category) return;
     final (from, to) = _defaultPair(category);
-    _update(
-      _state.copyWith(category: category, from: from.id, to: to.id),
-    );
+    _update(_state.copyWith(category: category, from: from.id, to: to.id));
   }
 
   /// The app is going to the background: save now, not after the delay.
@@ -308,14 +306,11 @@ class ConverterViewModel extends ChangeNotifier {
         return;
       case NumberOk(value: final v, :final readAs):
         value = v;
-        final plain =
-            SignificantFormatter(
-              _locale,
-            ).format(
-              v,
-              p: const DigitPrecision.auto(maxSignificant: 15),
-              grouping: false,
-            );
+        final plain = SignificantFormatter(_locale).format(
+          v,
+          p: const DigitPrecision.auto(maxSignificant: 15),
+          grouping: false,
+        );
         final suffix = _unmatchedSuffix;
         _hint = suffix != null
             ? ReadAsIgnoring(plain, suffix)

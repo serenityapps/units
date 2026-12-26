@@ -67,11 +67,7 @@ class UnitInputSplitter {
         return SplitInvalid(reason);
       case NumberOk(:final value, :final readAs, :final ignoredSuffix):
         if (ignoredSuffix == null) {
-          return SplitNumber(
-            value: value,
-            numberText: text,
-            readAs: readAs,
-          );
+          return SplitNumber(value: value, numberText: text, readAs: readAs);
         }
         final trimmed = text.trim();
         final numberText = trimmed
