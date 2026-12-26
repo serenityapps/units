@@ -21,3 +21,4 @@ All notable changes to this app are recorded here, following
 ### Changed
 - Results are formatted by serenity_text's SignificantFormatter: Auto shows up to 10 significant digits instead of at most 6 decimals.
 - The category is picked from a row on the converter instead of a separate start screen.
+- American English (en-US) shows meter, liter and metric ton; other English keeps metre, litre and tonne.

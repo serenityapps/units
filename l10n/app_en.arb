@@ -1,9 +1,16 @@
 {
   "@@locale": "en",
   "appTitle": "Units",
+  "@appTitle": {
+    "description": "Name of the app, shown as the launcher label and the title of the converter screen."
+  },
   "categoriesTitle": "Convert",
+  "@categoriesTitle": {
+    "description": "Title of the category list (verb: \"convert\" units)."
+  },
   "unitCount": "{count, plural, =1{1 unit} other{{count} units}}",
   "@unitCount": {
+    "description": "How many units a category has, under its name in the category list.",
     "placeholders": {
       "count": {
         "type": "int"
@@ -11,82 +18,313 @@
     }
   },
   "category_length": "Length",
+  "@category_length": {
+    "description": "Name of the length category of units, shown as the category header on the converter and in the category list."
+  },
   "category_mass": "Mass",
+  "@category_mass": {
+    "description": "Name of the mass category of units, shown as the category header on the converter and in the category list."
+  },
   "category_temperature": "Temperature",
+  "@category_temperature": {
+    "description": "Name of the temperature category of units, shown as the category header on the converter and in the category list."
+  },
   "category_volume": "Volume",
+  "@category_volume": {
+    "description": "Name of the volume category of units, shown as the category header on the converter and in the category list."
+  },
   "category_area": "Area",
+  "@category_area": {
+    "description": "Name of the area category of units, shown as the category header on the converter and in the category list."
+  },
   "category_speed": "Speed",
+  "@category_speed": {
+    "description": "Name of the speed category of units, shown as the category header on the converter and in the category list."
+  },
   "category_time": "Time",
+  "@category_time": {
+    "description": "Name of the time category of units, shown as the category header on the converter and in the category list."
+  },
   "category_data": "Digital storage",
+  "@category_data": {
+    "description": "Name of the digital storage category of units, shown as the category header on the converter and in the category list."
+  },
   "unit_metre": "Metre",
+  "@unit_metre": {
+    "description": "Name of the unit \"metre\" (length), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_kilometre": "Kilometre",
+  "@unit_kilometre": {
+    "description": "Name of the unit \"kilometre\" (length), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_centimetre": "Centimetre",
+  "@unit_centimetre": {
+    "description": "Name of the unit \"centimetre\" (length), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_millimetre": "Millimetre",
+  "@unit_millimetre": {
+    "description": "Name of the unit \"millimetre\" (length), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_micrometre": "Micrometre",
+  "@unit_micrometre": {
+    "description": "Name of the unit \"micrometre\" (length), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_mile": "Mile",
+  "@unit_mile": {
+    "description": "Name of the unit \"mile\" (length), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_yard": "Yard",
+  "@unit_yard": {
+    "description": "Name of the unit \"yard\" (length), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_foot": "Foot",
+  "@unit_foot": {
+    "description": "Name of the unit \"foot\" (length), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_inch": "Inch",
+  "@unit_inch": {
+    "description": "Name of the unit \"inch\" (length), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_nauticalMile": "Nautical mile",
+  "@unit_nauticalMile": {
+    "description": "Name of the unit \"nauticalMile\" (length), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_kilogram": "Kilogram",
+  "@unit_kilogram": {
+    "description": "Name of the unit \"kilogram\" (mass), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_gram": "Gram",
+  "@unit_gram": {
+    "description": "Name of the unit \"gram\" (mass), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_milligram": "Milligram",
+  "@unit_milligram": {
+    "description": "Name of the unit \"milligram\" (mass), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_tonne": "Tonne",
+  "@unit_tonne": {
+    "description": "Name of the unit \"tonne\" (mass), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_pound": "Pound",
+  "@unit_pound": {
+    "description": "Name of the unit \"pound\" (mass), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_ounce": "Ounce",
+  "@unit_ounce": {
+    "description": "Name of the unit \"ounce\" (mass), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_stone": "Stone",
+  "@unit_stone": {
+    "description": "Name of the unit \"stone\" (mass), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_kelvin": "Kelvin",
+  "@unit_kelvin": {
+    "description": "Name of the unit \"kelvin\" (temperature), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_celsius": "Celsius",
+  "@unit_celsius": {
+    "description": "Name of the unit \"celsius\" (temperature), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_fahrenheit": "Fahrenheit",
+  "@unit_fahrenheit": {
+    "description": "Name of the unit \"fahrenheit\" (temperature), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_cubicMetre": "Cubic metre",
+  "@unit_cubicMetre": {
+    "description": "Name of the unit \"cubicMetre\" (volume), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_litre": "Litre",
+  "@unit_litre": {
+    "description": "Name of the unit \"litre\" (volume), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_millilitre": "Millilitre",
+  "@unit_millilitre": {
+    "description": "Name of the unit \"millilitre\" (volume), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_usGallon": "US gallon",
+  "@unit_usGallon": {
+    "description": "Name of the unit \"usGallon\" (volume), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_usQuart": "US quart",
+  "@unit_usQuart": {
+    "description": "Name of the unit \"usQuart\" (volume), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_usPint": "US pint",
+  "@unit_usPint": {
+    "description": "Name of the unit \"usPint\" (volume), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_usCup": "US cup",
+  "@unit_usCup": {
+    "description": "Name of the unit \"usCup\" (volume), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_usFluidOunce": "US fluid ounce",
+  "@unit_usFluidOunce": {
+    "description": "Name of the unit \"usFluidOunce\" (volume), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_tablespoon": "Tablespoon",
+  "@unit_tablespoon": {
+    "description": "Name of the unit \"tablespoon\" (volume), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_teaspoon": "Teaspoon",
+  "@unit_teaspoon": {
+    "description": "Name of the unit \"teaspoon\" (volume), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_imperialGallon": "Imperial gallon",
+  "@unit_imperialGallon": {
+    "description": "Name of the unit \"imperialGallon\" (volume), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_squareMetre": "Square metre",
+  "@unit_squareMetre": {
+    "description": "Name of the unit \"squareMetre\" (area), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_squareKilometre": "Square kilometre",
+  "@unit_squareKilometre": {
+    "description": "Name of the unit \"squareKilometre\" (area), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_squareCentimetre": "Square centimetre",
+  "@unit_squareCentimetre": {
+    "description": "Name of the unit \"squareCentimetre\" (area), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_hectare": "Hectare",
+  "@unit_hectare": {
+    "description": "Name of the unit \"hectare\" (area), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_acre": "Acre",
+  "@unit_acre": {
+    "description": "Name of the unit \"acre\" (area), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_squareFoot": "Square foot",
+  "@unit_squareFoot": {
+    "description": "Name of the unit \"squareFoot\" (area), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_squareInch": "Square inch",
+  "@unit_squareInch": {
+    "description": "Name of the unit \"squareInch\" (area), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_squareMile": "Square mile",
+  "@unit_squareMile": {
+    "description": "Name of the unit \"squareMile\" (area), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_metrePerSecond": "Metre per second",
+  "@unit_metrePerSecond": {
+    "description": "Name of the unit \"metrePerSecond\" (speed), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_kilometrePerHour": "Kilometre per hour",
+  "@unit_kilometrePerHour": {
+    "description": "Name of the unit \"kilometrePerHour\" (speed), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_milePerHour": "Mile per hour",
+  "@unit_milePerHour": {
+    "description": "Name of the unit \"milePerHour\" (speed), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_knot": "Knot",
+  "@unit_knot": {
+    "description": "Name of the unit \"knot\" (speed), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_footPerSecond": "Foot per second",
+  "@unit_footPerSecond": {
+    "description": "Name of the unit \"footPerSecond\" (speed), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_second": "Second",
+  "@unit_second": {
+    "description": "Name of the unit \"second\" (time), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_millisecond": "Millisecond",
+  "@unit_millisecond": {
+    "description": "Name of the unit \"millisecond\" (time), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_minute": "Minute",
+  "@unit_minute": {
+    "description": "Name of the unit \"minute\" (time), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_hour": "Hour",
+  "@unit_hour": {
+    "description": "Name of the unit \"hour\" (time), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_day": "Day",
+  "@unit_day": {
+    "description": "Name of the unit \"day\" (time), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_week": "Week",
+  "@unit_week": {
+    "description": "Name of the unit \"week\" (time), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_year": "Year (365 days)",
+  "@unit_year": {
+    "description": "Name of the unit \"year\" (time), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_byte": "Byte",
+  "@unit_byte": {
+    "description": "Name of the unit \"byte\" (digital storage), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_bit": "Bit",
+  "@unit_bit": {
+    "description": "Name of the unit \"bit\" (digital storage), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_kilobyte": "Kilobyte",
+  "@unit_kilobyte": {
+    "description": "Name of the unit \"kilobyte\" (digital storage), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_megabyte": "Megabyte",
+  "@unit_megabyte": {
+    "description": "Name of the unit \"megabyte\" (digital storage), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_gigabyte": "Gigabyte",
+  "@unit_gigabyte": {
+    "description": "Name of the unit \"gigabyte\" (digital storage), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_terabyte": "Terabyte",
+  "@unit_terabyte": {
+    "description": "Name of the unit \"terabyte\" (digital storage), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_kibibyte": "Kibibyte",
+  "@unit_kibibyte": {
+    "description": "Name of the unit \"kibibyte\" (digital storage), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_mebibyte": "Mebibyte",
+  "@unit_mebibyte": {
+    "description": "Name of the unit \"mebibyte\" (digital storage), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_gibibyte": "Gibibyte",
+  "@unit_gibibyte": {
+    "description": "Name of the unit \"gibibyte\" (digital storage), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "valueLabel": "Value",
+  "@valueLabel": {
+    "description": "Label of the field where the user types the number to convert."
+  },
   "fromLabel": "From",
+  "@fromLabel": {
+    "description": "Label before the unit converted from (e.g. \"From: Metre\")."
+  },
   "toLabel": "To",
+  "@toLabel": {
+    "description": "Label before the unit converted to (e.g. \"To: Foot\")."
+  },
   "swapUnits": "Swap units",
+  "@swapUnits": {
+    "description": "Accessible label of the button that exchanges the from and to units."
+  },
   "copyResult": "Copy result",
+  "@copyResult": {
+    "description": "Label of the action that copies the result to the clipboard."
+  },
   "copied": "Copied",
+  "@copied": {
+    "description": "Short confirmation after the result was copied to the clipboard."
+  },
   "invalidNumber": "Enter a number",
+  "@invalidNumber": {
+    "description": "Error under the value field when the text is not a number."
+  },
   "chooseUnit": "Choose a unit",
+  "@chooseUnit": {
+    "description": "Title of the screen or sheet where the user picks a unit."
+  },
   "resultLabel": "Result",
+  "@resultLabel": {
+    "description": "Accessible label of the converted result."
+  },
   "chooseCategory": "Choose a category",
   "@chooseCategory": {
     "description": "Title of the screen that lists the categories (length, mass, ...) to pick one."
@@ -134,39 +372,141 @@
     }
   },
   "category_pressure": "Pressure",
+  "@category_pressure": {
+    "description": "Name of the pressure category of units, shown as the category header on the converter and in the category list."
+  },
   "category_energy": "Energy",
+  "@category_energy": {
+    "description": "Name of the energy category of units, shown as the category header on the converter and in the category list."
+  },
   "category_power": "Power",
+  "@category_power": {
+    "description": "Name of the power category of units, shown as the category header on the converter and in the category list."
+  },
   "unit_decimetre": "Decimetre",
+  "@unit_decimetre": {
+    "description": "Name of the unit \"decimetre\" (length), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_carat": "Carat",
+  "@unit_carat": {
+    "description": "Name of the unit \"carat\" (mass), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_usLegalCup": "US legal cup (240 mL, nutrition labels)",
+  "@unit_usLegalCup": {
+    "description": "Name of the unit \"usLegalCup\" (volume), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_metricCup": "Metric cup (250 mL)",
+  "@unit_metricCup": {
+    "description": "Name of the unit \"metricCup\" (volume), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_imperialPint": "Imperial pint",
+  "@unit_imperialPint": {
+    "description": "Name of the unit \"imperialPint\" (volume), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_imperialFluidOunce": "Imperial fluid ounce",
+  "@unit_imperialFluidOunce": {
+    "description": "Name of the unit \"imperialFluidOunce\" (volume), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_pascal": "Pascal",
+  "@unit_pascal": {
+    "description": "Name of the unit \"pascal\" (pressure), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_hectopascal": "Hectopascal",
+  "@unit_hectopascal": {
+    "description": "Name of the unit \"hectopascal\" (pressure), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_kilopascal": "Kilopascal",
+  "@unit_kilopascal": {
+    "description": "Name of the unit \"kilopascal\" (pressure), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_megapascal": "Megapascal",
+  "@unit_megapascal": {
+    "description": "Name of the unit \"megapascal\" (pressure), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_bar": "Bar",
+  "@unit_bar": {
+    "description": "Name of the unit \"bar\" (pressure), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_millibar": "Millibar",
+  "@unit_millibar": {
+    "description": "Name of the unit \"millibar\" (pressure), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_psi": "Pound per square inch",
+  "@unit_psi": {
+    "description": "Name of the unit \"psi\" (pressure), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_atmosphere": "Standard atmosphere",
+  "@unit_atmosphere": {
+    "description": "Name of the unit \"atmosphere\" (pressure), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_millimetreOfMercury": "Millimetre of mercury",
+  "@unit_millimetreOfMercury": {
+    "description": "Name of the unit \"millimetreOfMercury\" (pressure), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_inchOfMercury": "Inch of mercury",
+  "@unit_inchOfMercury": {
+    "description": "Name of the unit \"inchOfMercury\" (pressure), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_kilogramForcePerSquareCentimetre": "Kilogram-force per square centimetre",
+  "@unit_kilogramForcePerSquareCentimetre": {
+    "description": "Name of the unit \"kilogramForcePerSquareCentimetre\" (pressure), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_joule": "Joule",
+  "@unit_joule": {
+    "description": "Name of the unit \"joule\" (energy), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_kilojoule": "Kilojoule",
+  "@unit_kilojoule": {
+    "description": "Name of the unit \"kilojoule\" (energy), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_calorie": "Calorie",
+  "@unit_calorie": {
+    "description": "Name of the unit \"calorie\" (energy), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_kilocalorie": "Kilocalorie (food Calorie)",
+  "@unit_kilocalorie": {
+    "description": "Name of the unit \"kilocalorie\" (energy), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_wattHour": "Watt-hour",
+  "@unit_wattHour": {
+    "description": "Name of the unit \"wattHour\" (energy), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_kilowattHour": "Kilowatt-hour",
+  "@unit_kilowattHour": {
+    "description": "Name of the unit \"kilowattHour\" (energy), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_btu": "British thermal unit",
+  "@unit_btu": {
+    "description": "Name of the unit \"btu\" (energy), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_electronvolt": "Electronvolt",
+  "@unit_electronvolt": {
+    "description": "Name of the unit \"electronvolt\" (energy), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_watt": "Watt",
+  "@unit_watt": {
+    "description": "Name of the unit \"watt\" (power), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_kilowatt": "Kilowatt",
+  "@unit_kilowatt": {
+    "description": "Name of the unit \"kilowatt\" (power), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_megawatt": "Megawatt",
+  "@unit_megawatt": {
+    "description": "Name of the unit \"megawatt\" (power), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_horsepower": "Horsepower (mechanical)",
+  "@unit_horsepower": {
+    "description": "Name of the unit \"horsepower\" (power), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_metricHorsepower": "Metric horsepower",
+  "@unit_metricHorsepower": {
+    "description": "Name of the unit \"metricHorsepower\" (power), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_btuPerHour": "BTU per hour",
+  "@unit_btuPerHour": {
+    "description": "Name of the unit \"btuPerHour\" (power), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "aliases_metre": "meter, meters, metres",
   "@aliases_metre": {
     "description": "Other words or abbreviations people type for the unit \"metre\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
@@ -360,10 +700,25 @@
     "description": "Other words or abbreviations people type for the unit \"btuPerHour\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
   },
   "category_fuelEconomy": "Fuel economy",
+  "@category_fuelEconomy": {
+    "description": "Name of the fuel economy category of units, shown as the category header on the converter and in the category list."
+  },
   "unit_kilometrePerLitre": "Kilometre per litre",
+  "@unit_kilometrePerLitre": {
+    "description": "Name of the unit \"kilometrePerLitre\" (fuel economy), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_litrePer100Kilometres": "Litres per 100 kilometres",
+  "@unit_litrePer100Kilometres": {
+    "description": "Name of the unit \"litrePer100Kilometres\" (fuel economy), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_milePerUsGallon": "Miles per US gallon",
+  "@unit_milePerUsGallon": {
+    "description": "Name of the unit \"milePerUsGallon\" (fuel economy), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "unit_milePerImperialGallon": "Miles per imperial gallon",
+  "@unit_milePerImperialGallon": {
+    "description": "Name of the unit \"milePerImperialGallon\" (fuel economy), shown in unit lists, search results and screen reader labels; sentence case, singular."
+  },
   "aliases_kilometrePerLitre": "kpl, km/l",
   "@aliases_kilometrePerLitre": {
     "description": "Other words or abbreviations people type for the unit \"kilometrePerLitre\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."

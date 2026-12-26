@@ -1,0 +1,22 @@
+{
+  "@@locale": "en_US",
+  "unit_metre": "Meter",
+  "unit_kilometre": "Kilometer",
+  "unit_centimetre": "Centimeter",
+  "unit_millimetre": "Millimeter",
+  "unit_micrometre": "Micrometer",
+  "unit_tonne": "Metric ton",
+  "unit_cubicMetre": "Cubic meter",
+  "unit_litre": "Liter",
+  "unit_millilitre": "Milliliter",
+  "unit_squareMetre": "Square meter",
+  "unit_squareKilometre": "Square kilometer",
+  "unit_squareCentimetre": "Square centimeter",
+  "unit_metrePerSecond": "Meter per second",
+  "unit_kilometrePerHour": "Kilometer per hour",
+  "unit_decimetre": "Decimeter",
+  "unit_millimetreOfMercury": "Millimeter of mercury",
+  "unit_kilogramForcePerSquareCentimetre": "Kilogram-force per square centimeter",
+  "unit_kilometrePerLitre": "Kilometer per liter",
+  "unit_litrePer100Kilometres": "Liters per 100 kilometers"
+}
