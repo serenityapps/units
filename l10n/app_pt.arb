@@ -226,11 +226,11 @@
   "copyTip": "Toque no resultado para copiá-lo",
   "closeTip": "Fechar dica",
   "tipCopyTitle": "Copiar o resultado",
-  "tipCopyBody": "Toque no resultado para copiar o número. Toque e segure, ou use ⋮, para copiá-lo com a unidade.",
+  "tipCopyBody": "Toque no resultado para copiar o número. Toque e segure, ou use o botão \"Mais opções de cópia\" ao lado, para copiá-lo com a unidade.",
   "tipTypeUnitTitle": "Digite uma unidade depois do número",
   "tipTypeUnitBody": "Digitar \"5 km\" converte de quilômetros. Texto colado também funciona.",
   "tipSearchTitle": "Pesquise no seu idioma",
   "tipSearchBody": "A pesquisa encontra qualquer unidade pelo nome, símbolo ou apelido comum, como \"lbs\" ou \"kph\".",
   "tipFavoritesTitle": "Guarde os pares que você usa",
-  "tipFavoritesBody": "Toque em ☆ para guardar o par atual no topo. Toque e segure um par ali para removê-lo."
+  "tipFavoritesBody": "Toque na estrela abaixo do resultado para guardar o par atual no topo. Toque e segure um par ali para removê-lo."
 }

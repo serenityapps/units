@@ -1073,9 +1073,9 @@
   "@tipCopyTitle": {
     "description": "Settings → Help and tips: title of the tip about copying."
   },
-  "tipCopyBody": "Tap the result to copy the number. Long-press it, or use ⋮, to copy it with its unit.",
+  "tipCopyBody": "Tap the result to copy the number. Long-press it, or use the \"More copy options\" button beside it, to copy it with its unit.",
   "@tipCopyBody": {
-    "description": "Settings → Help and tips: body of the tip about copying. ⋮ is the More copy options button."
+    "description": "Settings → Help and tips: body of the tip about copying. \"More copy options\" is the label of the ⋮ button beside the result (moreCopyOptions)."
   },
   "tipTypeUnitTitle": "Type a unit after the number",
   "@tipTypeUnitTitle": {
@@ -1097,8 +1097,8 @@
   "@tipFavoritesTitle": {
     "description": "Settings → Help and tips: title of the tip about favorites."
   },
-  "tipFavoritesBody": "Tap ☆ to keep the current pair at the top. Long-press a pair there to remove it.",
+  "tipFavoritesBody": "Tap the star under the result to keep the current pair at the top. Long-press a pair there to remove it.",
   "@tipFavoritesBody": {
-    "description": "Settings → Help and tips: body of the tip about favorites. ☆ is the favorite button."
+    "description": "Settings → Help and tips: body of the tip about favorites. The star is the Favorite button under the result."
   }
 }
