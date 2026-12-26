@@ -26,6 +26,7 @@ All notable changes to this app are recorded here, following
 - Settings → Precision (F11): Auto (up to 10 significant digits, trailing zeros trimmed, scientific below 1e-6 and from 1e15) or a fixed 0, 1, 2, 3, 4, 6 or 8 decimals; a change applies to the result at once.
 
 ### Changed
+- The value field takes free text (kit b35daa8): "5 km", "1,234.5", "1 1/2" and "−2" can be typed or pasted, not only digits.
 - Results are formatted by serenity_text's SignificantFormatter: Auto shows up to 10 significant digits instead of at most 6 decimals.
 - The category is picked from a sheet on the converter instead of a separate screen; Settings is the gear icon.
 - American English (en-US) shows meter, liter and metric ton; other English keeps metre, litre and tonne.

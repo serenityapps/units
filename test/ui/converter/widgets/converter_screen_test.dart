@@ -84,7 +84,7 @@ void main() {
     await tester.pumpAndSettle();
     await pick(tester, 'From', 'Kilometre');
     await pick(tester, 'To', 'Micrometre');
-    await tester.enterText(valueField, '1${'0' * 300}');
+    await tester.enterText(valueField, '1E300');
     await tester.pump();
     expect(shown(tester), 'Too large to show');
   });
@@ -277,6 +277,28 @@ void main() {
       expect(shown(tester), '1 km');
       expect(find.text('Read as 1000'), findsOneWidget);
     });
+
+    // Typed through the free-text field, as a keyboard or paste would.
+    for (final (locale, text, result) in [
+      ('en', '1,234.5', '1.2345 km'),
+      ('pt', '1.234,5', '1,2345 km'),
+      ('en', '1,5', '0.0015 km'),
+      ('en', '1 1/2', '0.0015 km'),
+      ('en', '3/4', '0.00075 km'),
+      ('en', '\u22122', '-0.002 km'),
+    ]) {
+      testWidgets('typing "$text" in $locale shows $result', (tester) async {
+        await tester.pumpWidget(app(fakeDependencies(), locale));
+        await tester.pumpAndSettle();
+        await input(tester, text);
+        expect(tester.widget<EditableText>(valueField).controller.text, text);
+        expect(shown(tester), result);
+        expect(
+          find.text(locale == 'pt' ? 'Digite um número' : 'Enter a number'),
+          findsNothing,
+        );
+      });
+    }
 
     testWidgets('"5 km" while from is mi switches the unit, announced', (
       tester,
