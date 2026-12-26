@@ -2,18 +2,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:units/domain/conversion/number_format.dart';
 
 void main() {
-  test('parses either decimal mark', () {
-    expect(parseUserNumber('1.5'), 1.5);
-    expect(parseUserNumber('1,5'), 1.5);
-    expect(parseUserNumber(' -2 '), -2);
-  });
-
-  test('rejects incomplete input', () {
-    for (final t in ['', '-', '.', '-.', 'abc']) {
-      expect(parseUserNumber(t), isNull, reason: t);
-    }
-  });
-
   test('formats per locale with up to 6 decimals', () {
     expect(formatResult(1234.5, 'en'), '1,234.5');
     expect(formatResult(1234.5, 'pt'), '1.234,5');

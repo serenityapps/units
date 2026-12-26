@@ -8,6 +8,11 @@ All notable changes to this app are recorded here, following
 ### Added
 - The app opens on the converter with the last category, units and value (F2).
 - "Too large to show" instead of a broken number when a result overflows.
+- Locale-aware input (F3): "1,000" in English is a thousand, "1.234,5" in Portuguese, fractions like "1 1/2", and a "Read as …" hint when a separator was read as grouping.
+- Text after the number ("5 km") switches the unit converted from once typing pauses, announced to screen readers; text that names no unit is ignored with a hint.
+
+### Fixed
+- "1,000" in English was read as 1.
 
 ### Changed
 - The category is picked from a row on the converter instead of a separate start screen.

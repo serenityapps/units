@@ -245,6 +245,149 @@ void main() {
     });
   });
 
+  group('input (F3)', () {
+    const settle = ConverterViewModel.settleDelay;
+
+    test('"1,000" in en is a thousand, with a "Read as" hint', () {
+      final vm = make()..setText('1,000');
+      expect(vm.result, const ResultValue('1'));
+      expect(vm.hint, const ReadAs('1000'));
+      vm.setText('1000');
+      expect(vm.hint, isNull);
+    });
+
+    test('pt grouping and decimal comma', () {
+      final vm = make(locale: 'pt')..setText('1.234,5');
+      expect(vm.hint, const ReadAs('1234,5'));
+      expect(vm.result, const ResultValue('1,2345'));
+    });
+
+    test('the locale decides how the text is read', () {
+      final vm = make()..setText('1.000');
+      expect(vm.result, const ResultValue('0.001'));
+      vm.setLocale('pt');
+      expect(vm.result, const ResultValue('1'));
+    });
+
+    test('fractions and the Unicode minus', () {
+      final vm = make()
+        ..pickTo(unit('centimetre'))
+        ..setText('1 1/2');
+      expect(vm.result, const ResultValue('150'));
+      vm.setText('\u22122');
+      expect(vm.result, const ResultValue('-200'));
+    });
+
+    test('"5 km" while from is mi switches to kilometre once settled', () {
+      final vm = make()
+        ..pickFrom(unit('mile'))
+        ..pickTo(unit('metre'))
+        ..setText('5 km');
+      expect(vm.from, unit('mile'), reason: 'not settled yet');
+      expect(vm.result, const ResultValue('8,046.72'));
+      clock.elapse(settle);
+      expect(vm.from, unit('kilometre'));
+      expect(vm.to, unit('metre'));
+      expect(vm.text, '5');
+      expect(vm.result, const ResultValue('5,000'));
+      expect(vm.autoSwitch.value, unit('kilometre'));
+      expect(vm.hint, isNull);
+    });
+
+    test('a suffix naming the to unit swaps the pair', () {
+      final vm = make()..setText('5 km');
+      clock.elapse(settle);
+      expect(vm.from, unit('kilometre'));
+      expect(vm.to, unit('metre'));
+    });
+
+    test('a suffix of another category switches the category too', () {
+      final vm = make()..setText('2 kg');
+      clock.elapse(settle);
+      expect(vm.category, UnitCategory.mass);
+      expect(vm.from, unit('kilogram'));
+      expect(vm.to, unit('gram'));
+      expect(vm.result, const ResultValue('2,000'));
+      vm.setText('3 g');
+      clock.elapse(settle);
+      expect(vm.from, unit('gram'));
+      expect(vm.to, unit('kilogram'));
+    });
+
+    test('switching to another category takes its default partner', () {
+      final vm = make()..setText('20 °F');
+      clock.elapse(settle);
+      expect(vm.category, UnitCategory.temperature);
+      expect(vm.from, unit('fahrenheit'));
+      expect(vm.to, unit('kelvin'));
+    });
+
+    test('the same unit twice notifies autoSwitch twice', () {
+      final vm = make();
+      var heard = 0;
+      vm.autoSwitch.addListener(() => heard++);
+      vm.setText('5 kg');
+      clock.elapse(settle);
+      vm.setText('6 kg');
+      clock.elapse(settle);
+      expect(heard, greaterThanOrEqualTo(2));
+      expect(vm.autoSwitch.value, unit('kilogram'));
+    });
+
+    test('"5 kmh" keeps the unit and hints what was ignored', () {
+      final vm = make()..setText('5 kmh');
+      expect(vm.hint, isNull, reason: 'not settled yet');
+      clock.elapse(settle);
+      expect(vm.from, unit('metre'));
+      expect(vm.text, '5 kmh');
+      expect(vm.hint, const ReadAsIgnoring('5', 'kmh'));
+      expect(vm.result, const ResultValue('0.005'));
+      vm.setText('5');
+      expect(vm.hint, isNull);
+    });
+
+    test('only the last keystroke settles', () {
+      final vm = make()..setText('5 m');
+      clock.elapse(settle - const Duration(milliseconds: 1));
+      vm.setText('5 mi');
+      clock.elapse(settle - const Duration(milliseconds: 1));
+      expect(vm.from, unit('metre'));
+      clock.elapse(const Duration(milliseconds: 1));
+      expect(vm.from, unit('mile'));
+    });
+
+    test('invalid input settles to nothing and keeps the text', () {
+      final vm = make()..setText('abc');
+      clock.elapse(settle);
+      expect(vm.text, 'abc');
+      expect(vm.inputInvalid, isTrue);
+      expect(vm.hint, isNull);
+    });
+
+    test('dispose cancels a pending settle', () async {
+      make()
+        ..setText('5 km')
+        ..dispose();
+      await pumpEventQueue();
+      expect(clock.pendingTimers, 0);
+    });
+
+    test('hint equality', () {
+      expect(const ReadAs('1'), const ReadAs('1'));
+      expect(const ReadAs('1').hashCode, const ReadAs('1').hashCode);
+      expect(const ReadAs('1'), isNot(const ReadAs('2')));
+      expect(const ReadAsIgnoring('1', 'x'), const ReadAsIgnoring('1', 'x'));
+      expect(
+        const ReadAsIgnoring('1', 'x').hashCode,
+        const ReadAsIgnoring('1', 'x').hashCode,
+      );
+      expect(
+        const ReadAsIgnoring('1', 'x'),
+        isNot(const ReadAsIgnoring('1', 'y')),
+      );
+    });
+  });
+
   group('copy', () {
     test('copies the number without the unit', () async {
       final vm = make()..setText('2500');

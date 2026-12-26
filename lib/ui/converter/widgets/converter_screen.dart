@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/semantics.dart';
 import 'package:flutter/widgets.dart';
 import 'package:serenity_core/serenity_core.dart';
 import 'package:serenity_ui/serenity_ui.dart';
@@ -61,6 +62,31 @@ class _ConverterViewState extends State<ConverterView> {
     _lifecycle = AppLifecycleListener(
       onPause: () => unawaited(_vm.onPaused()),
     );
+    _vm.addListener(_syncText);
+    _vm.autoSwitch.addListener(_announceSwitch);
+  }
+
+  /// The view model rewrote the text ("5 km" → "5"): show it, cursor at end.
+  void _syncText() {
+    if (_input.text == _vm.text) return;
+    _input.value = TextEditingValue(
+      text: _vm.text,
+      selection: TextSelection.collapsed(offset: _vm.text.length),
+    );
+  }
+
+  void _announceSwitch() {
+    final unit = _vm.autoSwitch.value;
+    if (unit == null) return;
+    final l = AppLocalizations.of(context);
+    final name = unitName(l, unit.id) ?? unit.id.value;
+    unawaited(
+      SemanticsService.sendAnnouncement(
+        View.of(context),
+        l.convertingFrom('$name (${unit.symbol})'),
+        Directionality.of(context),
+      ),
+    );
   }
 
   @override
@@ -71,6 +97,9 @@ class _ConverterViewState extends State<ConverterView> {
 
   @override
   void dispose() {
+    _vm
+      ..removeListener(_syncText)
+      ..autoSwitch.removeListener(_announceSwitch);
     _lifecycle.dispose();
     _input.dispose();
     super.dispose();
@@ -164,6 +193,17 @@ class _ConverterViewState extends State<ConverterView> {
                   ),
                 ),
               ),
+              if (_vm.hint case final hint?)
+                Text(
+                  switch (hint) {
+                    ReadAs(:final number) => l.readAs(number),
+                    ReadAsIgnoring(:final number, :final suffix) =>
+                      l.readAsIgnored(number, suffix),
+                  },
+                  style: theme.typography.body.copyWith(
+                    color: theme.colors.onSurfaceMuted,
+                  ),
+                ),
               const SizedBox(height: SerenitySpacing.m),
               SerenityButton(
                 label: _vm.copyResult.completed ? l.copied : l.copyResult,

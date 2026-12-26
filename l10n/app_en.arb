@@ -98,5 +98,39 @@
   "resultTooLarge": "Too large to show",
   "@resultTooLarge": {
     "description": "Shown instead of the result when the answer is too large to display as a number."
+  },
+  "readAs": "Read as {number}",
+  "@readAs": {
+    "description": "Hint under the result when a separator in the typed number was read as a thousands separator, e.g. \"Read as 1234\".",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "example": "1234"
+      }
+    }
+  },
+  "readAsIgnored": "Read as {number} (ignored \"{suffix}\")",
+  "@readAsIgnored": {
+    "description": "Hint under the result when text after the number names no unit and was ignored, e.g. Read as 5 (ignored \"kmh\").",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "example": "5"
+      },
+      "suffix": {
+        "type": "String",
+        "example": "kmh"
+      }
+    }
+  },
+  "convertingFrom": "Converting from {unit}",
+  "@convertingFrom": {
+    "description": "Screen reader announcement after a unit typed after the number (e.g. \"5 km\") became the unit converted from. {unit} is the unit name and symbol, e.g. \"Kilometre (km)\".",
+    "placeholders": {
+      "unit": {
+        "type": "String",
+        "example": "Kilometre (km)"
+      }
+    }
   }
 }

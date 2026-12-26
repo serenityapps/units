@@ -82,5 +82,8 @@
   "resultLabel": "Resultado",
   "chooseCategory": "Escolha uma categoria",
   "categoryLabel": "Categoria",
-  "resultTooLarge": "Grande demais para mostrar"
+  "resultTooLarge": "Grande demais para mostrar",
+  "readAs": "Lido como {number}",
+  "readAsIgnored": "Lido como {number} (\"{suffix}\" ignorado)",
+  "convertingFrom": "Convertendo de {unit}"
 }

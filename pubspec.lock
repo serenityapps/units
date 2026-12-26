@@ -366,6 +366,15 @@ packages:
       url: "https://github.com/serenityapps/kit"
     source: git
     version: "0.3.0"
+  serenity_text:
+    dependency: "direct main"
+    description:
+      path: "packages/serenity_text"
+      ref: cb7c32bd7343bed17b7654a639846b6b22a316fc
+      resolved-ref: cb7c32bd7343bed17b7654a639846b6b22a316fc
+      url: "https://github.com/serenityapps/kit"
+    source: git
+    version: "0.3.0"
   serenity_time:
     dependency: "direct main"
     description:

@@ -2,11 +2,13 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:serenity_core/serenity_core.dart';
+import 'package:serenity_text/serenity_text.dart';
 
 import 'package:units/data/repositories/converter_state_repository.dart';
 import 'package:units/data/repositories/unit_catalog_repository.dart';
 import 'package:units/domain/conversion/conversion_engine.dart';
 import 'package:units/domain/conversion/number_format.dart';
+import 'package:units/domain/conversion/unit_input_splitter.dart';
 import 'package:units/domain/models/category.dart';
 import 'package:units/domain/models/converter_state.dart';
 import 'package:units/domain/models/unit.dart';
@@ -40,11 +42,51 @@ final class ResultValue extends ConverterResult {
   int get hashCode => text.hashCode;
 }
 
+/// A line under the field saying how the input was read (F3).
+@immutable
+sealed class InputHint {
+  const InputHint();
+}
+
+/// "Read as 1234": a separator was read as grouping.
+final class ReadAs extends InputHint {
+  const ReadAs(this.number);
+
+  final String number;
+
+  @override
+  bool operator ==(Object other) => other is ReadAs && other.number == number;
+
+  @override
+  int get hashCode => number.hashCode;
+}
+
+/// 'Read as 5 (ignored "kmh")': trailing text that names no unit.
+final class ReadAsIgnoring extends InputHint {
+  const ReadAsIgnoring(this.number, this.suffix);
+
+  final String number;
+  final String suffix;
+
+  @override
+  bool operator ==(Object other) =>
+      other is ReadAsIgnoring &&
+      other.number == number &&
+      other.suffix == suffix;
+
+  @override
+  int get hashCode => Object.hash(number, suffix);
+}
+
 /// The converter screen's state and actions (units.md §8.1).
 ///
 /// The view pushes the text field's value in with [setText] and reads
 /// [result]; parsing, converting and formatting all happen here. The state
 /// is saved [saveDelay] after the last change, and at once on [onPaused].
+///
+/// Trailing text ("5 km") is split off [settleDelay] after the last
+/// keystroke: a unit it names becomes the from unit (switching category if
+/// needed) and [autoSwitch] fires so the view can announce it.
 class ConverterViewModel extends ChangeNotifier {
   ConverterViewModel({
     required this._catalog,
@@ -54,6 +96,10 @@ class ConverterViewModel extends ChangeNotifier {
     required this._clock,
     this._locale = 'en',
   }) {
+    _parser = LocaleNumberParser(_locale);
+    _splitter = UnitInputSplitter([
+      for (final c in _catalog.categories) ..._catalog.unitsIn(c),
+    ]);
     _state = _restore();
     _from = _unit(_state.from);
     _to = _unit(_state.to);
@@ -64,18 +110,32 @@ class ConverterViewModel extends ChangeNotifier {
   /// How long the state waits after the last change before it is saved.
   static const saveDelay = Duration(milliseconds: 300);
 
+  /// How long the input must stay unchanged before trailing text is split
+  /// off (F3; the same band as a settled result, F16).
+  static const settleDelay = Duration(milliseconds: 500);
+
   final UnitCatalogRepository _catalog;
   final ConversionEngine _engine;
   final ConverterStateRepository _stateRepository;
   final Clock _clock;
   String _locale;
+  late LocaleNumberParser _parser;
+  late final UnitInputSplitter _splitter;
 
   late ConverterState _state;
   late Unit _from;
   late Unit _to;
   ConverterResult _result = const NoResult();
+  InputHint? _hint;
   String? _copyText;
   Timer? _saveTimer;
+  Timer? _settleTimer;
+
+  /// Trailing text found unmatched when the input settled; shown in [hint]
+  /// until the text changes.
+  String? _unmatchedSuffix;
+
+  final _autoSwitch = ValueNotifier<Unit?>(null);
 
   /// Copies the result number (locale format, no unit). Enabled only while
   /// [canCopy].
@@ -89,6 +149,13 @@ class ConverterViewModel extends ChangeNotifier {
   String get text => _state.text;
 
   ConverterResult get result => _result;
+
+  /// How the input was read, when that isn't obvious; null otherwise.
+  InputHint? get hint => _hint;
+
+  /// The unit trailing text switched to, set each time it happens (the
+  /// view announces "Converting from …"). Null until the first switch.
+  ValueListenable<Unit?> get autoSwitch => _autoSwitch;
 
   /// True when the text isn't a number (the field shows its error).
   bool get inputInvalid => _result is NoResult;
@@ -104,13 +171,17 @@ class ConverterViewModel extends ChangeNotifier {
   void setLocale(String locale) {
     if (locale == _locale) return;
     _locale = locale;
+    _parser = LocaleNumberParser(locale);
     _recompute();
     notifyListeners();
   }
 
   void setText(String text) {
     if (text == _state.text) return;
+    _unmatchedSuffix = null;
     _update(_state.copyWith(text: text));
+    _settleTimer?.cancel();
+    _settleTimer = _clock.timer(settleDelay, _settle);
   }
 
   void swap() => _update(_state.copyWith(from: _to.id, to: _from.id));
@@ -136,6 +207,47 @@ class ConverterViewModel extends ChangeNotifier {
     await _save();
   }
 
+  /// The input settled: split off trailing text (F3).
+  void _settle() {
+    _settleTimer = null;
+    final split = _splitter.split(_state.text, _parser, _state.category);
+    if (split is! SplitNumber) return;
+    final unit = split.unit;
+    if (unit != null) {
+      final ConverterState next;
+      if (unit.category != _state.category) {
+        next = _state.copyWith(
+          category: unit.category,
+          from: unit.id,
+          to: _partnerOf(unit).id,
+          text: split.numberText,
+        );
+      } else if (unit.id == _state.to) {
+        next = _state.copyWith(
+          from: unit.id,
+          to: _state.from,
+          text: split.numberText,
+        );
+      } else {
+        next = _state.copyWith(from: unit.id, text: split.numberText);
+      }
+      _update(next);
+      _autoSwitch
+        ..value = null
+        ..value = unit;
+    } else if (split.ignoredSuffix != null) {
+      _unmatchedSuffix = split.ignoredSuffix;
+      _recompute();
+      notifyListeners();
+    }
+  }
+
+  /// The default to unit when [unit] becomes the from unit of its category.
+  Unit _partnerOf(Unit unit) {
+    final (from, to) = _defaultPair(unit.category);
+    return from.id == unit.id ? to : from;
+  }
+
   void _update(ConverterState next) {
     _state = next;
     _from = _unit(next.from);
@@ -158,11 +270,29 @@ class ConverterViewModel extends ChangeNotifier {
   }
 
   void _recompute() {
-    final value = parseUserNumber(_state.text);
-    if (value == null) {
-      _result = const NoResult();
-      _copyText = null;
-      return;
+    final double value;
+    switch (_parser.parse(_state.text)) {
+      case NumberInvalid():
+        _result = const NoResult();
+        _hint = null;
+        _copyText = null;
+        return;
+      case NumberOk(value: final v, :final readAs):
+        value = v;
+        final plain =
+            SignificantFormatter(
+              _locale,
+            ).format(
+              v,
+              p: const DigitPrecision.auto(maxSignificant: 15),
+              grouping: false,
+            );
+        final suffix = _unmatchedSuffix;
+        _hint = suffix != null
+            ? ReadAsIgnoring(plain, suffix)
+            : readAs != null
+            ? ReadAs(plain)
+            : null;
     }
     switch (_engine.convert(value, _from, _to)) {
       case Ok(:final value):
@@ -214,7 +344,9 @@ class ConverterViewModel extends ChangeNotifier {
       _saveTimer!.cancel();
       unawaited(_save());
     }
+    _settleTimer?.cancel();
     copyResult.dispose();
+    _autoSwitch.dispose();
     super.dispose();
   }
 }

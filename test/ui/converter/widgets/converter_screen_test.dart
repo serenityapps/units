@@ -5,11 +5,26 @@ import 'package:serenity_core/testing.dart';
 import 'package:serenity_time/testing.dart';
 import 'package:units/app.dart';
 import 'package:units/data/repositories/converter_state_repository.dart';
+import 'package:units/ui/converter/widgets/converter_screen.dart';
 
 import '../../../../testing/fakes/app_dependencies.dart';
 
 Widget app(AppDependencies deps, [String locale = 'en']) =>
     UnitsApp(locale: Locale(locale), dependencies: deps);
+
+/// Puts [text] into the converter as a paste would. The kit's
+/// SerenityNumberField still filters keystrokes to digits and one separator
+/// (until PLT-12's NumberField takes free text), so text like "5 km" can only
+/// reach the view model this way for now.
+Future<void> input(WidgetTester tester, String text) async {
+  tester
+      .widget<ConverterView>(find.byType(ConverterView))
+      .viewModel
+      .setText(
+        text,
+      );
+  await tester.pump();
+}
 
 Future<void> pick(WidgetTester tester, String row, String item) async {
   await tester.tap(find.text(row));
@@ -105,6 +120,69 @@ void main() {
     await tester.pumpWidget(app(fakeDependencies(), 'es'));
     await tester.pumpAndSettle();
     expect(find.text('Longitud'), findsOneWidget);
+  });
+
+  group('F3: forgiving input', () {
+    testWidgets('"1,000" in en reads as a thousand, with a hint', (
+      tester,
+    ) async {
+      await tester.pumpWidget(app(fakeDependencies()));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(EditableText), '1,000');
+      await tester.pump();
+      expect(find.text('1 km'), findsOneWidget);
+      expect(find.text('Read as 1000'), findsOneWidget);
+    });
+
+    testWidgets('"5 km" while from is mi switches the unit, announced', (
+      tester,
+    ) async {
+      final clock = FakeClock();
+      await tester.pumpWidget(app(fakeDependencies(clock: clock)));
+      await tester.pumpAndSettle();
+      await pick(tester, 'From', 'Mile');
+      await pick(tester, 'To', 'Metre');
+      await input(tester, '5 km');
+      clock.elapse(const Duration(milliseconds: 500));
+      await tester.pump();
+      expect(find.text('Kilometre (km)'), findsOneWidget);
+      expect(find.text('5,000 m'), findsOneWidget);
+      expect(
+        tester.widget<EditableText>(find.byType(EditableText)).controller.text,
+        '5',
+      );
+      expect(
+        tester.takeAnnouncements().map((a) => a.message),
+        contains('Converting from Kilometre (km)'),
+      );
+    });
+
+    testWidgets('"5 kmh" keeps the unit and says what was ignored', (
+      tester,
+    ) async {
+      final clock = FakeClock();
+      await tester.pumpWidget(app(fakeDependencies(clock: clock), 'pt'));
+      await tester.pumpAndSettle();
+      await input(tester, '5 kmh');
+      clock.elapse(const Duration(milliseconds: 500));
+      await tester.pump();
+      expect(find.text('Lido como 5 ("kmh" ignorado)'), findsOneWidget);
+      expect(find.text('0,005 km'), findsOneWidget);
+    });
+
+    testWidgets('invalid input keeps the text and asks for a number', (
+      tester,
+    ) async {
+      await tester.pumpWidget(app(fakeDependencies(), 'es'));
+      await tester.pumpAndSettle();
+      await input(tester, 'abc');
+      expect(
+        tester.widget<EditableText>(find.byType(EditableText)).controller.text,
+        'abc',
+      );
+      expect(find.text('Introduce un número'), findsOneWidget);
+      expect(find.text('—'), findsOneWidget);
+    });
   });
 
   group('F2: opens on the last conversion', () {
