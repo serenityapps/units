@@ -9,6 +9,34 @@ import 'package:units/domain/models/unit_converter.dart';
 void main() {
   final repo = ConstUnitCatalogRepository();
 
+  test('catalog 1.0: 11 categories, 91 units', () {
+    expect(repo.categories, hasLength(11));
+    expect(unitsCatalog, hasLength(91));
+    expect(
+      repo.unitsIn(UnitCategory.pressure).map((u) => u.symbol),
+      [
+        'Pa',
+        'hPa',
+        'kPa',
+        'MPa',
+        'bar',
+        'mbar',
+        'psi',
+        'atm',
+        'mmHg',
+        'inHg',
+        'kgf/cm²',
+      ],
+    );
+  });
+
+  test('symbols are unique within a category', () {
+    for (final c in repo.categories) {
+      final symbols = repo.unitsIn(c).map((u) => u.symbol).toList();
+      expect(symbols.toSet().length, symbols.length, reason: c.name);
+    }
+  });
+
   test('unit ids are unique', () {
     final ids = unitsCatalog.map((u) => u.id).toList();
     expect(ids.toSet().length, ids.length);

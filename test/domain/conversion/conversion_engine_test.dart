@@ -76,6 +76,49 @@ void main() {
     });
   });
 
+  group('known values, new in catalog 1.0 (independent references)', () {
+    void near(double actual, double expected, [double rel = 1e-8]) =>
+        expect(actual, closeTo(expected, expected.abs() * rel));
+
+    test('length, mass, volume additions', () {
+      expectClose(c(1, 'decimetre', 'centimetre'), 10);
+      expectClose(c(1, 'carat', 'gram'), 0.2);
+      expectClose(c(1, 'metricCup', 'millilitre'), 250);
+      expectClose(c(1, 'usLegalCup', 'millilitre'), 240);
+      expectClose(c(1, 'imperialPint', 'imperialFluidOunce'), 20);
+      expectClose(c(1, 'imperialGallon', 'imperialPint'), 8);
+      expectClose(c(1, 'imperialPint', 'millilitre'), 568.26125);
+    });
+
+    test('pressure', () {
+      near(c(1, 'atmosphere', 'psi'), 14.6959488);
+      near(c(1, 'bar', 'psi'), 14.5037738);
+      near(c(1, 'atmosphere', 'millimetreOfMercury'), 760, 1e-6);
+      near(c(1, 'inchOfMercury', 'hectopascal'), 33.8638864);
+      expectClose(c(1, 'kilogramForcePerSquareCentimetre', 'bar'), 0.980665);
+      expectClose(c(1013.25, 'hectopascal', 'atmosphere'), 1);
+      expectClose(c(1, 'megapascal', 'kilopascal'), 1000);
+      expectClose(c(1, 'bar', 'millibar'), 1000);
+      expectClose(c(1, 'kilopascal', 'pascal'), 1000);
+    });
+
+    test('energy', () {
+      expectClose(c(1, 'kilocalorie', 'kilojoule'), 4.184);
+      expectClose(c(1000, 'calorie', 'kilocalorie'), 1);
+      expectClose(c(1, 'kilowattHour', 'kilojoule'), 3600);
+      expectClose(c(1000, 'wattHour', 'kilowattHour'), 1);
+      near(c(1, 'btu', 'wattHour'), 0.29307107);
+      expectClose(c(1, 'electronvolt', 'joule'), 1.602176634e-19);
+    });
+
+    test('power', () {
+      near(c(1, 'horsepower', 'kilowatt'), 0.745699872);
+      near(c(1, 'metricHorsepower', 'horsepower'), 0.98632007);
+      near(c(12000, 'btuPerHour', 'watt'), 3516.85284);
+      expectClose(c(1, 'megawatt', 'kilowatt'), 1000);
+    });
+  });
+
   test('every pair round-trips', () {
     const values = [0.0, 1.0, -40.0, 123.456, 1e6];
     for (final category in UnitCategory.values) {

@@ -92,7 +92,9 @@ class _ConverterViewState extends State<ConverterView> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _vm.setLocale(Localizations.localeOf(context).toLanguageTag());
+    _vm
+      ..setLocale(Localizations.localeOf(context).toLanguageTag())
+      ..setLabels(AppUnitLabels(AppLocalizations.of(context)));
   }
 
   @override
@@ -147,7 +149,7 @@ class _ConverterViewState extends State<ConverterView> {
             children: [
               SerenityListTile(
                 title: l.categoryLabel,
-                subtitle: categoryName(l, _vm.category),
+                subtitle: categoryNameOf(l, _vm.category),
                 onTap: _pickCategory,
               ),
               const SizedBox(height: SerenitySpacing.s),

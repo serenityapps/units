@@ -32,7 +32,7 @@ class CategoryPickerScreen extends StatelessWidget {
             Semantics(
               selected: category == selected,
               child: SerenityListTile(
-                title: categoryName(l, category),
+                title: categoryNameOf(l, category),
                 subtitle: l.unitCount(unitCount(category)),
                 onTap: () => Navigator.of(context).pop(category),
               ),

@@ -12,6 +12,7 @@ import 'package:units/domain/conversion/unit_input_splitter.dart';
 import 'package:units/domain/models/category.dart';
 import 'package:units/domain/models/converter_state.dart';
 import 'package:units/domain/models/unit.dart';
+import 'package:units/domain/models/unit_labels.dart';
 
 /// What the result area shows.
 @immutable
@@ -97,9 +98,7 @@ class ConverterViewModel extends ChangeNotifier {
     this._locale = 'en',
   }) {
     _parser = LocaleNumberParser(_locale);
-    _splitter = UnitInputSplitter([
-      for (final c in _catalog.categories) ..._catalog.unitsIn(c),
-    ]);
+    _splitter = UnitInputSplitter(_allUnits);
     _state = _restore();
     _from = _unit(_state.from);
     _to = _unit(_state.to);
@@ -120,7 +119,7 @@ class ConverterViewModel extends ChangeNotifier {
   final Clock _clock;
   String _locale;
   late LocaleNumberParser _parser;
-  late final UnitInputSplitter _splitter;
+  late UnitInputSplitter _splitter;
 
   late ConverterState _state;
   late Unit _from;
@@ -175,6 +174,19 @@ class ConverterViewModel extends ChangeNotifier {
     _recompute();
     notifyListeners();
   }
+
+  /// The current language's unit names and aliases, so typed suffixes like
+  /// "5 polegadas" or "5 kph" name a unit (F3).
+  void setLabels(UnitLabels labels) {
+    _splitter = UnitInputSplitter(
+      _allUnits,
+      aliases: (u) => [labels.name(u), ...labels.aliases(u)],
+    );
+  }
+
+  List<Unit> get _allUnits => [
+    for (final c in _catalog.categories) ..._catalog.unitsIn(c),
+  ];
 
   void setText(String text) {
     if (text == _state.text) return;

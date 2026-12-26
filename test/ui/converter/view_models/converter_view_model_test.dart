@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:serenity_core/serenity_core.dart';
 import 'package:serenity_core/testing.dart';
@@ -8,7 +9,9 @@ import 'package:units/domain/models/category.dart';
 import 'package:units/domain/models/converter_state.dart';
 import 'package:units/domain/models/unit.dart';
 import 'package:units/domain/models/unit_converter.dart';
+import 'package:units/l10n/app_localizations.dart';
 import 'package:units/ui/converter/view_models/converter_view_model.dart';
+import 'package:units/ui/core/unit_labels.dart';
 
 import '../../../../testing/fakes/fake_converter_state_repository.dart';
 
@@ -332,6 +335,20 @@ void main() {
       clock.elapse(settle);
       expect(heard, greaterThanOrEqualTo(2));
       expect(vm.autoSwitch.value, unit('kilogram'));
+    });
+
+    test('with labels, names and aliases in the language name units', () {
+      final vm = make(locale: 'pt')
+        ..setLabels(AppUnitLabels(lookupAppLocalizations(const Locale('pt'))))
+        ..setText('5 polegadas');
+      clock.elapse(settle);
+      expect(vm.from, unit('inch'));
+      vm.setText('100 kph');
+      clock.elapse(settle);
+      expect(vm.from, unit('kilometrePerHour'));
+      vm.setText('2 Libra');
+      clock.elapse(settle);
+      expect(vm.from, unit('pound'));
     });
 
     test('"5 kmh" keeps the unit and hints what was ignored', () {
