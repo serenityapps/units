@@ -34,3 +34,9 @@ flutter test
 
 ## License
 Apache License 2.0. See [LICENSE](LICENSE).
+
+## Test build
+
+Every merge to `main` puts a fresh APK on the [test-build pre-release](https://github.com/serenityapps/units/releases/tag/test-build).
+On most phones, download the `arm64-v8a` APK, open it and allow your browser or file manager to install apps when Android asks.
+Test builds use a throwaway signing key, so uninstall the previous test build before installing a new one.
