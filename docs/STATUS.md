@@ -1,6 +1,6 @@
 # Status
 
-Last update: 2026-12-24
+Last update: 2026-12-26
 
 ## Done
 - Phase 1: PRODUCT.md, phase plans, conversion engine (8 categories, 60 units) with tests.
@@ -9,7 +9,10 @@ Last update: 2026-12-24
 ## Done (cont.)
 - Converter screen: value, from/to pickers, swap, copy, locale-aware parsing and formatting.
 
+- Kit dependencies at one SHA, `serenity.yaml`, lock aligned with the kit lock (PLT-5).
+
 ## Next
+- Plan items UNT-2 onwards in roadmap `specs/units.md` §10.
 - Unit search and favorites.
 - Settings and support notice from app-core v0.2.
 - Phase 1 leftovers: competitor teardown, screen list, store keywords.

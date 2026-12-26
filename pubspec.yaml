@@ -4,7 +4,7 @@ publish_to: none
 version: 0.1.0+1
 
 environment:
-  sdk: ^3.8.0
+  sdk: ^3.14.0
   flutter: 3.50.4
 
 dependencies:
@@ -15,12 +15,18 @@ dependencies:
   intl: ^0.20.3
   serenity_ui:
     git:
-      url: https://github.com/serenityapps/design-system
-      ref: e1ab19ba30206dc4c097dcf82fa21985937b343d
+      url: https://github.com/serenityapps/kit
+      ref: cb7c32bd7343bed17b7654a639846b6b22a316fc # kit 0.3.0
+      path: packages/serenity_ui
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  serenity_tool:
+    git:
+      url: https://github.com/serenityapps/kit
+      ref: cb7c32bd7343bed17b7654a639846b6b22a316fc # kit 0.3.0
+      path: packages/serenity_tool
 
 flutter:
   generate: true

@@ -136,15 +136,24 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.9.1"
+  serenity_tool:
+    dependency: "direct dev"
+    description:
+      path: "packages/serenity_tool"
+      ref: cb7c32bd7343bed17b7654a639846b6b22a316fc
+      resolved-ref: cb7c32bd7343bed17b7654a639846b6b22a316fc
+      url: "https://github.com/serenityapps/kit"
+    source: git
+    version: "0.3.0"
   serenity_ui:
     dependency: "direct main"
     description:
-      path: "."
-      ref: e1ab19ba30206dc4c097dcf82fa21985937b343d
-      resolved-ref: e1ab19ba30206dc4c097dcf82fa21985937b343d
-      url: "https://github.com/serenityapps/design-system"
+      path: "packages/serenity_ui"
+      ref: cb7c32bd7343bed17b7654a639846b6b22a316fc
+      resolved-ref: cb7c32bd7343bed17b7654a639846b6b22a316fc
+      url: "https://github.com/serenityapps/kit"
     source: git
-    version: "0.2.0"
+    version: "0.3.0"
   sky_engine:
     dependency: transitive
     description: flutter
@@ -202,10 +211,10 @@ packages:
     dependency: transitive
     description:
       name: vector_math
-      sha256: "92b9910f66ed1057fd4da7b040ae7c74cafacf885bdc81be496928d5049b032d"
+      sha256: fa49e1674cb84acb900141714e6c6e1f9ae099827c24d141430ff6819db4e1bc
       url: "https://pub.dev"
     source: hosted
-    version: "2.4.3"
+    version: "2.4.4"
   vm_service:
     dependency: transitive
     description:
@@ -214,6 +223,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "15.4.0"
+  yaml:
+    dependency: transitive
+    description:
+      name: yaml
+      sha256: f67cdd8e07d3c6329146aaef1ba043542b3134c12489f553ca9a7435d1068aea
+      url: "https://pub.dev"
+    source: hosted
+    version: "3.1.4"
 sdks:
-  dart: ">=3.13.0-0 <4.0.0"
-  flutter: ">=3.18.0-18.0.pre.54"
+  dart: ">=3.14.0 <4.0.0"
+  flutter: "3.50.4"
