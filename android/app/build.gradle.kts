@@ -21,6 +21,15 @@ android {
     // END serenity managed: sdk
     namespace = "org.serenityapps.units"
 
+    // Release lint (lintVital) crashes inside AGP 9.3.1 while parsing
+    // in_app_purchase_android's Javadoc (NoSuchMethodError in JavaDocParser,
+    // "a bug in lint"), which fails `flutter build apk --release`. The
+    // build-android checks judge the APK instead. Drop this once the kit's
+    // managed sdk block carries a fix.
+    lint {
+        checkReleaseBuilds = false
+    }
+
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
         applicationId = "org.serenityapps.units"

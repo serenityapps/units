@@ -368,9 +368,6 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
   String zeroInReciprocal(String unit) => pseudo(super.zeroInReciprocal(unit));
 
   @override
-  String get settingsTitle => pseudo(super.settingsTitle);
-
-  @override
   String get precisionLabel => pseudo(super.precisionLabel);
 
   @override
@@ -535,4 +532,34 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
   @override
   String mixedPoundsOunces(String pounds, String ounces) =>
       pseudo(super.mixedPoundsOunces(pounds, ounces));
+
+  @override
+  String get copyTip => pseudo(super.copyTip);
+
+  @override
+  String get closeTip => pseudo(super.closeTip);
+
+  @override
+  String get tipCopyTitle => pseudo(super.tipCopyTitle);
+
+  @override
+  String get tipCopyBody => pseudo(super.tipCopyBody);
+
+  @override
+  String get tipTypeUnitTitle => pseudo(super.tipTypeUnitTitle);
+
+  @override
+  String get tipTypeUnitBody => pseudo(super.tipTypeUnitBody);
+
+  @override
+  String get tipSearchTitle => pseudo(super.tipSearchTitle);
+
+  @override
+  String get tipSearchBody => pseudo(super.tipSearchBody);
+
+  @override
+  String get tipFavoritesTitle => pseudo(super.tipFavoritesTitle);
+
+  @override
+  String get tipFavoritesBody => pseudo(super.tipFavoritesBody);
 }
