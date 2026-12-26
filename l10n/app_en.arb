@@ -358,5 +358,36 @@
   "aliases_btuPerHour": "btu/hr",
   "@aliases_btuPerHour": {
     "description": "Other words or abbreviations people type for the unit \"btuPerHour\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
+  },
+  "category_fuelEconomy": "Fuel economy",
+  "unit_kilometrePerLitre": "Kilometre per litre",
+  "unit_litrePer100Kilometres": "Litres per 100 kilometres",
+  "unit_milePerUsGallon": "Miles per US gallon",
+  "unit_milePerImperialGallon": "Miles per imperial gallon",
+  "aliases_kilometrePerLitre": "kpl, km/l",
+  "@aliases_kilometrePerLitre": {
+    "description": "Other words or abbreviations people type for the unit \"kilometrePerLitre\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
+  },
+  "aliases_litrePer100Kilometres": "l/100km, L/100km",
+  "@aliases_litrePer100Kilometres": {
+    "description": "Other words or abbreviations people type for the unit \"litrePer100Kilometres\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
+  },
+  "aliases_milePerUsGallon": "mpg us, miles per gallon",
+  "@aliases_milePerUsGallon": {
+    "description": "Other words or abbreviations people type for the unit \"milePerUsGallon\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
+  },
+  "aliases_milePerImperialGallon": "mpg uk, imperial mpg",
+  "@aliases_milePerImperialGallon": {
+    "description": "Other words or abbreviations people type for the unit \"milePerImperialGallon\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
+  },
+  "zeroInReciprocal": "0 {unit} can't be converted",
+  "@zeroInReciprocal": {
+    "description": "Shown instead of a result when 0 is converted to or from a unit like litres per 100 km, where 0 has no equivalent. {unit} is the unit symbol, e.g. \"L/100 km\".",
+    "placeholders": {
+      "unit": {
+        "type": "String",
+        "example": "L/100 km"
+      }
+    }
   }
 }

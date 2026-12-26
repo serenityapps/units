@@ -30,6 +30,11 @@ final class ResultTooLarge extends ConverterResult {
   const ResultTooLarge();
 }
 
+/// Zero to or from a reciprocal unit ("0 L/100 km"): no answer exists.
+final class ResultZeroInReciprocal extends ConverterResult {
+  const ResultZeroInReciprocal();
+}
+
 /// A formatted answer, e.g. "212".
 final class ResultValue extends ConverterResult {
   const ResultValue(this.text);
@@ -311,6 +316,9 @@ class ConverterViewModel extends ChangeNotifier {
         final text = formatResult(value, _locale);
         _result = ResultValue(text);
         _copyText = text;
+      case Error(error: ZeroInReciprocal()):
+        _result = const ResultZeroInReciprocal();
+        _copyText = null;
       case Error():
         _result = const ResultTooLarge();
         _copyText = null;

@@ -29,6 +29,11 @@ Future<void> input(WidgetTester tester, String text) async {
 Future<void> pick(WidgetTester tester, String row, String item) async {
   await tester.tap(find.text(row));
   await tester.pumpAndSettle();
+  await tester.scrollUntilVisible(
+    find.text(item),
+    200,
+    scrollable: find.byType(Scrollable).last,
+  );
   await tester.tap(find.text(item));
   await tester.pumpAndSettle();
 }
@@ -93,6 +98,20 @@ void main() {
     await tester.enterText(find.byType(EditableText), '1${'0' * 300}');
     await tester.pump();
     expect(find.text('Too large to show'), findsOneWidget);
+  });
+
+  testWidgets('0 L/100 km says it cannot be converted', (tester) async {
+    await tester.pumpWidget(app(fakeDependencies()));
+    await tester.pumpAndSettle();
+    await pick(tester, 'Category', 'Fuel economy');
+    await pick(tester, 'From', 'Litres per 100 kilometres');
+    await pick(tester, 'To', 'Miles per US gallon');
+    await tester.enterText(find.byType(EditableText), '0');
+    await tester.pump();
+    expect(find.text("0 L/100 km can't be converted"), findsOneWidget);
+    await tester.enterText(find.byType(EditableText), '5');
+    await tester.pump();
+    expect(find.text('47.042917 mpg'), findsOneWidget);
   });
 
   testWidgets('copy puts the number on the clipboard', (tester) async {

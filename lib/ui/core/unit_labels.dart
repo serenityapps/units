@@ -35,6 +35,7 @@ String categoryNameOf(AppLocalizations l, UnitCategory c) => switch (c) {
   UnitCategory.pressure => l.category_pressure,
   UnitCategory.energy => l.category_energy,
   UnitCategory.power => l.category_power,
+  UnitCategory.fuelEconomy => l.category_fuelEconomy,
 };
 
 String? unitName(AppLocalizations l, UnitId id) => switch (id.value) {
@@ -129,6 +130,10 @@ String? unitName(AppLocalizations l, UnitId id) => switch (id.value) {
   'horsepower' => l.unit_horsepower,
   'metricHorsepower' => l.unit_metricHorsepower,
   'btuPerHour' => l.unit_btuPerHour,
+  'kilometrePerLitre' => l.unit_kilometrePerLitre,
+  'litrePer100Kilometres' => l.unit_litrePer100Kilometres,
+  'milePerUsGallon' => l.unit_milePerUsGallon,
+  'milePerImperialGallon' => l.unit_milePerImperialGallon,
   _ => null,
 };
 
@@ -185,6 +190,10 @@ List<String> unitAliases(AppLocalizations l, UnitId id) {
     'horsepower' => l.aliases_horsepower,
     'metricHorsepower' => l.aliases_metricHorsepower,
     'btuPerHour' => l.aliases_btuPerHour,
+    'kilometrePerLitre' => l.aliases_kilometrePerLitre,
+    'litrePer100Kilometres' => l.aliases_litrePer100Kilometres,
+    'milePerUsGallon' => l.aliases_milePerUsGallon,
+    'milePerImperialGallon' => l.aliases_milePerImperialGallon,
     _ => '',
   };
   return [

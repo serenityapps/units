@@ -250,4 +250,34 @@ const List<Unit> unitsCatalog = [
     UnitCategory.power,
     Affine(1055.05585262 / 3600),
   ),
+
+  // Fuel economy (base: kilometre per litre). Brazil uses km/L, the US mpg,
+  // Europe L/100 km.
+  Unit(
+    UnitId('kilometrePerLitre'),
+    'km/L',
+    UnitCategory.fuelEconomy,
+    Affine(1),
+  ),
+  // L/100 km = 100 / (km/L)
+  Unit(
+    UnitId('litrePer100Kilometres'),
+    'L/100 km',
+    UnitCategory.fuelEconomy,
+    Reciprocal(100),
+  ),
+  // 1 mi / 1 US gal = 1.609344 km / 3.785411784 L [1959]
+  Unit(
+    UnitId('milePerUsGallon'),
+    'mpg',
+    UnitCategory.fuelEconomy,
+    Affine(1.609344 / 3.785411784),
+  ),
+  // 1 mi / 1 imp gal = 1.609344 km / 4.54609 L [1959, UK]
+  Unit(
+    UnitId('milePerImperialGallon'),
+    'mpg (imp)',
+    UnitCategory.fuelEconomy,
+    Affine(1.609344 / 4.54609),
+  ),
 ];

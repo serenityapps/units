@@ -167,5 +167,15 @@
   "aliases_kilowattHour": "kwh",
   "aliases_horsepower": "hp",
   "aliases_metricHorsepower": "CV, PS",
-  "aliases_btuPerHour": "btu/h"
+  "aliases_btuPerHour": "btu/h",
+  "category_fuelEconomy": "Consumo de combustible",
+  "unit_kilometrePerLitre": "Kilómetro por litro",
+  "unit_litrePer100Kilometres": "Litros por 100 kilómetros",
+  "unit_milePerUsGallon": "Millas por galón estadounidense",
+  "unit_milePerImperialGallon": "Millas por galón imperial",
+  "aliases_kilometrePerLitre": "km/l, kpl",
+  "aliases_litrePer100Kilometres": "l/100km, L/100km",
+  "aliases_milePerUsGallon": "mpg ee. uu.",
+  "aliases_milePerImperialGallon": "mpg imperial",
+  "zeroInReciprocal": "0 {unit} no se puede convertir"
 }

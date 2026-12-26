@@ -14,6 +14,7 @@ Last update: 2026-12-26
 - `ConverterViewModel` (Clock-debounced save, flush on pause) and `ConverterStateRepository` on `PrefKey` `units.v1.state`; the converter is home and opens on the last conversion (F2); fakes in `testing/fakes`; CHANGELOG started (UNT-3).
 - F3 input: `LocaleNumberParser` from serenity_text in the view model, "Read as" hints, `UnitInputSplitter` (suffix → unit, settled after 500 ms, announced). The kit NumberField still filters keystrokes to digits and one separator; free text needs PLT-12 (UNT-4).
 - Catalog 1.0 without fuel economy: pressure, energy, power and the §8.4 additions (91 units, 11 categories), factors cited; names and aliases en/pt/es; `UnitLabels` feeds names and aliases to the input splitter (UNT-6).
+- Fuel economy with a `Reciprocal` converter and `ZeroInReciprocal`; ADRs 0001 and 0002; catalog at 95 units, 12 categories (UNT-7).
 
 ## Next
 - Plan items UNT-2 onwards in roadmap `specs/units.md` §10.

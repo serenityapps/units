@@ -9,9 +9,9 @@ import 'package:units/domain/models/unit_converter.dart';
 void main() {
   final repo = ConstUnitCatalogRepository();
 
-  test('catalog 1.0: 11 categories, 91 units', () {
-    expect(repo.categories, hasLength(11));
-    expect(unitsCatalog, hasLength(91));
+  test('catalog 1.0: 12 categories, 95 units', () {
+    expect(repo.categories, hasLength(12));
+    expect(unitsCatalog, hasLength(95));
     expect(
       repo.unitsIn(UnitCategory.pressure).map((u) => u.symbol),
       [

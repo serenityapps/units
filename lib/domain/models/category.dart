@@ -14,4 +14,5 @@ enum UnitCategory {
   pressure,
   energy,
   power,
+  fuelEconomy,
 }

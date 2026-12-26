@@ -140,6 +140,7 @@ class _ConverterViewState extends State<ConverterView> {
         final shown = switch (result) {
           ResultValue(:final text) => '$text ${to.symbol}',
           ResultTooLarge() => l.resultTooLarge,
+          ResultZeroInReciprocal() => l.zeroInReciprocal(from.symbol),
           NoResult() => '—',
         };
         return SerenityScaffold(
@@ -185,6 +186,8 @@ class _ConverterViewState extends State<ConverterView> {
                   ResultValue(:final text) =>
                     '${l.resultLabel}: $text ${nameOf(to)}',
                   ResultTooLarge() => '${l.resultLabel}: ${l.resultTooLarge}',
+                  ResultZeroInReciprocal() =>
+                    '${l.resultLabel}: ${l.zeroInReciprocal(from.symbol)}',
                   NoResult() => null,
                 },
                 excludeSemantics: true,

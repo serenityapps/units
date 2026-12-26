@@ -137,6 +137,18 @@ void main() {
       expect(vm.canCopy, isFalse);
     });
 
+    test('0 into or out of L/100 km has no answer', () {
+      final vm = make()
+        ..setCategory(UnitCategory.fuelEconomy)
+        ..setText('0');
+      expect(vm.from, unit('kilometrePerLitre'));
+      expect(vm.to, unit('litrePer100Kilometres'));
+      expect(vm.result, const ResultZeroInReciprocal());
+      expect(vm.canCopy, isFalse);
+      vm.setText('20');
+      expect(vm.result, const ResultValue('5'));
+    });
+
     test('formats for the locale', () {
       final vm = make(locale: 'pt')..setText('1500000');
       expect(vm.result, const ResultValue('1.500'));

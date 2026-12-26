@@ -126,6 +126,8 @@ void main() {
       for (final a in units) {
         for (final b in units) {
           for (final v in values) {
+            // 0 has no reciprocal: covered by the fuel economy tests.
+            if (category == UnitCategory.fuelEconomy && v == 0) continue;
             expectClose(
               ok(engine.convert(ok(engine.convert(v, a, b)), b, a)),
               v,
@@ -134,6 +136,68 @@ void main() {
         }
       }
     }
+  });
+
+  group('fuel economy (Reciprocal, UNT-7)', () {
+    test('known values', () {
+      expectClose(c(10, 'kilometrePerLitre', 'litrePer100Kilometres'), 10);
+      expectClose(c(4, 'litrePer100Kilometres', 'kilometrePerLitre'), 25);
+      // L/100 km = 235.214583 / mpg (US)
+      expect(
+        c(30, 'milePerUsGallon', 'litrePer100Kilometres'),
+        closeTo(235.214583 / 30, 1e-7),
+      );
+      expect(
+        c(5, 'litrePer100Kilometres', 'milePerUsGallon'),
+        closeTo(235.214583 / 5, 1e-6),
+      );
+      expect(
+        c(1, 'milePerUsGallon', 'kilometrePerLitre'),
+        closeTo(0.425143707, 1e-9),
+      );
+      expect(
+        c(1, 'milePerImperialGallon', 'kilometrePerLitre'),
+        closeTo(0.354006189, 1e-9),
+      );
+      expectClose(
+        c(40, 'milePerImperialGallon', 'milePerUsGallon'),
+        40 * 3.785411784 / 4.54609,
+      );
+    });
+
+    test('0 L/100 km is ZeroInReciprocal, not infinity', () {
+      final r = engine.convert(
+        0,
+        unit('litrePer100Kilometres'),
+        unit('kilometrePerLitre'),
+      );
+      expect((r as Error<double>).error, isA<ZeroInReciprocal>());
+      expect(r.error.toString(), 'ZeroInReciprocal');
+    });
+
+    test('0 km/L into L/100 km is ZeroInReciprocal too', () {
+      final r = engine.convert(
+        0,
+        unit('kilometrePerLitre'),
+        unit('litrePer100Kilometres'),
+      );
+      expect((r as Error<double>).error, isA<ZeroInReciprocal>());
+    });
+
+    test('0 between linear fuel units is fine', () {
+      expect(c(0, 'kilometrePerLitre', 'milePerUsGallon'), 0);
+    });
+
+    test('Reciprocal maps both ways and compares by k', () {
+      const r = Reciprocal(100);
+      expect(r.toBase(4), 25);
+      expect(r.fromBase(25), 4);
+      expect(r, const Reciprocal(100));
+      expect(r.hashCode, const Reciprocal(100).hashCode);
+      expect(r, isNot(const Reciprocal(10)));
+      expect(r, isNot(const Affine(100)));
+      expect(r.toString(), 'Reciprocal(100.0)');
+    });
   });
 
   test('the same unit returns the value unchanged', () {
