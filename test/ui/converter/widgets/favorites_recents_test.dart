@@ -40,6 +40,9 @@ void main() {
       await launchApp(tester, composeReal(tester));
       await tester.pumpAndSettle();
       expect(find.byType(SerenityChip), findsNothing);
+      // A first launch shows the copy tip (F17) above the ☆ row.
+      await tester.tap(find.bySemanticsLabel('Close tip'));
+      await tester.pumpAndSettle();
       await pick(tester, 'Category', 'Pressure');
       await pick(tester, 'From', 'Pound per square inch');
       await pick(tester, 'To', 'Bar');

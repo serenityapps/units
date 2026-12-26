@@ -1,6 +1,9 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
+import 'package:serenity_core/serenity_core.dart';
 import 'package:units/l10n/app_localizations.dart';
 
+import 'pseudo_core_localizations.g.dart';
 import 'pseudo_localizations.g.dart';
 
 /// Android-style pseudo-localization (D33): ASCII letters become accented
@@ -29,9 +32,11 @@ const _accents = {
 };
 
 /// Delegates for the pseudo-locales: en-XA (accented, longer) and, with
-/// [rtl], ar-XB (the same text laid out right to left).
+/// [rtl], ar-XB (the same text laid out right to left). The app's strings
+/// and core's shared ones are both pseudo.
 List<LocalizationsDelegate<Object?>> pseudoDelegates({required bool rtl}) => [
   const _PseudoDelegate(),
+  const _PseudoCoreDelegate(),
   if (rtl)
     const _RtlWidgetsDelegate()
   else
@@ -50,6 +55,43 @@ class _PseudoDelegate extends LocalizationsDelegate<AppLocalizations> {
 
   @override
   bool shouldReload(_PseudoDelegate old) => false;
+}
+
+class _PseudoCoreDelegate extends LocalizationsDelegate<CoreLocalizations> {
+  const _PseudoCoreDelegate();
+
+  @override
+  bool isSupported(Locale locale) => true;
+
+  @override
+  Future<CoreLocalizations> load(Locale locale) =>
+      SynchronousFuture(PseudoCoreLocalizations(_english!));
+
+  @override
+  bool shouldReload(_PseudoCoreDelegate old) => false;
+}
+
+/// Core's English strings, loaded once (core's delegate loads them
+/// synchronously).
+final CoreLocalizations? _english = () {
+  CoreLocalizations? en;
+  CoreLocalizations.delegate.load(const Locale('en')).then((l) => en = l);
+  return en;
+}();
+
+/// The delegates for a `SERENITY_LOCALE` tag: the pseudo-locales en-XA and
+/// ar-XB get [pseudoDelegates]; real locales get null (the app's own).
+List<LocalizationsDelegate<Object?>>? delegatesForTag(String tag) =>
+    switch (tag) {
+      'en-XA' => pseudoDelegates(rtl: false),
+      'ar-XB' => pseudoDelegates(rtl: true),
+      _ => null,
+    };
+
+/// `en-XA` → `Locale('en', 'XA')`.
+Locale localeOfTag(String tag) {
+  final parts = tag.split('-');
+  return parts.length > 1 ? Locale(parts[0], parts[1]) : Locale(parts[0]);
 }
 
 class _RtlWidgets extends DefaultWidgetsLocalizations {
