@@ -24,4 +24,5 @@ an emulator, which is only a trend.
 
 | Date | Build | Device | Cold start (median of 5) | Frames | Arm64 APK | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
-| 2026-12-26 | PR CI (kit b35daa8) | — | not measured yet (protocol) | not measured yet (protocol) | 15,623 KB | first build with Play Billing; see UNT-20 |
+| 2026-12-26 | PR CI, kit bump (#24) | — | not measured yet (protocol) | not measured yet (protocol) | 15,623 KB | first build with Play Billing |
+| 2026-12-26 | PR CI, units 1.0 features (#27) | — | not measured yet (protocol) | not measured yet (protocol) | 15,972 KB | budget set to 17,570 KB (+10 %) |
