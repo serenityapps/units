@@ -16,9 +16,18 @@ Last update: 2026-12-26
 - Catalog 1.0 without fuel economy: pressure, energy, power and the §8.4 additions (91 units, 11 categories), factors cited; names and aliases en/pt/es; `UnitLabels` feeds names and aliases to the input splitter (UNT-6).
 - Fuel economy with a `Reciprocal` converter and `ZeroInReciprocal`; ADRs 0001 and 0002; catalog at 95 units, 12 categories (UNT-7).
 - `SignificantFormatter` + `DigitPrecision`, `UnitsSettingsRepository` with `PrecisionCodec` (`units.v1.precision`), a Settings screen with the Precision choice (F11) until core's shell arrives (UNT-8).
+- Kit bumped to caaff50 with `serenity_tool sync`: managed `app.yml` (workflows 6b278c7), PR template, `analysis_options.yaml`, Gradle SDK block, manifest and Info.plist blocks, `PrivacyInfo.xcprivacy` (UNT-1 done).
+- Strict l10n: `@` description on every key, `app_en_US.arb` (meter, liter, metric ton), `test/l10n/arb_files_test.dart` fails CI on a missing or emptied translation, a lost placeholder or an undescribed key; locale smoke tests for en, en-US, pt, es (UNT-5).
+- F2 test on serenity_test `launchApp`/`relaunch` (real preferences file, app composed through `composeDependencies` as `main` does).
+- New converter layout (UNT-9): category header + `SerenitySheet`, Swap icon button with announcement, `BigReadout` (announce `always`, settle 500 ms) inside `CopyableValue` (tap → number, ⋮/long press → both forms, toast for menu copies and failures), haptic `success` through core `Haptics`; max width 600 dp; goldens ×4 + tablet + sheet.
+- Search (UNT-10): `UnitSearch` (domain, folded index per locale via `foldForSearch`, ranked exact > prefix > symbol prefix > contains > category), home search field with grouped results and back-clears-search (`PopScope`), `UnitPickerViewModel` + picker with category scope and "Search all categories"; cross-category picks bring the category's default partner.
+- Favorites and recents (UNT-11): `ConversionPair`, `units.v1.favorites`/`units.v1.recents` (pair-list codec, `expectPrefKeyContract`), `units.v1.rememberRecents`; recents recorded when a typed value settles with a result; chips row (`Wrap` ≤ 2 lines by measured label widths, column of 3 at ≥1.5× text, "More (n)" sheet); Undo toasts; recents rows on the interim Settings screen.
+- All units and mixed results (UNT-12): `MixedUnitFormatter` (domain, carry at 1 decimal, shown from 1 ft/lb), `MixedResult`/`AllUnitsRow` in the view model, `all_units_sheet.dart` (no own VM; copy + Use; "Enter a number first" state).
+- Regional defaults (UNT-13): `RegionSource` (platform locale; `FakeRegionSource` in tests), `RegionalDefaults` maps serenity_text `RegionDefaults` systems (metric / US / UK) to a pair per category; partner of a unit = default to (or default from when it is the default to); number locale = device locale when its language matches the app's.
+- Screen goldens (UNT-16, part): converter normal/invalid/mixed/chips, search, picker, all units, settings ×4 variants, tablet, sheets; pseudo-locales en-XA (light, 2×) and ar-XB RTL (converter, picker) through `testing/pseudo` (generated `PseudoAppLocalizations`, `dart run tool/gen_pseudo_l10n.dart`). Support card and core Settings goldens wait for UNT-14/15.
 
 ## Next
-- UNT-5 (strict l10n) once `serenity_tool sync` writes the managed `l10n.yaml` (PLT-14b); then UNT-9 onwards in roadmap `specs/units.md` §10.
+- UNT-14 (core Settings shell, F14, F17), UNT-15 (supporter) after PLT-13; UNT-16 goldens; then UNT-17 onwards in roadmap `specs/units.md` §10.
 - Free-text input in the kit's NumberField (PLT-12) so F3 text like "5 km" can be typed.
 - Unit search and favorites.
 - Settings and support notice from app-core v0.2.

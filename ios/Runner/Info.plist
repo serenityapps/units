@@ -66,5 +66,7 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<!-- BEGIN serenity managed: info (serenity_tool sync; edit the kit templates instead) -->
+	<!-- END serenity managed: info -->
 </dict>
 </plist>

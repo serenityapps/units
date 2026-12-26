@@ -6,6 +6,7 @@ import 'package:serenity_text/serenity_text.dart';
 import 'package:units/app.dart';
 import 'package:units/data/repositories/units_settings_repository.dart';
 
+import '../../../../testing/converter_helpers.dart';
 import '../../../../testing/fakes/app_dependencies.dart';
 
 void main() {
@@ -21,11 +22,11 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.enterText(find.byType(EditableText), '1234.5678');
+    await tester.enterText(valueField, '1234.5678');
     await tester.pump();
-    expect(find.text('1.2345678 km'), findsOneWidget);
+    expect(shown(tester), '1.2345678 km');
 
-    await tester.tap(find.text('Settings'));
+    await tester.tap(find.bySemanticsLabel('Settings'));
     await tester.pumpAndSettle();
     expect(find.text('Precision'), findsOneWidget);
     expect(find.text('Up to 10 significant digits'), findsOneWidget);
@@ -43,15 +44,15 @@ void main() {
 
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
-    expect(find.text('1.23 km'), findsOneWidget);
+    expect(shown(tester), '1.23 km');
 
-    await tester.tap(find.text('Settings'));
+    await tester.tap(find.bySemanticsLabel('Settings'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('No decimals'));
     await tester.pump();
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
-    expect(find.text('1 km'), findsOneWidget);
+    expect(shown(tester), '1 km');
     handle.dispose();
   });
 
@@ -74,7 +75,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Configurações'));
+    await tester.tap(find.bySemanticsLabel('Configurações'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('1 casa decimal'));
     await tester.pump();
@@ -92,7 +93,7 @@ void main() {
       UnitsApp(locale: const Locale('es'), dependencies: fakeDependencies()),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Ajustes'));
+    await tester.tap(find.bySemanticsLabel('Ajustes'));
     await tester.pumpAndSettle();
     expect(find.text('Automática'), findsOneWidget);
     expect(find.text('Sin decimales'), findsOneWidget);

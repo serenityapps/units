@@ -140,12 +140,7 @@ const List<Unit> unitsCatalog = [
 
   // Speed (base: metre per second)
   Unit(UnitId('metrePerSecond'), 'm/s', UnitCategory.speed, Affine(1)),
-  Unit(
-    UnitId('kilometrePerHour'),
-    'km/h',
-    UnitCategory.speed,
-    Affine(1 / 3.6),
-  ),
+  Unit(UnitId('kilometrePerHour'), 'km/h', UnitCategory.speed, Affine(1 / 3.6)),
   // mi/h [1959]
   Unit(UnitId('milePerHour'), 'mph', UnitCategory.speed, Affine(0.44704)),
   // 1 kn = 1 nmi/h [SI Table 8]
@@ -181,12 +176,7 @@ const List<Unit> unitsCatalog = [
   Unit(UnitId('bar'), 'bar', UnitCategory.pressure, Affine(100000)),
   Unit(UnitId('millibar'), 'mbar', UnitCategory.pressure, Affine(100)),
   // lbf/in² = 4.4482216152605 N / 6.4516e-4 m² [NIST: 6.894 757 293 168 E+03]
-  Unit(
-    UnitId('psi'),
-    'psi',
-    UnitCategory.pressure,
-    Affine(6894.757293168361),
-  ),
+  Unit(UnitId('psi'), 'psi', UnitCategory.pressure, Affine(6894.757293168361)),
   // Standard atmosphere = 101 325 Pa exactly [NIST]
   Unit(UnitId('atmosphere'), 'atm', UnitCategory.pressure, Affine(101325)),
   // Conventional mmHg = 13.5951 g/cm³ × 9.80665 m/s² × 1 mm [NIST]
