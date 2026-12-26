@@ -38,9 +38,11 @@ jobs:
       contents: read
   integration:
     needs: ci
-    uses: serenityapps/workflows/.github/workflows/integration-test.yml@19906dc57d5468acd8b5ed67fe6eb5d614a4d622
+    uses: serenityapps/workflows/.github/workflows/integration-test.yml@07ff64a6a72157a1e5d7323254432c972886722d
     permissions:
       contents: read
+    with:
+      ios-simulator: true # demo only: exercises the simulator job once; to be removed
   test-release:
     needs: [android, integration]
     if: github.event_name == 'push'
