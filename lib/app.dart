@@ -3,6 +3,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:serenity_core/serenity_core.dart';
 import 'package:serenity_ui/serenity_ui.dart';
 
+import 'package:units/data/repositories/converter_state_repository.dart';
 import 'package:units/data/repositories/unit_catalog_repository.dart';
 import 'package:units/domain/conversion/conversion_engine.dart';
 import 'package:units/l10n/app_localizations.dart';
@@ -12,10 +13,19 @@ import 'package:units/routing/routes.dart';
 /// reached through `AppScope.of<AppDependencies>(context)`.
 @immutable
 class AppDependencies {
-  const AppDependencies({required this.catalog, required this.engine});
+  const AppDependencies({
+    required this.catalog,
+    required this.engine,
+    required this.converterState,
+    required this.clipboard,
+    required this.clock,
+  });
 
   final UnitCatalogRepository catalog;
   final ConversionEngine engine;
+  final ConverterStateRepository converterState;
+  final ClipboardService clipboard;
+  final Clock clock;
 }
 
 /// The app: localization, theme and the first route.

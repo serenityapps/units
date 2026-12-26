@@ -367,7 +367,7 @@ packages:
     source: git
     version: "0.3.0"
   serenity_time:
-    dependency: transitive
+    dependency: "direct main"
     description:
       path: "packages/serenity_time"
       ref: cb7c32bd7343bed17b7654a639846b6b22a316fc

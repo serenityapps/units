@@ -86,5 +86,17 @@
   "copied": "Copied",
   "invalidNumber": "Enter a number",
   "chooseUnit": "Choose a unit",
-  "resultLabel": "Result"
+  "resultLabel": "Result",
+  "chooseCategory": "Choose a category",
+  "@chooseCategory": {
+    "description": "Title of the screen that lists the categories (length, mass, ...) to pick one."
+  },
+  "categoryLabel": "Category",
+  "@categoryLabel": {
+    "description": "Label of the row on the converter that shows the current category; tapping it opens the category list."
+  },
+  "resultTooLarge": "Too large to show",
+  "@resultTooLarge": {
+    "description": "Shown instead of the result when the answer is too large to display as a number."
+  }
 }

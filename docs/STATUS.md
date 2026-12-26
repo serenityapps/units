@@ -11,6 +11,7 @@ Last update: 2026-12-26
 
 - Kit dependencies at one SHA, `serenity.yaml`, lock aligned with the kit lock (PLT-5).
 - Layout per units.md §8.1: engine in `domain/`, const catalog in `data/catalog` behind `UnitCatalogRepository` (`Result`, no throws), sealed `UnitConverter` (`Affine`), `AppDependencies` through `AppScope`, very_good_analysis (UNT-2).
+- `ConverterViewModel` (Clock-debounced save, flush on pause) and `ConverterStateRepository` on `PrefKey` `units.v1.state`; the converter is home and opens on the last conversion (F2); fakes in `testing/fakes`; CHANGELOG started (UNT-3).
 
 ## Next
 - Plan items UNT-2 onwards in roadmap `specs/units.md` §10.

@@ -79,5 +79,8 @@
   "copied": "Copiado",
   "invalidNumber": "Introduce un número",
   "chooseUnit": "Elige una unidad",
-  "resultLabel": "Resultado"
+  "resultLabel": "Resultado",
+  "chooseCategory": "Elige una categoría",
+  "categoryLabel": "Categoría",
+  "resultTooLarge": "Demasiado grande para mostrar"
 }
