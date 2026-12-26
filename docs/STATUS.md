@@ -18,6 +18,7 @@ Last update: 2026-12-26
 - `SignificantFormatter` + `DigitPrecision`, `UnitsSettingsRepository` with `PrecisionCodec` (`units.v1.precision`), a Settings screen with the Precision choice (F11) until core's shell arrives (UNT-8).
 - Kit bumped to caaff50 with `serenity_tool sync`: managed `app.yml` (workflows 6b278c7), PR template, `analysis_options.yaml`, Gradle SDK block, manifest and Info.plist blocks, `PrivacyInfo.xcprivacy` (UNT-1 done).
 - Strict l10n: `@` description on every key, `app_en_US.arb` (meter, liter, metric ton), `test/l10n/arb_files_test.dart` fails CI on a missing or emptied translation, a lost placeholder or an undescribed key; locale smoke tests for en, en-US, pt, es (UNT-5).
+- F2 test on serenity_test `launchApp`/`relaunch` (real preferences file, app composed through `composeDependencies` as `main` does).
 
 ## Next
 - UNT-9 onwards in roadmap `specs/units.md` §10.

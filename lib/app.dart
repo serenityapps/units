@@ -10,6 +10,9 @@ import 'package:units/domain/conversion/conversion_engine.dart';
 import 'package:units/l10n/app_localizations.dart';
 import 'package:units/routing/routes.dart';
 
+/// The preferences prefix: the last segment of the `serenity.yaml` id.
+const appKey = 'units';
+
 /// Everything the screens need, built once in `main` (or by a test) and
 /// reached through `AppScope.of<AppDependencies>(context)`.
 @immutable
@@ -29,6 +32,30 @@ class AppDependencies {
   final UnitsSettingsRepository settings;
   final ClipboardService clipboard;
   final Clock clock;
+}
+
+/// The production dependencies over the opened [stores], as `main` builds
+/// them; null [stores] (they didn't open, already logged) keeps everything in
+/// memory, so the app still works, unsaved. Relaunch tests compose the app
+/// through this too.
+AppDependencies composeDependencies({
+  required KeyValueStores? stores,
+  required Clock clock,
+  ClipboardService? clipboard,
+}) {
+  final prefs = stores == null ? null : Prefs(appKey: appKey, stores: stores);
+  return AppDependencies(
+    catalog: ConstUnitCatalogRepository(),
+    engine: const ConversionEngine(),
+    converterState: prefs == null
+        ? InMemoryConverterStateRepository()
+        : PrefsConverterStateRepository(prefs),
+    settings: prefs == null
+        ? InMemoryUnitsSettingsRepository()
+        : PrefsUnitsSettingsRepository(prefs),
+    clipboard: clipboard ?? SystemClipboardService(),
+    clock: clock,
+  );
 }
 
 /// The app: localization, theme and the first route.

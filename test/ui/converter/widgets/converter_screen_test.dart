@@ -1,10 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:serenity_core/serenity_core.dart';
-import 'package:serenity_core/testing.dart';
-import 'package:serenity_time/testing.dart';
+import 'package:serenity_test/serenity_test.dart';
 import 'package:units/app.dart';
-import 'package:units/data/repositories/converter_state_repository.dart';
 import 'package:units/ui/converter/widgets/converter_screen.dart';
 
 import '../../../../testing/fakes/app_dependencies.dart';
@@ -220,34 +217,42 @@ void main() {
   });
 
   group('F2: opens on the last conversion', () {
-    // `serenity_test`'s relaunch() isn't on kit main yet: a relaunch here is a
-    // new app over a Prefs re-opened on the same in-memory stores.
-    late KeyValueStores disk;
-    late FakeClock clock;
+    // A real kill and restart (serenity_test relaunch): the app is composed
+    // as main.dart does, over preferences re-opened from the same file.
+    ComposeApp compose(WidgetTester tester) => (launch) {
+      // The old process died: a new engine starts detached. relaunch() goes
+      // from paused straight to resumed, which AppLifecycleListener rejects
+      // (paused → resumed isn't a real transition), so the death is marked
+      // here until the kit's relaunch does it.
+      if (launch.number > 1) {
+        tester.binding.handleAppLifecycleStateChanged(
+          AppLifecycleState.detached,
+        );
+      }
+      return app(
+        composeDependencies(
+          stores: launch.stores,
+          clock: launch.clock,
+          clipboard: FakeClipboardService(),
+        ),
+      );
+    };
 
-    AppDependencies launch() => fakeDependencies(
-      clock: clock,
-      converterState: PrefsConverterStateRepository(
-        Prefs(appKey: 'units', stores: disk),
-      ),
-    );
-
-    Future<void> relaunch(WidgetTester tester) async {
-      await tester.pumpWidget(const SizedBox());
-      await tester.pumpWidget(app(launch()));
+    Future<FakeClock> start(WidgetTester tester) async {
+      final launch = await launchApp(tester, compose(tester));
       await tester.pumpAndSettle();
+      return launch.clock;
     }
 
-    setUp(() {
-      disk = memoryKeyValueStores();
-      clock = FakeClock();
-    });
+    Future<void> restart(WidgetTester tester) async {
+      await relaunch(tester);
+      await tester.pumpAndSettle();
+    }
 
     testWidgets('convert 3 ft → m, relaunch: same category, pair, value', (
       tester,
     ) async {
-      await tester.pumpWidget(app(launch()));
-      await tester.pumpAndSettle();
+      final clock = await start(tester);
       await pick(tester, 'From', 'Foot');
       await pick(tester, 'To', 'Metre');
       await tester.enterText(find.byType(EditableText), '3');
@@ -255,7 +260,7 @@ void main() {
       clock.elapse(const Duration(milliseconds: 300));
       await tester.pump();
 
-      await relaunch(tester);
+      await restart(tester);
       expect(find.text('Length'), findsOneWidget);
       expect(find.text('Foot (ft)'), findsOneWidget);
       expect(find.text('Metre (m)'), findsOneWidget);
@@ -264,16 +269,16 @@ void main() {
       expect(find.text('Choose a category'), findsNothing);
     });
 
-    testWidgets('a pause saves at once, before the delay', (tester) async {
-      await tester.pumpWidget(app(launch()));
-      await tester.pumpAndSettle();
+    testWidgets('going to the background saves at once, before the delay', (
+      tester,
+    ) async {
+      await start(tester);
       await pick(tester, 'Category', 'Mass');
       await tester.enterText(find.byType(EditableText), '2');
       await tester.pump();
-      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
-      await tester.pump();
 
-      await relaunch(tester);
+      // No time passes: only the pause relaunch sends can have saved it.
+      await restart(tester);
       expect(find.text('Mass'), findsOneWidget);
       expect(find.text('2'), findsOneWidget);
     });
