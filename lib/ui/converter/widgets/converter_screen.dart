@@ -331,6 +331,14 @@ class _ConverterViewState extends State<ConverterView> {
               color: theme.colors.onSurfaceMuted,
             ),
           ),
+        if (_vm.showCopyTip) ...[
+          const SizedBox(height: SerenitySpacing.s),
+          InlineTip(
+            message: l.copyTip,
+            closeLabel: l.closeTip,
+            onClose: () => unawaited(_vm.closeCopyTip()),
+          ),
+        ],
         const SizedBox(height: SerenitySpacing.s),
         Row(
           children: [
@@ -367,9 +375,7 @@ class _ConverterViewState extends State<ConverterView> {
         return SerenityScaffold(
           title: l.appTitle,
           actions: [
-            SerenityIconButton(
-              icon: SerenityIcons.settings,
-              label: l.settingsTitle,
+            SettingsButton(
               onPressed: () => Navigator.of(context).push(Routes.settings()),
             ),
           ],

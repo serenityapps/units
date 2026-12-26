@@ -20,6 +20,8 @@ All notable changes to this app are recorded here, following
 - Feet and inches, pounds and ounces (F10): "5 ft 10.9 in" or "7 lb 4.4 oz" under the result when converting to those units, carried so it never shows "12 in" or "16 oz".
 - Defaults that fit where you are (F13): on first launch in the US the converter opens on ft → m, in the UK on mi → km, elsewhere on m → ft, and every category's default pair follows the same rule. Numbers use the phone's own decimal mark and grouping when it speaks the app's language.
 - The result is read once it settles (not per keystroke), and a "Read result aloud" button appears while a screen reader is on (F16).
+- Settings is the platform's (F14): Conversion (Precision, Remember recent conversions, Clear recents), then Appearance (system, light, dark), Haptics, Support and rate, and Help and about with version, source code, open-source licences, privacy and diagnostics. 7 rows.
+- A one-time tip under the result, "Tap the result to copy it", closes for good with × (F17); it and three more tips are in Settings → Help and about → Help and tips.
 
 ### Fixed
 - "1,000" in English was read as 1.
@@ -29,4 +31,5 @@ All notable changes to this app are recorded here, following
 - The value field takes free text (kit b35daa8): "5 km", "1,234.5", "1 1/2" and "−2" can be typed or pasted, not only digits.
 - Results are formatted by serenity_text's SignificantFormatter: Auto shows up to 10 significant digits instead of at most 6 decimals.
 - The category is picked from a sheet on the converter instead of a separate screen; Settings is the gear icon.
+- Precision is one Settings row that opens a sheet of choices, instead of a list on its own screen. Spanish calls Settings "Configuración" (the platform's word).
 - American English (en-US) shows meter, liter and metric ton; other English keeps metre, litre and tonne.

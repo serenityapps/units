@@ -18,5 +18,6 @@
   "unit_millimetreOfMercury": "Millimeter of mercury",
   "unit_kilogramForcePerSquareCentimetre": "Kilogram-force per square centimeter",
   "unit_kilometrePerLitre": "Kilometer per liter",
-  "unit_litrePer100Kilometres": "Liters per 100 kilometers"
+  "unit_litrePer100Kilometres": "Liters per 100 kilometers",
+  "tipTypeUnitBody": "Typing \"5 km\" converts from kilometers. Pasted text works too."
 }

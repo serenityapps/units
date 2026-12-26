@@ -177,6 +177,7 @@ class ConverterViewModel extends ChangeNotifier {
     _parser = LocaleNumberParser(_locale);
     _formatter = SignificantFormatter(_locale);
     _settings.precision.addListener(_onPrecision);
+    _settings.copyTipClosed.addListener(notifyListeners);
     _favorites.pairs.addListener(_onPairsChanged);
     _recents.pairs.addListener(_onPairsChanged);
     _splitter = UnitInputSplitter(_allUnits);
@@ -248,6 +249,14 @@ class ConverterViewModel extends ChangeNotifier {
   late final Command0<void> toggleFavorite;
 
   ConversionPair get pair => ConversionPair(_from.id, _to.id);
+
+  /// Whether the "Tap the result to copy it" tip shows under the result
+  /// (F17): until the user closes it.
+  bool get showCopyTip => !_settings.copyTipClosed.value;
+
+  /// Closes the copy tip for good (it stays listed in Help and tips). A
+  /// failed write hides it for this session only.
+  Future<Result<void>> closeCopyTip() => _settings.closeCopyTip();
 
   /// Whether the current pair is a favorite (the ☆ toggle).
   bool get isFavorite => _favorites.pairs.value.contains(pair);
@@ -698,6 +707,7 @@ class ConverterViewModel extends ChangeNotifier {
     }
     _settleTimer?.cancel();
     _settings.precision.removeListener(_onPrecision);
+    _settings.copyTipClosed.removeListener(notifyListeners);
     copyResult.dispose();
     copyResultWithUnit.dispose();
     toggleFavorite.dispose();

@@ -64,6 +64,7 @@ ComposeApp composeReal(WidgetTester tester) => (launch) {
       stores: launch.stores,
       clock: launch.clock,
       clipboard: FakeClipboardService(),
+      supporterStore: FakeSupporterStore(),
     ),
   );
 };

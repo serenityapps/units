@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:serenity_test/serenity_test.dart';
 import 'package:serenity_ui/serenity_ui.dart';
+import 'package:units/data/repositories/units_settings_repository.dart';
 
 import '../../../../testing/converter_helpers.dart';
 import '../../../../testing/fakes/app_dependencies.dart';
@@ -388,6 +389,45 @@ void main() {
       await restart(tester);
       expect(find.text('Mass'), findsOneWidget);
       expect(find.text('2'), findsOneWidget);
+    });
+  });
+
+  group('F17: inline tip', () {
+    testWidgets('the first visit shows "Tap the result to copy it" under '
+        'the result; × closes it, also after a relaunch', (tester) async {
+      await launchApp(tester, composeReal(tester));
+      await tester.pumpAndSettle();
+      final tip = find.widgetWithText(InlineTip, 'Tap the result to copy it');
+      expect(tip, findsOneWidget);
+      expect(
+        tester.getTopLeft(tip).dy,
+        greaterThan(tester.getBottomLeft(find.byType(BigReadout)).dy),
+      );
+      await expectAccessible(tester);
+
+      await tester.ensureVisible(find.bySemanticsLabel('Close tip'));
+      await tester.tap(find.bySemanticsLabel('Close tip'));
+      await tester.pumpAndSettle();
+      expect(tip, findsNothing);
+
+      await relaunchApp(tester);
+      expect(tip, findsNothing);
+    });
+
+    testWidgets('pt and es wording', (tester) async {
+      for (final (locale, text) in [
+        ('pt', 'Toque no resultado para copiá-lo'),
+        ('es', 'Toca el resultado para copiarlo'),
+      ]) {
+        await tester.pumpWidget(
+          app(
+            fakeDependencies(settings: InMemoryUnitsSettingsRepository()),
+            locale,
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text(text), findsOneWidget);
+      }
     });
   });
 }
