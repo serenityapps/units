@@ -10,6 +10,7 @@ import 'package:units/data/repositories/recents_repository.dart';
 import 'package:units/data/repositories/unit_catalog_repository.dart';
 import 'package:units/data/repositories/units_settings_repository.dart';
 import 'package:units/domain/conversion/conversion_engine.dart';
+import 'package:units/domain/conversion/mixed_unit_formatter.dart';
 import 'package:units/domain/conversion/unit_input_splitter.dart';
 import 'package:units/domain/conversion/unit_search.dart';
 import 'package:units/domain/models/category.dart';
@@ -111,6 +112,44 @@ final class PairChip {
   int get hashCode => Object.hash(pair, favorite);
 }
 
+/// The result in feet and inches or pounds and ounces (F10), numbers
+/// formatted for the locale.
+@immutable
+final class MixedResult {
+  const MixedResult(this.kind, this.major, this.minor);
+
+  final MixedKind kind;
+  final String major;
+  final String minor;
+
+  @override
+  bool operator ==(Object other) =>
+      other is MixedResult &&
+      other.kind == kind &&
+      other.major == major &&
+      other.minor == minor;
+
+  @override
+  int get hashCode => Object.hash(kind, major, minor);
+}
+
+/// One row of "All units" (F9): the value in [unit], or null when it has
+/// none there (too large, or 0 in a reciprocal unit).
+@immutable
+final class AllUnitsRow {
+  const AllUnitsRow(this.unit, this.text);
+
+  final Unit unit;
+  final String? text;
+
+  @override
+  bool operator ==(Object other) =>
+      other is AllUnitsRow && other.unit == unit && other.text == text;
+
+  @override
+  int get hashCode => Object.hash(unit, text);
+}
+
 /// The converter screen's state and actions (units.md §8.1).
 ///
 /// The view pushes the text field's value in with [setText] and reads
@@ -146,6 +185,7 @@ class ConverterViewModel extends ChangeNotifier {
     copyResult = Command0<void>(() => _copy(_copyText!));
     copyResultWithUnit = Command0<void>(() => _copy(copyTextWithUnit!));
     toggleFavorite = Command0<void>(_toggleFavorite);
+    copyValue = Command1<void, String>(_copy);
     _onPairsChanged();
   }
 
@@ -178,6 +218,8 @@ class ConverterViewModel extends ChangeNotifier {
   late Unit _from;
   late Unit _to;
   ConverterResult _result = const NoResult();
+  double? _value;
+  MixedResult? _mixed;
   InputHint? _hint;
   String? _copyText;
   Timer? _saveTimer;
@@ -208,6 +250,35 @@ class ConverterViewModel extends ChangeNotifier {
   /// Favorites (in the order added) then recents (newest first, favorites
   /// left out), each with units the catalog still has.
   List<PairChip> get chips => _chips;
+
+  /// Copies a value from "All units" (F9).
+  late final Command1<void, String> copyValue;
+
+  /// The result as feet + inches or pounds + ounces, when to is one of
+  /// those units and the result is at least one foot or pound (F10).
+  MixedResult? get mixed => _mixed;
+
+  /// The value typed (null when it isn't a number) in the from unit.
+  String? get fromText => _value == null
+      ? null
+      : _formatter.format(_value!, p: _settings.precision.value);
+
+  /// The value in every unit of the category, for "All units" (F9); empty
+  /// while the input isn't a number.
+  List<AllUnitsRow> get allUnits {
+    final value = _value;
+    if (value == null) return const [];
+    return [
+      for (final unit in _catalog.unitsIn(_state.category))
+        AllUnitsRow(unit, switch (_engine.convert(value, _from, unit)) {
+          Ok(:final value) => _formatter.format(
+            value,
+            p: _settings.precision.value,
+          ),
+          Error() => null,
+        }),
+    ];
+  }
 
   /// What [copyResult] copies ("212"); null while there is nothing to copy.
   String? get copyText => _copyText;
@@ -522,9 +593,12 @@ class ConverterViewModel extends ChangeNotifier {
         _result = const NoResult();
         _hint = null;
         _copyText = null;
+        _value = null;
+        _mixed = null;
         return;
       case NumberOk(value: final v, :final readAs):
         value = v;
+        _value = v;
         final plain = SignificantFormatter(_locale).format(
           v,
           p: const DigitPrecision.auto(maxSignificant: 15),
@@ -542,13 +616,32 @@ class ConverterViewModel extends ChangeNotifier {
         final text = _formatter.format(value, p: _settings.precision.value);
         _result = ResultValue(text);
         _copyText = text;
+        _mixed = _mixedOf(value);
       case Error(error: ZeroInReciprocal()):
         _result = const ResultZeroInReciprocal();
         _copyText = null;
+        _mixed = null;
       case Error():
         _result = const ResultTooLarge();
         _copyText = null;
+        _mixed = null;
     }
+  }
+
+  MixedResult? _mixedOf(double value) {
+    final split = MixedUnitFormatter.split(value, _to.id);
+    if (split == null) return null;
+    final minorPrecision = split.minor == split.minor.roundToDouble()
+        ? const DigitPrecision.fixed(0)
+        : const DigitPrecision.fixed(MixedUnitFormatter.minorDecimals);
+    return MixedResult(
+      split.kind,
+      _formatter.format(
+        split.major.toDouble(),
+        p: const DigitPrecision.fixed(0),
+      ),
+      _formatter.format(split.minor, p: minorPrecision),
+    );
   }
 
   /// The saved state when its ids still fit the catalog, else the default.
@@ -595,6 +688,7 @@ class ConverterViewModel extends ChangeNotifier {
     copyResult.dispose();
     copyResultWithUnit.dispose();
     toggleFavorite.dispose();
+    copyValue.dispose();
     _favorites.pairs.removeListener(_onPairsChanged);
     _recents.pairs.removeListener(_onPairsChanged);
     _autoSwitch.dispose();

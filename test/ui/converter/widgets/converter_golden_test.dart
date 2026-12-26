@@ -13,6 +13,7 @@ import 'package:units/domain/models/conversion_pair.dart';
 import 'package:units/domain/models/converter_state.dart';
 import 'package:units/domain/models/unit.dart';
 
+import '../../../../testing/converter_helpers.dart';
 import '../../../../testing/fakes/app_dependencies.dart';
 import '../../../../testing/fakes/fake_converter_state_repository.dart';
 import '../../../../testing/goldens.dart';
@@ -134,5 +135,36 @@ void main() {
       GoldenVariant.light2x,
       GoldenVariant.highContrastDark,
     }),
+  );
+
+  testAppGoldens(
+    'converter: mixed result',
+    file: 'converter_mixed',
+    dependencies: () => fakeDependencies(
+      converterState: FakeConverterStateRepository(
+        const ConverterState(
+          category: UnitCategory.length,
+          from: UnitId('metre'),
+          to: UnitId('foot'),
+          text: '1.8',
+        ),
+      ),
+    ),
+    variants: ValueVariant({GoldenVariant.light}),
+  );
+
+  testAppGoldens(
+    'all units sheet',
+    file: 'all_units',
+    dependencies: () => fakeDependencies(converterState: _saved('100')),
+    act: openAllUnits,
+  );
+
+  testAppGoldens(
+    'all units sheet: invalid input',
+    file: 'all_units_invalid',
+    dependencies: () => fakeDependencies(converterState: _saved('abc')),
+    variants: ValueVariant({GoldenVariant.light}),
+    act: openAllUnits,
   );
 }

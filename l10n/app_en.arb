@@ -992,5 +992,77 @@
   "recentsCleared": "Recents cleared",
   "@recentsCleared": {
     "description": "Message after the recent pairs were cleared, shown with Undo."
+  },
+  "allUnits": "All units",
+  "@allUnits": {
+    "description": "Button on the converter (and title of its sheet) that lists the value in every unit of the category."
+  },
+  "useUnit": "Use",
+  "@useUnit": {
+    "description": "Button on an \"All units\" row that makes that unit the unit converted to."
+  },
+  "useUnitLabel": "Use {unit}",
+  "@useUnitLabel": {
+    "description": "Screen reader label of an \"All units\" row's Use button. {unit} is the unit name.",
+    "placeholders": {
+      "unit": {
+        "type": "String",
+        "example": "Foot"
+      }
+    }
+  },
+  "allUnitsRow": "{value}, {unit}",
+  "@allUnitsRow": {
+    "description": "What screen readers say for an \"All units\" value: the value with its symbol, then the unit name.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "212 °F"
+      },
+      "unit": {
+        "type": "String",
+        "example": "Fahrenheit"
+      }
+    }
+  },
+  "noValueInUnit": "—",
+  "@noValueInUnit": {
+    "description": "Shown on an \"All units\" row when the value has no equivalent in that unit (too large, or 0 in a reciprocal unit)."
+  },
+  "enterNumberFirst": "Enter a number first",
+  "@enterNumberFirst": {
+    "description": "Shown in \"All units\" when the converter's value isn't a number."
+  },
+  "backToConverter": "Back to the converter",
+  "@backToConverter": {
+    "description": "Button under \"Enter a number first\" that closes \"All units\"."
+  },
+  "mixedFeetInches": "{feet} ft {inches} in",
+  "@mixedFeetInches": {
+    "description": "A length as feet plus inches under the result, e.g. \"5 ft 10.9 in\". Keep the symbols ft and in.",
+    "placeholders": {
+      "feet": {
+        "type": "String",
+        "example": "5"
+      },
+      "inches": {
+        "type": "String",
+        "example": "10.9"
+      }
+    }
+  },
+  "mixedPoundsOunces": "{pounds} lb {ounces} oz",
+  "@mixedPoundsOunces": {
+    "description": "A mass as pounds plus ounces under the result, e.g. \"7 lb 4.6 oz\". Keep the symbols lb and oz.",
+    "placeholders": {
+      "pounds": {
+        "type": "String",
+        "example": "7"
+      },
+      "ounces": {
+        "type": "String",
+        "example": "4.6"
+      }
+    }
   }
 }

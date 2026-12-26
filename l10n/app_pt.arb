@@ -214,5 +214,14 @@
   "conversionSection": "Conversão",
   "rememberRecents": "Lembrar conversões recentes",
   "clearRecents": "Limpar recentes",
-  "recentsCleared": "Recentes apagados"
+  "recentsCleared": "Recentes apagados",
+  "allUnits": "Todas as unidades",
+  "useUnit": "Usar",
+  "useUnitLabel": "Usar {unit}",
+  "allUnitsRow": "{value}, {unit}",
+  "noValueInUnit": "—",
+  "enterNumberFirst": "Digite um número primeiro",
+  "backToConverter": "Voltar ao conversor",
+  "mixedFeetInches": "{feet} ft {inches} in",
+  "mixedPoundsOunces": "{pounds} lb {ounces} oz"
 }

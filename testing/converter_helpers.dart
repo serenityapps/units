@@ -79,3 +79,21 @@ Future<void> relaunchApp(WidgetTester tester) async {
   await relaunch(tester);
   await tester.pumpAndSettle();
 }
+
+/// Opens "All units", scrolling the converter to its button first.
+Future<void> openAllUnits(WidgetTester tester) async {
+  final button = find.widgetWithText(SerenityButton, 'All units');
+  await tester.scrollUntilVisible(
+    button,
+    200,
+    scrollable: find
+        .descendant(
+          of: find.byType(ListView),
+          matching: find.byType(Scrollable),
+        )
+        .first,
+  );
+  await tester.pumpAndSettle();
+  await tester.tap(button);
+  await tester.pumpAndSettle();
+}

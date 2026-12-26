@@ -9,6 +9,7 @@ import 'package:units/data/repositories/recents_repository.dart';
 import 'package:units/data/repositories/unit_catalog_repository.dart';
 import 'package:units/data/repositories/units_settings_repository.dart';
 import 'package:units/domain/conversion/conversion_engine.dart';
+import 'package:units/domain/conversion/mixed_unit_formatter.dart';
 import 'package:units/domain/models/category.dart';
 import 'package:units/domain/models/conversion_pair.dart';
 import 'package:units/domain/models/converter_state.dart';
@@ -691,6 +692,77 @@ void main() {
           ),
         ),
       );
+    });
+  });
+
+  group('F9, F10: all units and mixed results', () {
+    test('1.8 m → ft shows 5 ft 10.9 in', () {
+      final vm = make()
+        ..pickTo(unit('foot'))
+        ..setText('1.8');
+      expect(vm.mixed, const MixedResult(MixedKind.feetInches, '5', '10.9'));
+      expect(
+        vm.mixed.hashCode,
+        const MixedResult(MixedKind.feetInches, '5', '10.9').hashCode,
+      );
+    });
+
+    test('a whole minor part has no decimals; Portuguese formats', () {
+      final vm = make(locale: 'pt')
+        ..pickTo(unit('inch'))
+        ..setText('0,3048');
+      expect(vm.mixed, const MixedResult(MixedKind.feetInches, '1', '0'));
+      vm.setText('3,3');
+      vm.setCategory(UnitCategory.mass);
+      vm.pickFrom(unit('kilogram'));
+      vm.pickTo(unit('pound'));
+      expect(vm.mixed, const MixedResult(MixedKind.poundsOunces, '7', '4,4'));
+    });
+
+    test('no mixed line for other units, small values or no result', () {
+      final vm = make();
+      expect(vm.mixed, isNull);
+      vm
+        ..pickTo(unit('foot'))
+        ..setText('0.1');
+      expect(vm.mixed, isNull);
+      vm.setText('x');
+      expect(vm.mixed, isNull);
+      vm
+        ..setText('1${'0' * 300}')
+        ..pickFrom(unit('kilometre'));
+      expect(vm.mixed, isNull);
+    });
+
+    test('all units lists every unit of the category with its value', () {
+      final vm = make()..setText('1');
+      final rows = vm.allUnits;
+      expect(rows.map((r) => r.unit), catalog.unitsIn(UnitCategory.length));
+      expect(rows.first, AllUnitsRow(unit('metre'), '1'));
+      expect(rows.firstWhere((r) => r.unit == unit('centimetre')).text, '100');
+      expect(rows.first.hashCode, AllUnitsRow(unit('metre'), '1').hashCode);
+      expect(vm.fromText, '1');
+    });
+
+    test('no value in a unit shows as null; nothing while invalid', () {
+      final vm = make()
+        ..setCategory(UnitCategory.fuelEconomy)
+        ..pickFrom(unit('litrePer100Kilometres'))
+        ..setText('0');
+      expect(
+        vm.allUnits.firstWhere((r) => r.unit == unit('kilometrePerLitre')).text,
+        isNull,
+      );
+      vm.setText('x');
+      expect(vm.allUnits, isEmpty);
+      expect(vm.fromText, isNull);
+    });
+
+    test('copyValue copies the text given, with the haptic', () async {
+      final vm = make();
+      await vm.copyValue.execute('100');
+      expect(clipboard.copies.single.text, '100');
+      expect(haptics.played, ['success']);
     });
   });
 

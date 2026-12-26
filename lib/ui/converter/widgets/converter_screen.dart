@@ -5,10 +5,12 @@ import 'package:serenity_core/serenity_core.dart';
 import 'package:serenity_ui/serenity_ui.dart';
 
 import 'package:units/app.dart';
+import 'package:units/domain/conversion/mixed_unit_formatter.dart';
 import 'package:units/domain/models/category.dart';
 import 'package:units/domain/models/unit.dart';
 import 'package:units/l10n/app_localizations.dart';
 import 'package:units/routing/routes.dart';
+import 'package:units/ui/all_units/widgets/all_units_sheet.dart';
 import 'package:units/ui/converter/view_models/converter_view_model.dart';
 import 'package:units/ui/converter/widgets/category_sheet.dart';
 import 'package:units/ui/converter/widgets/chips_row.dart';
@@ -297,6 +299,22 @@ class _ConverterViewState extends State<ConverterView> {
           onCopy: _copyTapped,
           onCopyFromMenu: _copyFromMenu,
         ),
+        if (_vm.mixed case final mixed?)
+          Text(
+            switch (mixed.kind) {
+              MixedKind.feetInches => l.mixedFeetInches(
+                mixed.major,
+                mixed.minor,
+              ),
+              MixedKind.poundsOunces => l.mixedPoundsOunces(
+                mixed.major,
+                mixed.minor,
+              ),
+            },
+            style: theme.typography.body.copyWith(
+              color: theme.colors.onSurfaceMuted,
+            ),
+          ),
         const SizedBox(height: SerenitySpacing.s),
         Row(
           children: [
@@ -305,6 +323,18 @@ class _ConverterViewState extends State<ConverterView> {
               label: l.favoriteToggle,
               selected: _vm.isFavorite,
               onPressed: _toggleFavorite,
+            ),
+            const SizedBox(width: SerenitySpacing.s),
+            Flexible(
+              child: SerenityButton(
+                label: l.allUnits,
+                variant: SerenityButtonVariant.secondary,
+                onPressed: () => showAllUnitsSheet(
+                  context,
+                  viewModel: _vm,
+                  clock: AppScope.of<AppDependencies>(context).clock,
+                ),
+              ),
             ),
           ],
         ),
