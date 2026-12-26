@@ -1,0 +1,45 @@
+name: diag-billing
+# Throwaway diagnostics branch (deleted after use): dependency tree, merged-manifest permission blame, APK contents.
+on:
+  push:
+    branches: [diag/billing-deps]
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          flutter-version-file: pubspec.yaml
+          cache: true
+      - run: flutter pub get --enforce-lockfile
+      - name: Build release APKs
+        run: flutter build apk --release --split-per-abi --split-debug-info=build/symbols
+      - name: Dependency tree
+        working-directory: android
+        run: ./gradlew --no-daemon --console=plain :app:dependencies --configuration releaseRuntimeClasspath | tee "$RUNNER_TEMP/deps.txt"
+      - name: Permission blame
+        run: |
+          find build -name 'manifest-merger-blame-release-report.txt' -o -name '*merge*blame*release*.txt' | head
+          for f in $(find build -name '*blame*release*.txt'); do echo "== $f"; grep -n -B1 -A3 'uses-permission' "$f" || true; done
+          for f in $(find ~/.gradle/caches -path '*billing*' -name 'AndroidManifest.xml' 2>/dev/null | head -5); do echo "== $f"; cat "$f"; done
+      - name: APK contents
+        run: |
+          ls -l build/app/outputs/flutter-apk/
+          unzip -lv build/app/outputs/flutter-apk/app-arm64-v8a-release.apk | sort -k1 -n -r | head -60
+          "$ANDROID_HOME"/build-tools/*/aapt2 dump permissions build/app/outputs/flutter-apk/app-arm64-v8a-release.apk | head -20 || true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: diag
+          path: |
+            build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
+          retention-days: 3
