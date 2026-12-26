@@ -10,6 +10,7 @@ Last update: 2026-12-26
 - Converter screen: value, from/to pickers, swap, copy, locale-aware parsing and formatting.
 
 - Kit dependencies at one SHA, `serenity.yaml`, lock aligned with the kit lock (PLT-5).
+- Layout per units.md §8.1: engine in `domain/`, const catalog in `data/catalog` behind `UnitCatalogRepository` (`Result`, no throws), sealed `UnitConverter` (`Affine`), `AppDependencies` through `AppScope`, very_good_analysis (UNT-2).
 
 ## Next
 - Plan items UNT-2 onwards in roadmap `specs/units.md` §10.

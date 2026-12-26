@@ -1,11 +1,21 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:units/main.dart';
+import 'package:units/app.dart';
+import 'package:units/data/repositories/unit_catalog_repository.dart';
+import 'package:units/domain/conversion/conversion_engine.dart';
+
+Widget app(String locale) => UnitsApp(
+  locale: Locale(locale),
+  dependencies: AppDependencies(
+    catalog: ConstUnitCatalogRepository(),
+    engine: const ConversionEngine(),
+  ),
+);
 
 void main() {
   testWidgets('converts 100 °C to °F end to end', (tester) async {
     final handle = tester.ensureSemantics();
-    await tester.pumpWidget(const UnitsApp(locale: Locale('en')));
+    await tester.pumpWidget(app('en'));
     await tester.pumpAndSettle();
     await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
     await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
@@ -36,7 +46,7 @@ void main() {
   });
 
   testWidgets('shows an error and no result for empty input', (tester) async {
-    await tester.pumpWidget(const UnitsApp(locale: Locale('en')));
+    await tester.pumpWidget(app('en'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Length'));
     await tester.pumpAndSettle();
@@ -47,7 +57,7 @@ void main() {
   });
 
   testWidgets('uses the decimal comma in Portuguese', (tester) async {
-    await tester.pumpWidget(const UnitsApp(locale: Locale('pt')));
+    await tester.pumpWidget(app('pt'));
     await tester.pumpAndSettle();
     expect(find.text('Comprimento'), findsOneWidget);
     await tester.tap(find.text('Comprimento'));
@@ -59,7 +69,7 @@ void main() {
   });
 
   testWidgets('speaks Spanish', (tester) async {
-    await tester.pumpWidget(const UnitsApp(locale: Locale('es')));
+    await tester.pumpWidget(app('es'));
     await tester.pumpAndSettle();
     expect(find.text('Longitud'), findsOneWidget);
   });

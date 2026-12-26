@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:units/src/number_format.dart';
+import 'package:units/domain/conversion/number_format.dart';
 
 void main() {
   test('parses either decimal mark', () {

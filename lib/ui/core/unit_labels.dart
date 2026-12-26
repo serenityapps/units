@@ -1,8 +1,9 @@
 // Maps catalog ids to translated names. Keep in sync with units_catalog.dart;
-// test/unit_names_test.dart fails if a unit has no name.
+// test/ui/core/unit_labels_test.dart fails if a unit has no name.
 
-import '../../conversion.dart';
-import '../../l10n/app_localizations.dart';
+import 'package:units/domain/models/category.dart';
+import 'package:units/domain/models/unit.dart';
+import 'package:units/l10n/app_localizations.dart';
 
 String categoryName(AppLocalizations l, UnitCategory c) => switch (c) {
   UnitCategory.length => l.category_length,
@@ -15,7 +16,7 @@ String categoryName(AppLocalizations l, UnitCategory c) => switch (c) {
   UnitCategory.data => l.category_data,
 };
 
-String? unitName(AppLocalizations l, String id) => switch (id) {
+String? unitName(AppLocalizations l, UnitId id) => switch (id.value) {
   'metre' => l.unit_metre,
   'kilometre' => l.unit_kilometre,
   'centimetre' => l.unit_centimetre,

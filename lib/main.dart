@@ -1,29 +1,19 @@
 import 'package:flutter/widgets.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:serenity_ui/serenity_ui.dart';
+import 'package:serenity_core/serenity_core.dart';
 
-import 'l10n/app_localizations.dart';
-import 'src/ui/categories_screen.dart';
+import 'package:units/app.dart';
+import 'package:units/data/repositories/unit_catalog_repository.dart';
+import 'package:units/domain/conversion/conversion_engine.dart';
 
-void main() => runApp(const UnitsApp());
-
-class UnitsApp extends StatelessWidget {
-  const UnitsApp({super.key, this.locale});
-
-  /// Forces a locale (tests); null follows the device.
-  final Locale? locale;
-
-  @override
-  Widget build(BuildContext context) {
-    return SerenityApp(
-      title: 'Units',
-      locale: locale,
-      localizationsDelegates: const [
-        AppLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-      ],
-      supportedLocales: AppLocalizations.supportedLocales,
-      home: const CategoriesScreen(),
-    );
-  }
+/// Composition root: builds the dependencies and starts the app.
+void main() {
+  installErrorHandlers();
+  runApp(
+    UnitsApp(
+      dependencies: AppDependencies(
+        catalog: ConstUnitCatalogRepository(),
+        engine: const ConversionEngine(),
+      ),
+    ),
+  );
 }
