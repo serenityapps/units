@@ -4,20 +4,14 @@ import 'package:serenity_test/serenity_test.dart';
 import 'package:serenity_ui/serenity_ui.dart';
 import 'package:units/app.dart';
 import 'package:units/ui/converter/widgets/choice_button.dart';
-import 'package:units/ui/converter/widgets/converter_screen.dart';
 
 Widget app(AppDependencies deps, [String locale = 'en']) =>
     UnitsApp(locale: Locale(locale), dependencies: deps);
 
-/// Puts [text] into the converter as a paste would. The kit's
-/// SerenityNumberField still filters keystrokes to digits and one separator
-/// (until PLT-12's NumberField takes free text), so text like "5 km" can only
-/// reach the view model this way for now.
+/// Types (or pastes) [text] into the converter's value field, through the
+/// field's own input formatters, as a user would.
 Future<void> input(WidgetTester tester, String text) async {
-  tester
-      .widget<ConverterView>(find.byType(ConverterView))
-      .viewModel
-      .setText(text);
+  await tester.enterText(valueField, text);
   await tester.pump();
 }
 
@@ -70,6 +64,7 @@ ComposeApp composeReal(WidgetTester tester) => (launch) {
       stores: launch.stores,
       clock: launch.clock,
       clipboard: FakeClipboardService(),
+      supporterStore: FakeSupporterStore(),
     ),
   );
 };

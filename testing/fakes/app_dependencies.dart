@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:serenity_core/serenity_core.dart';
 import 'package:serenity_core/testing.dart';
 import 'package:serenity_time/testing.dart';
@@ -33,27 +34,62 @@ AppDependencies fakeDependencies({
   Haptics? haptics,
   RegionSource? region,
   Clock? clock,
-}) => AppDependencies(
-  catalog: ConstUnitCatalogRepository(),
-  engine: const ConversionEngine(),
-  // Metre → kilometre, "1" unless a test passes its own (fresh launches pass
-  // an empty InMemoryConverterStateRepository).
-  converterState:
-      converterState ??
-      (InMemoryConverterStateRepository()..save(metreToKilometre).ignore()),
-  settings: settings ?? InMemoryUnitsSettingsRepository(),
-  favorites:
-      favorites ??
-      PrefsFavoritesRepository(
-        Prefs(appKey: 'units', stores: memoryKeyValueStores()),
-      ),
-  recents:
-      recents ??
-      PrefsRecentsRepository(
-        Prefs(appKey: 'units', stores: memoryKeyValueStores()),
-      ),
-  clipboard: clipboard ?? FakeClipboardService(),
-  haptics: haptics ?? FakeHaptics(),
-  region: region ?? FakeRegionSource(),
-  clock: clock ?? FakeClock(),
+  AppearanceSettings? appearance,
+  UrlLauncherPort? launcher,
+  SupportActions? supporter,
+  SupportPromptPolicy? supportPolicy,
+  LicenceSources? licences,
+}) {
+  final fakeClock = clock ?? FakeClock();
+  final policy =
+      supportPolicy ??
+      SupportPromptPolicy(
+        prefs: Prefs(appKey: 'units', stores: memoryKeyValueStores()),
+        clock: fakeClock,
+      );
+  return AppDependencies(
+    catalog: ConstUnitCatalogRepository(),
+    engine: const ConversionEngine(),
+    // Metre → kilometre, "1" unless a test passes its own (fresh launches pass
+    // an empty InMemoryConverterStateRepository).
+    converterState:
+        converterState ??
+        (InMemoryConverterStateRepository()..save(metreToKilometre).ignore()),
+    // A returning user's: the copy tip (F17) is closed unless a test passes
+    // fresh settings.
+    settings: settings ?? (InMemoryUnitsSettingsRepository()..closeCopyTip()),
+    favorites:
+        favorites ??
+        PrefsFavoritesRepository(
+          Prefs(appKey: 'units', stores: memoryKeyValueStores()),
+        ),
+    recents:
+        recents ??
+        PrefsRecentsRepository(
+          Prefs(appKey: 'units', stores: memoryKeyValueStores()),
+        ),
+    clipboard: clipboard ?? FakeClipboardService(),
+    haptics: haptics ?? FakeHaptics(),
+    region: region ?? FakeRegionSource(),
+    clock: fakeClock,
+    appearance:
+        appearance ??
+        AppearanceSettings(
+          Prefs(appKey: 'units', stores: memoryKeyValueStores()),
+        ),
+    launcher: SafeLauncher(port: launcher ?? FakeUrlLauncherPort()),
+    supporter: supporter ?? FakeSupportActions(),
+    supportPolicy: policy,
+    usage: UsageTracker(policy, clock: fakeClock),
+    licences: licences ?? noLicences,
+  );
+}
+
+/// Licences without Flutter's registry or the asset bundle (fast, stable
+/// goldens): one package.
+final noLicences = LicenceSources(
+  packages: () => Stream.value(
+    const LicenseEntryWithLineBreaks(['units'], 'Apache License 2.0'),
+  ),
+  assets: () async => const [],
 );
