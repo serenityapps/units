@@ -1,0 +1,23 @@
+# Changelog
+
+All notable changes to this app are recorded here, following
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/).
+
+## [Unreleased]
+
+### Added
+- The app opens on the converter with the last category, units and value (F2).
+- "Too large to show" instead of a broken number when a result overflows.
+- Locale-aware input (F3): "1,000" in English is a thousand, "1.234,5" in Portuguese, fractions like "1 1/2", and a "Read as …" hint when a separator was read as grouping.
+- Text after the number ("5 km") switches the unit converted from once typing pauses, announced to screen readers; text that names no unit is ignored with a hint.
+- Pressure, energy and power categories (Pa to kgf/cm², J to eV, W to BTU/h), plus decimetre, carat, imperial pint and fluid ounce, metric cup and US legal cup: 95 units in 12 categories with fuel economy, each factor cited.
+- Fuel economy: km/L, L/100 km, mpg (US) and mpg (imperial); 0 L/100 km says it can't be converted instead of showing infinity.
+- Unit names and aliases in English, Portuguese and Spanish ("polegadas", "kph", "lbs") are recognised after a typed number.
+
+### Fixed
+- "1,000" in English was read as 1.
+- Settings → Precision (F11): Auto (up to 10 significant digits, trailing zeros trimmed, scientific below 1e-6 and from 1e15) or a fixed 0, 1, 2, 3, 4, 6 or 8 decimals; a change applies to the result at once.
+
+### Changed
+- Results are formatted by serenity_text's SignificantFormatter: Auto shows up to 10 significant digits instead of at most 6 decimals.
+- The category is picked from a row on the converter instead of a separate start screen.

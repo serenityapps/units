@@ -1,6 +1,6 @@
 # Status
 
-Last update: 2026-12-24
+Last update: 2026-12-26
 
 ## Done
 - Phase 1: PRODUCT.md, phase plans, conversion engine (8 categories, 60 units) with tests.
@@ -9,7 +9,17 @@ Last update: 2026-12-24
 ## Done (cont.)
 - Converter screen: value, from/to pickers, swap, copy, locale-aware parsing and formatting.
 
+- Kit dependencies at one SHA, `serenity.yaml`, lock aligned with the kit lock (PLT-5).
+- Layout per units.md §8.1: engine in `domain/`, const catalog in `data/catalog` behind `UnitCatalogRepository` (`Result`, no throws), sealed `UnitConverter` (`Affine`), `AppDependencies` through `AppScope`, very_good_analysis (UNT-2).
+- `ConverterViewModel` (Clock-debounced save, flush on pause) and `ConverterStateRepository` on `PrefKey` `units.v1.state`; the converter is home and opens on the last conversion (F2); fakes in `testing/fakes`; CHANGELOG started (UNT-3).
+- F3 input: `LocaleNumberParser` from serenity_text in the view model, "Read as" hints, `UnitInputSplitter` (suffix → unit, settled after 500 ms, announced). The kit NumberField still filters keystrokes to digits and one separator; free text needs PLT-12 (UNT-4).
+- Catalog 1.0 without fuel economy: pressure, energy, power and the §8.4 additions (91 units, 11 categories), factors cited; names and aliases en/pt/es; `UnitLabels` feeds names and aliases to the input splitter (UNT-6).
+- Fuel economy with a `Reciprocal` converter and `ZeroInReciprocal`; ADRs 0001 and 0002; catalog at 95 units, 12 categories (UNT-7).
+- `SignificantFormatter` + `DigitPrecision`, `UnitsSettingsRepository` with `PrecisionCodec` (`units.v1.precision`), a Settings screen with the Precision choice (F11) until core's shell arrives (UNT-8).
+
 ## Next
+- UNT-5 (strict l10n) once `serenity_tool sync` writes the managed `l10n.yaml` (PLT-14b); then UNT-9 onwards in roadmap `specs/units.md` §10.
+- Free-text input in the kit's NumberField (PLT-12) so F3 text like "5 km" can be typed.
 - Unit search and favorites.
 - Settings and support notice from app-core v0.2.
 - Phase 1 leftovers: competitor teardown, screen list, store keywords.

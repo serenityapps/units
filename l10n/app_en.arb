@@ -86,5 +86,337 @@
   "copied": "Copied",
   "invalidNumber": "Enter a number",
   "chooseUnit": "Choose a unit",
-  "resultLabel": "Result"
+  "resultLabel": "Result",
+  "chooseCategory": "Choose a category",
+  "@chooseCategory": {
+    "description": "Title of the screen that lists the categories (length, mass, ...) to pick one."
+  },
+  "categoryLabel": "Category",
+  "@categoryLabel": {
+    "description": "Label of the row on the converter that shows the current category; tapping it opens the category list."
+  },
+  "resultTooLarge": "Too large to show",
+  "@resultTooLarge": {
+    "description": "Shown instead of the result when the answer is too large to display as a number."
+  },
+  "readAs": "Read as {number}",
+  "@readAs": {
+    "description": "Hint under the result when a separator in the typed number was read as a thousands separator, e.g. \"Read as 1234\".",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "example": "1234"
+      }
+    }
+  },
+  "readAsIgnored": "Read as {number} (ignored \"{suffix}\")",
+  "@readAsIgnored": {
+    "description": "Hint under the result when text after the number names no unit and was ignored, e.g. Read as 5 (ignored \"kmh\").",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "example": "5"
+      },
+      "suffix": {
+        "type": "String",
+        "example": "kmh"
+      }
+    }
+  },
+  "convertingFrom": "Converting from {unit}",
+  "@convertingFrom": {
+    "description": "Screen reader announcement after a unit typed after the number (e.g. \"5 km\") became the unit converted from. {unit} is the unit name and symbol, e.g. \"Kilometre (km)\".",
+    "placeholders": {
+      "unit": {
+        "type": "String",
+        "example": "Kilometre (km)"
+      }
+    }
+  },
+  "category_pressure": "Pressure",
+  "category_energy": "Energy",
+  "category_power": "Power",
+  "unit_decimetre": "Decimetre",
+  "unit_carat": "Carat",
+  "unit_usLegalCup": "US legal cup (240 mL, nutrition labels)",
+  "unit_metricCup": "Metric cup (250 mL)",
+  "unit_imperialPint": "Imperial pint",
+  "unit_imperialFluidOunce": "Imperial fluid ounce",
+  "unit_pascal": "Pascal",
+  "unit_hectopascal": "Hectopascal",
+  "unit_kilopascal": "Kilopascal",
+  "unit_megapascal": "Megapascal",
+  "unit_bar": "Bar",
+  "unit_millibar": "Millibar",
+  "unit_psi": "Pound per square inch",
+  "unit_atmosphere": "Standard atmosphere",
+  "unit_millimetreOfMercury": "Millimetre of mercury",
+  "unit_inchOfMercury": "Inch of mercury",
+  "unit_kilogramForcePerSquareCentimetre": "Kilogram-force per square centimetre",
+  "unit_joule": "Joule",
+  "unit_kilojoule": "Kilojoule",
+  "unit_calorie": "Calorie",
+  "unit_kilocalorie": "Kilocalorie (food Calorie)",
+  "unit_wattHour": "Watt-hour",
+  "unit_kilowattHour": "Kilowatt-hour",
+  "unit_btu": "British thermal unit",
+  "unit_electronvolt": "Electronvolt",
+  "unit_watt": "Watt",
+  "unit_kilowatt": "Kilowatt",
+  "unit_megawatt": "Megawatt",
+  "unit_horsepower": "Horsepower (mechanical)",
+  "unit_metricHorsepower": "Metric horsepower",
+  "unit_btuPerHour": "BTU per hour",
+  "aliases_metre": "meter, meters, metres",
+  "@aliases_metre": {
+    "description": "Other words or abbreviations people type for the unit \"metre\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
+  },
+  "aliases_kilometre": "kilometer, kilometers, kilometres",
+  "@aliases_kilometre": {
+    "description": "Other words or abbreviations people type for the unit \"kilometre\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
+  },
+  "aliases_centimetre": "centimeter, centimeters, centimetres",
+  "@aliases_centimetre": {
+    "description": "Other words or abbreviations people type for the unit \"centimetre\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
+  },
+  "aliases_millimetre": "millimeter, millimeters, millimetres",
+  "@aliases_millimetre": {
+    "description": "Other words or abbreviations people type for the unit \"millimetre\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
+  },
+  "aliases_micrometre": "micrometer, micron, um",
+  "@aliases_micrometre": {
+    "description": "Other words or abbreviations people type for the unit \"micrometre\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
+  },
+  "aliases_mile": "miles",
+  "@aliases_mile": {
+    "description": "Other words or abbreviations people type for the unit \"mile\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
+  },
+  "aliases_yard": "yards, yds",
+  "@aliases_yard": {
+    "description": "Other words or abbreviations people type for the unit \"yard\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
+  },
+  "aliases_foot": "feet, ', ft.",
+  "@aliases_foot": {
+    "description": "Other words or abbreviations people type for the unit \"foot\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
+  },
+  "aliases_inch": "inches, \", in.",
+  "@aliases_inch": {
+    "description": "Other words or abbreviations people type for the unit \"inch\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
+  },
+  "aliases_kilogram": "kilo, kilos, kgs",
+  "@aliases_kilogram": {
+    "description": "Other words or abbreviations people type for the unit \"kilogram\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
+  },
+  "aliases_gram": "grams, gramme",
+  "@aliases_gram": {
+    "description": "Other words or abbreviations people type for the unit \"gram\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
+  },
+  "aliases_pound": "lbs, pounds",
+  "@aliases_pound": {
+    "description": "Other words or abbreviations people type for the unit \"pound\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
+  },
+  "aliases_ounce": "ounces",
+  "@aliases_ounce": {
+    "description": "Other words or abbreviations people type for the unit \"ounce\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
+  },
+  "aliases_tonne": "metric ton, ton, tons",
+  "@aliases_tonne": {
+    "description": "Other words or abbreviations people type for the unit \"tonne\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
+  },
+  "aliases_celsius": "C, degC, centigrade",
+  "@aliases_celsius": {
+    "description": "Other words or abbreviations people type for the unit \"celsius\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
+  },
+  "aliases_fahrenheit": "F, degF",
+  "@aliases_fahrenheit": {
+    "description": "Other words or abbreviations people type for the unit \"fahrenheit\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
+  },
+  "aliases_litre": "l, liter, liters, litres",
+  "@aliases_litre": {
+    "description": "Other words or abbreviations people type for the unit \"litre\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
+  },
+  "aliases_millilitre": "ml, cc, milliliter",
+  "@aliases_millilitre": {
+    "description": "Other words or abbreviations people type for the unit \"millilitre\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
+  },
+  "aliases_cubicMetre": "m3, cubic meter",
+  "@aliases_cubicMetre": {
+    "description": "Other words or abbreviations people type for the unit \"cubicMetre\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
+  },
+  "aliases_usGallon": "gallon, gallons",
+  "@aliases_usGallon": {
+    "description": "Other words or abbreviations people type for the unit \"usGallon\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
+  },
+  "aliases_usCup": "cups",
+  "@aliases_usCup": {
+    "description": "Other words or abbreviations people type for the unit \"usCup\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
+  },
+  "aliases_usFluidOunce": "floz, fl. oz",
+  "@aliases_usFluidOunce": {
+    "description": "Other words or abbreviations people type for the unit \"usFluidOunce\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
+  },
+  "aliases_tablespoon": "tbs, tbl",
+  "@aliases_tablespoon": {
+    "description": "Other words or abbreviations people type for the unit \"tablespoon\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
+  },
+  "aliases_teaspoon": "tsp.",
+  "@aliases_teaspoon": {
+    "description": "Other words or abbreviations people type for the unit \"teaspoon\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
+  },
+  "aliases_squareMetre": "m2, sq m, square meter",
+  "@aliases_squareMetre": {
+    "description": "Other words or abbreviations people type for the unit \"squareMetre\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
+  },
+  "aliases_squareKilometre": "km2, sq km",
+  "@aliases_squareKilometre": {
+    "description": "Other words or abbreviations people type for the unit \"squareKilometre\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
+  },
+  "aliases_squareCentimetre": "cm2",
+  "@aliases_squareCentimetre": {
+    "description": "Other words or abbreviations people type for the unit \"squareCentimetre\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
+  },
+  "aliases_squareFoot": "ft2, sq ft",
+  "@aliases_squareFoot": {
+    "description": "Other words or abbreviations people type for the unit \"squareFoot\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
+  },
+  "aliases_squareInch": "in2, sq in",
+  "@aliases_squareInch": {
+    "description": "Other words or abbreviations people type for the unit \"squareInch\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
+  },
+  "aliases_squareMile": "mi2, sq mi",
+  "@aliases_squareMile": {
+    "description": "Other words or abbreviations people type for the unit \"squareMile\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
+  },
+  "aliases_hectare": "hectares",
+  "@aliases_hectare": {
+    "description": "Other words or abbreviations people type for the unit \"hectare\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
+  },
+  "aliases_acre": "acres",
+  "@aliases_acre": {
+    "description": "Other words or abbreviations people type for the unit \"acre\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
+  },
+  "aliases_kilometrePerHour": "kph, km/hr",
+  "@aliases_kilometrePerHour": {
+    "description": "Other words or abbreviations people type for the unit \"kilometrePerHour\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
+  },
+  "aliases_milePerHour": "mi/h",
+  "@aliases_milePerHour": {
+    "description": "Other words or abbreviations people type for the unit \"milePerHour\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
+  },
+  "aliases_knot": "kt, kts, knots",
+  "@aliases_knot": {
+    "description": "Other words or abbreviations people type for the unit \"knot\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
+  },
+  "aliases_second": "sec, secs, seconds",
+  "@aliases_second": {
+    "description": "Other words or abbreviations people type for the unit \"second\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
+  },
+  "aliases_minute": "mins, minutes",
+  "@aliases_minute": {
+    "description": "Other words or abbreviations people type for the unit \"minute\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
+  },
+  "aliases_hour": "hr, hrs, hours",
+  "@aliases_hour": {
+    "description": "Other words or abbreviations people type for the unit \"hour\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
+  },
+  "aliases_day": "days",
+  "@aliases_day": {
+    "description": "Other words or abbreviations people type for the unit \"day\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
+  },
+  "aliases_year": "yrs, years",
+  "@aliases_year": {
+    "description": "Other words or abbreviations people type for the unit \"year\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
+  },
+  "aliases_psi": "lbf/in², lb/in2",
+  "@aliases_psi": {
+    "description": "Other words or abbreviations people type for the unit \"psi\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
+  },
+  "aliases_atmosphere": "atmospheres",
+  "@aliases_atmosphere": {
+    "description": "Other words or abbreviations people type for the unit \"atmosphere\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
+  },
+  "aliases_kilogramForcePerSquareCentimetre": "kg/cm², kgf/cm2",
+  "@aliases_kilogramForcePerSquareCentimetre": {
+    "description": "Other words or abbreviations people type for the unit \"kilogramForcePerSquareCentimetre\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
+  },
+  "aliases_kilocalorie": "Cal, calories",
+  "@aliases_kilocalorie": {
+    "description": "Other words or abbreviations people type for the unit \"kilocalorie\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
+  },
+  "aliases_kilowattHour": "kwh",
+  "@aliases_kilowattHour": {
+    "description": "Other words or abbreviations people type for the unit \"kilowattHour\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
+  },
+  "aliases_horsepower": "bhp",
+  "@aliases_horsepower": {
+    "description": "Other words or abbreviations people type for the unit \"horsepower\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
+  },
+  "aliases_metricHorsepower": "PS, ch",
+  "@aliases_metricHorsepower": {
+    "description": "Other words or abbreviations people type for the unit \"metricHorsepower\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
+  },
+  "aliases_btuPerHour": "btu/hr",
+  "@aliases_btuPerHour": {
+    "description": "Other words or abbreviations people type for the unit \"btuPerHour\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
+  },
+  "category_fuelEconomy": "Fuel economy",
+  "unit_kilometrePerLitre": "Kilometre per litre",
+  "unit_litrePer100Kilometres": "Litres per 100 kilometres",
+  "unit_milePerUsGallon": "Miles per US gallon",
+  "unit_milePerImperialGallon": "Miles per imperial gallon",
+  "aliases_kilometrePerLitre": "kpl, km/l",
+  "@aliases_kilometrePerLitre": {
+    "description": "Other words or abbreviations people type for the unit \"kilometrePerLitre\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
+  },
+  "aliases_litrePer100Kilometres": "l/100km, L/100km",
+  "@aliases_litrePer100Kilometres": {
+    "description": "Other words or abbreviations people type for the unit \"litrePer100Kilometres\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
+  },
+  "aliases_milePerUsGallon": "mpg us, miles per gallon",
+  "@aliases_milePerUsGallon": {
+    "description": "Other words or abbreviations people type for the unit \"milePerUsGallon\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
+  },
+  "aliases_milePerImperialGallon": "mpg uk, imperial mpg",
+  "@aliases_milePerImperialGallon": {
+    "description": "Other words or abbreviations people type for the unit \"milePerImperialGallon\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
+  },
+  "zeroInReciprocal": "0 {unit} can't be converted",
+  "@zeroInReciprocal": {
+    "description": "Shown instead of a result when 0 is converted to or from a unit like litres per 100 km, where 0 has no equivalent. {unit} is the unit symbol, e.g. \"L/100 km\".",
+    "placeholders": {
+      "unit": {
+        "type": "String",
+        "example": "L/100 km"
+      }
+    }
+  },
+  "settingsTitle": "Settings",
+  "@settingsTitle": {
+    "description": "Title of the settings screen, and label of the button that opens it."
+  },
+  "precisionLabel": "Precision",
+  "@precisionLabel": {
+    "description": "Header of the list of rounding choices for results."
+  },
+  "precisionAuto": "Auto",
+  "@precisionAuto": {
+    "description": "Rounding choice: show as many digits as useful (up to 10 significant digits)."
+  },
+  "precisionAutoHint": "Up to 10 significant digits",
+  "@precisionAutoHint": {
+    "description": "Explains the Auto rounding choice."
+  },
+  "precisionDecimals": "{count, plural, =0{No decimals} =1{1 decimal} other{{count} decimals}}",
+  "@precisionDecimals": {
+    "description": "Rounding choice: always show exactly this many digits after the decimal mark.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingNotSaved": "Couldn't save this setting; it applies until the app closes.",
+  "@settingNotSaved": {
+    "description": "Shown when a setting could not be written to storage; the new value still applies for now."
+  }
 }

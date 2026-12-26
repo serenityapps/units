@@ -1,0 +1,8 @@
+# The app's contract with the platform: read by serenity_tool check, policy and sync (roadmap specs/PLATFORM.md §6).
+kind: app
+id: org.serenityapps.units
+network: false
+haptics: true
+locales: [en, pt, es]
+permissions: {android: [], ios: []}
+capabilities: [text]

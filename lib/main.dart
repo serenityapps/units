@@ -1,29 +1,44 @@
 import 'package:flutter/widgets.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:serenity_ui/serenity_ui.dart';
+import 'package:serenity_core/serenity_core.dart';
 
-import 'l10n/app_localizations.dart';
-import 'src/ui/categories_screen.dart';
+import 'package:units/app.dart';
+import 'package:units/data/repositories/converter_state_repository.dart';
+import 'package:units/data/repositories/unit_catalog_repository.dart';
+import 'package:units/data/repositories/units_settings_repository.dart';
+import 'package:units/domain/conversion/conversion_engine.dart';
 
-void main() => runApp(const UnitsApp());
+/// The preferences prefix: the last segment of the `serenity.yaml` id.
+const appKey = 'units';
 
-class UnitsApp extends StatelessWidget {
-  const UnitsApp({super.key, this.locale});
-
-  /// Forces a locale (tests); null follows the device.
-  final Locale? locale;
-
-  @override
-  Widget build(BuildContext context) {
-    return SerenityApp(
-      title: 'Units',
-      locale: locale,
-      localizationsDelegates: const [
-        AppLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-      ],
-      supportedLocales: AppLocalizations.supportedLocales,
-      home: const CategoriesScreen(),
-    );
+/// Composition root: opens the preferences, builds the dependencies and
+/// starts the app. Preferences load before the first frame, so there is no
+/// loading state (units.md §6).
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  installErrorHandlers();
+  const clock = SystemClock();
+  final ConverterStateRepository converterState;
+  final UnitsSettingsRepository settings;
+  switch (await KeyValueStoreOpener(now: clock.now).open()) {
+    case Ok(:final value):
+      final prefs = Prefs(appKey: appKey, stores: value);
+      converterState = PrefsConverterStateRepository(prefs);
+      settings = PrefsUnitsSettingsRepository(prefs);
+    case Error():
+      // Already logged by the opener; the app still works, unsaved.
+      converterState = InMemoryConverterStateRepository();
+      settings = InMemoryUnitsSettingsRepository();
   }
+  runApp(
+    UnitsApp(
+      dependencies: AppDependencies(
+        catalog: ConstUnitCatalogRepository(),
+        engine: const ConversionEngine(),
+        converterState: converterState,
+        settings: settings,
+        clipboard: SystemClipboardService(),
+        clock: clock,
+      ),
+    ),
+  );
 }
