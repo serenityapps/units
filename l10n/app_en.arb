@@ -713,10 +713,6 @@
       }
     }
   },
-  "settingsTitle": "Settings",
-  "@settingsTitle": {
-    "description": "Title of the settings screen, and label of the button that opens it."
-  },
   "precisionLabel": "Precision",
   "@precisionLabel": {
     "description": "Header of the list of rounding choices for results."
@@ -1064,5 +1060,45 @@
         "example": "4.6"
       }
     }
+  },
+  "copyTip": "Tap the result to copy it",
+  "@copyTip": {
+    "description": "Inline tip under the result on the first visits (F17); closed with ×, never shown again."
+  },
+  "closeTip": "Close tip",
+  "@closeTip": {
+    "description": "Label of the × button that closes the inline tip for good."
+  },
+  "tipCopyTitle": "Copy the result",
+  "@tipCopyTitle": {
+    "description": "Settings → Help and tips: title of the tip about copying."
+  },
+  "tipCopyBody": "Tap the result to copy the number. Long-press it, or use the \"More copy options\" button beside it, to copy it with its unit.",
+  "@tipCopyBody": {
+    "description": "Settings → Help and tips: body of the tip about copying. \"More copy options\" is the label of the ⋮ button beside the result (moreCopyOptions)."
+  },
+  "tipTypeUnitTitle": "Type a unit after the number",
+  "@tipTypeUnitTitle": {
+    "description": "Settings → Help and tips: title of the tip about typing a unit."
+  },
+  "tipTypeUnitBody": "Typing \"5 km\" converts from kilometres. Pasted text works too.",
+  "@tipTypeUnitBody": {
+    "description": "Settings → Help and tips: body of the tip about typing a unit after the number. Keep \"5 km\" as is."
+  },
+  "tipSearchTitle": "Search in your language",
+  "@tipSearchTitle": {
+    "description": "Settings → Help and tips: title of the tip about unit search."
+  },
+  "tipSearchBody": "Search finds any unit by name, symbol or a common nickname, like \"lbs\" or \"kph\".",
+  "@tipSearchBody": {
+    "description": "Settings → Help and tips: body of the tip about unit search. Keep \"lbs\" and \"kph\" as is."
+  },
+  "tipFavoritesTitle": "Keep the pairs you use",
+  "@tipFavoritesTitle": {
+    "description": "Settings → Help and tips: title of the tip about favorites."
+  },
+  "tipFavoritesBody": "Tap the star under the result to keep the current pair at the top. Long-press a pair there to remove it.",
+  "@tipFavoritesBody": {
+    "description": "Settings → Help and tips: body of the tip about favorites. The star is the Favorite button under the result."
   }
 }

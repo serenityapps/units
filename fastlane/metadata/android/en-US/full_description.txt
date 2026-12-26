@@ -1,0 +1,24 @@
+Type a number, read the answer, copy it.
+
+Units opens on your last conversion with the value ready, so the answer you checked yesterday is there before you touch anything.
+
+• Favorites and recents: keep "psi → bar" or "cup → mL" one tap away. Recents can be turned off and cleared.
+• Search every unit by name, symbol or a common nickname, like "lbs", "kph" or "sq ft", in English, Portuguese or Spanish.
+• Forgiving input: decimal comma or dot, grouping like "1,234.5", fractions like "1 1/2", and a unit typed or pasted after the number ("5 km") switches the unit for you.
+• All units at once: the value in every unit of the category, each one copyable.
+• Feet and inches, pounds and ounces: "5 ft 10.9 in" under the result, for height and baby weight.
+• Tap the result to copy it; long-press to copy it with its unit.
+• Precision your way: automatic (up to 10 significant digits) or a fixed number of decimals.
+• Defaults that fit where you live: feet and miles first in the US, miles and stone in the UK, metric elsewhere.
+
+12 categories, 95 units, every factor checked against its official definition: length, mass, temperature, volume, area, speed, time, digital storage, pressure, energy, power and fuel economy (km/L, L/100 km, mpg US and UK).
+
+Works with TalkBack and large text, in light, dark and system themes. Asks for no permissions and works offline. In English, Portuguese and Spanish.
+
+Not included: currency, which needs live rates from the internet.
+
+Part of serenityapps:
+• Open source: the code is public at https://github.com/serenityapps/units
+• No data tracking: no analytics, no account, works offline
+• Ad free
+• Purchases optional: a one-time supporter tip that unlocks nothing

@@ -3,6 +3,9 @@ kind: app
 id: org.serenityapps.units
 network: false
 haptics: true
+# arm64-v8a release APK: 15,972 KB measured on 2026-12-26 (PR #27's build, kit b35daa8, with Play Billing) + 10 %
+# (units.md §8.8); build-android fails above it.
+size_budget_kb: {apk_arm64: 17570}
 locales: [en, pt, es]
 permissions: {android: [], ios: []}
 capabilities: [text]

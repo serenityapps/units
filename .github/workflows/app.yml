@@ -19,49 +19,49 @@ concurrency:
 
 jobs:
   ci:
-    uses: serenityapps/workflows/.github/workflows/ci.yml@6b278c76d59ba8ea17afa6cd044f4fc02abf72c1
+    uses: serenityapps/workflows/.github/workflows/ci.yml@95c2446f9839243010748915a44f79755c0db3ca
     permissions:
       contents: read
     with:
       kind: app
   android:
     needs: ci
-    uses: serenityapps/workflows/.github/workflows/build-android.yml@6b278c76d59ba8ea17afa6cd044f4fc02abf72c1
+    uses: serenityapps/workflows/.github/workflows/build-android.yml@95c2446f9839243010748915a44f79755c0db3ca
     permissions:
       contents: read
     with:
       sign: throwaway
   ios:
     needs: ci
-    uses: serenityapps/workflows/.github/workflows/build-ios.yml@6b278c76d59ba8ea17afa6cd044f4fc02abf72c1
+    uses: serenityapps/workflows/.github/workflows/build-ios.yml@95c2446f9839243010748915a44f79755c0db3ca
     permissions:
       contents: read
   integration:
     needs: ci
-    uses: serenityapps/workflows/.github/workflows/integration-test.yml@6b278c76d59ba8ea17afa6cd044f4fc02abf72c1
+    uses: serenityapps/workflows/.github/workflows/integration-test.yml@95c2446f9839243010748915a44f79755c0db3ca
     permissions:
       contents: read
   test-release:
     needs: [android, integration]
     if: github.event_name == 'push'
-    uses: serenityapps/workflows/.github/workflows/test-release.yml@6b278c76d59ba8ea17afa6cd044f4fc02abf72c1
+    uses: serenityapps/workflows/.github/workflows/test-release.yml@95c2446f9839243010748915a44f79755c0db3ca
     permissions:
       contents: write
   release:
     needs: [android, ios, integration]
     if: github.event_name == 'push'
-    uses: serenityapps/workflows/.github/workflows/release.yml@6b278c76d59ba8ea17afa6cd044f4fc02abf72c1
+    uses: serenityapps/workflows/.github/workflows/release.yml@95c2446f9839243010748915a44f79755c0db3ca
     permissions:
       contents: write
   publish-play:
     needs: [ci, android, ios, integration]
     if: inputs.publish == 'play-internal'
-    uses: serenityapps/workflows/.github/workflows/publish-play.yml@6b278c76d59ba8ea17afa6cd044f4fc02abf72c1
+    uses: serenityapps/workflows/.github/workflows/publish-play.yml@95c2446f9839243010748915a44f79755c0db3ca
     permissions:
       contents: read
   publish-ios:
     needs: [ci, android, ios, integration]
     if: inputs.publish == 'testflight'
-    uses: serenityapps/workflows/.github/workflows/publish-appstore.yml@6b278c76d59ba8ea17afa6cd044f4fc02abf72c1
+    uses: serenityapps/workflows/.github/workflows/publish-appstore.yml@95c2446f9839243010748915a44f79755c0db3ca
     permissions:
       contents: read

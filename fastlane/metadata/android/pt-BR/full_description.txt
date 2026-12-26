@@ -1,0 +1,24 @@
+Digite um número, leia a resposta, copie.
+
+O Unidades abre na sua última conversão, com o valor pronto: a resposta que você conferiu ontem já está lá antes de você tocar em nada.
+
+• Favoritos e recentes: deixe "psi → bar" ou "xícara → mL" a um toque. Os recentes podem ser desativados e apagados.
+• Pesquise qualquer unidade pelo nome, símbolo ou apelido comum, como "lbs", "kph" ou "polegadas", com ou sem acentos.
+• Entrada tolerante: vírgula ou ponto decimal, separador de milhar como "1.234,5", frações como "1 1/2", e uma unidade digitada ou colada depois do número ("5 km") troca a unidade para você.
+• Todas as unidades de uma vez: o valor em cada unidade da categoria, cada um pronto para copiar.
+• Pés e polegadas, libras e onças: "5 ft 10,9 in" abaixo do resultado, para altura e peso de bebê.
+• Toque no resultado para copiá-lo; toque e segure para copiar com a unidade.
+• Precisão do seu jeito: automática (até 10 algarismos significativos) ou um número fixo de casas decimais.
+• Padrões que combinam com onde você mora: métrico no Brasil, pés e milhas primeiro nos EUA.
+
+12 categorias, 95 unidades, cada fator conferido com a definição oficial: comprimento, massa, temperatura, volume, área, velocidade, tempo, armazenamento digital, pressão, energia, potência e consumo de combustível (km/L, L/100 km, mpg dos EUA e do Reino Unido).
+
+Funciona com o TalkBack e texto grande, nos temas claro, escuro e do sistema. Não pede permissões e funciona offline. Em português, inglês e espanhol.
+
+Não inclui: moedas, que precisam de cotações atualizadas da internet.
+
+Parte do serenityapps:
+• Código aberto: o código é público em https://github.com/serenityapps/units
+• Sem rastreamento de dados: sem análises, sem conta, funciona offline
+• Sem anúncios
+• Compras opcionais: uma contribuição única de apoio que não desbloqueia nada
