@@ -6,7 +6,7 @@ import 'package:serenity_ui/serenity_ui.dart';
 import '../../../../testing/converter_helpers.dart';
 import '../../../../testing/fakes/app_dependencies.dart';
 
-final _searchField = find.descendant(
+final Finder _searchField = find.descendant(
   of: find.byType(SerenitySearchField),
   matching: find.byType(EditableText),
 );

@@ -15,7 +15,21 @@ abstract interface class UnitsSettingsRepository {
   ValueListenable<bool> get rememberRecents;
 
   Future<Result<void>> setRememberRecents(bool on);
+
+  /// Whether the "Tap the result to copy it" tip was closed (F17); a closed
+  /// tip never comes back.
+  ValueListenable<bool> get copyTipClosed;
+
+  Future<Result<void>> closeCopyTip();
 }
+
+/// `units.v1.copyTipClosed`: bool; corrupt or missing → false (tip shown).
+const copyTipClosedKey = PrefKey<bool>(
+  'copyTipClosed',
+  version: 1,
+  fallback: false,
+  codec: PrefCodec.boolean,
+);
 
 /// `units.v1.rememberRecents`: bool; corrupt or missing → true.
 const rememberRecentsKey = PrefKey<bool>(
@@ -37,11 +51,24 @@ const precisionKey = PrefKey<DigitPrecision>(
 class PrefsUnitsSettingsRepository implements UnitsSettingsRepository {
   PrefsUnitsSettingsRepository(this._prefs)
     : _precision = ValueNotifier(_prefs.read(precisionKey)),
-      _rememberRecents = ValueNotifier(_prefs.read(rememberRecentsKey));
+      _rememberRecents = ValueNotifier(_prefs.read(rememberRecentsKey)),
+      _copyTipClosed = ValueNotifier(_prefs.read(copyTipClosedKey));
 
   final Prefs _prefs;
   final ValueNotifier<DigitPrecision> _precision;
   final ValueNotifier<bool> _rememberRecents;
+  final ValueNotifier<bool> _copyTipClosed;
+
+  @override
+  ValueListenable<bool> get copyTipClosed => _copyTipClosed;
+
+  /// Hides the tip at once; a failed write is returned (hidden for this
+  /// session).
+  @override
+  Future<Result<void>> closeCopyTip() {
+    _copyTipClosed.value = true;
+    return _prefs.write(copyTipClosedKey, true);
+  }
 
   @override
   ValueListenable<bool> get rememberRecents => _rememberRecents;
@@ -72,6 +99,17 @@ class InMemoryUnitsSettingsRepository implements UnitsSettingsRepository {
   );
 
   final ValueNotifier<bool> _rememberRecents = ValueNotifier(true);
+
+  final ValueNotifier<bool> _copyTipClosed = ValueNotifier(false);
+
+  @override
+  ValueListenable<bool> get copyTipClosed => _copyTipClosed;
+
+  @override
+  Future<Result<void>> closeCopyTip() async {
+    _copyTipClosed.value = true;
+    return const Result.ok(null);
+  }
 
   @override
   ValueListenable<DigitPrecision> get precision => _precision;

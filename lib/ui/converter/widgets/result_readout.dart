@@ -58,7 +58,6 @@ class ResultReadout extends StatelessWidget {
       spokenValue: spoken,
       announceLabel: l.announceResult,
       announceChanges: AnnounceChanges.always,
-      settle: ConverterViewModel.settleDelay,
       clock: clock,
       decorate: (context, value) => CopyableValue(
         semanticLabel: spoken,

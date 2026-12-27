@@ -1,6 +1,5 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:meta/meta.dart';
 import 'package:serenity_test/serenity_test.dart';
 import 'package:units/app.dart';
 
@@ -10,7 +9,6 @@ import 'fakes/app_dependencies.dart';
 /// over [dependencies] (fakes by default) in [locale], after [act]. Images go
 /// to `goldens/<file>.<variant>.png` next to the test. Uses serenity_test's
 /// variants, fonts and boundary, so CI's Linux runner renders the same bytes.
-@isTest
 void testAppGoldens(
   String description, {
   required String file,

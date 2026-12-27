@@ -2,7 +2,8 @@
     <!-- BEGIN serenity managed: permissions (serenity_tool sync; edit the kit templates instead) -->
     <!-- END serenity managed: permissions -->
     <application
-        android:label="units"
+        android:localeConfig="@xml/locales_config"
+        android:label="@string/app_name"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

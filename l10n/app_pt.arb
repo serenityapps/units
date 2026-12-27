@@ -170,7 +170,6 @@
   "aliases_milePerUsGallon": "mpg eua",
   "aliases_milePerImperialGallon": "mpg imperial",
   "zeroInReciprocal": "0 {unit} não pode ser convertido",
-  "settingsTitle": "Configurações",
   "precisionLabel": "Precisão",
   "precisionAuto": "Automática",
   "precisionAutoHint": "Até 10 algarismos significativos",
@@ -223,5 +222,15 @@
   "enterNumberFirst": "Digite um número primeiro",
   "backToConverter": "Voltar ao conversor",
   "mixedFeetInches": "{feet} ft {inches} in",
-  "mixedPoundsOunces": "{pounds} lb {ounces} oz"
+  "mixedPoundsOunces": "{pounds} lb {ounces} oz",
+  "copyTip": "Toque no resultado para copiá-lo",
+  "closeTip": "Fechar dica",
+  "tipCopyTitle": "Copiar o resultado",
+  "tipCopyBody": "Toque no resultado para copiar o número. Toque e segure, ou use o botão \"Mais opções de cópia\" ao lado, para copiá-lo com a unidade.",
+  "tipTypeUnitTitle": "Digite uma unidade depois do número",
+  "tipTypeUnitBody": "Digitar \"5 km\" converte de quilômetros. Texto colado também funciona.",
+  "tipSearchTitle": "Pesquise no seu idioma",
+  "tipSearchBody": "A pesquisa encontra qualquer unidade pelo nome, símbolo ou apelido comum, como \"lbs\" ou \"kph\".",
+  "tipFavoritesTitle": "Guarde os pares que você usa",
+  "tipFavoritesBody": "Toque na estrela abaixo do resultado para guardar o par atual no topo. Toque e segure um par ali para removê-lo."
 }

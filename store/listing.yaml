@@ -1,0 +1,71 @@
+# Store listing (PLATFORM §7.6). `dart run serenity_tool store` checks the limits and the title lint, appends the
+# kit's org block (open source, no data tracking, ad free, purchases optional) to every full description and writes
+# fastlane/metadata/. Google Play only for now (units.md §1, PLATFORM §7.12).
+stores: [play]
+
+en:
+  title: "Unit Converter"
+  short: "Convert units offline: favorites, search in your language, opens where you left"
+  full: |-
+    Type a number, read the answer, copy it.
+
+    Units opens on your last conversion with the value ready, so the answer you checked yesterday is there before you touch anything.
+
+    • Favorites and recents: keep "psi → bar" or "cup → mL" one tap away. Recents can be turned off and cleared.
+    • Search every unit by name, symbol or a common nickname, like "lbs", "kph" or "sq ft", in English, Portuguese or Spanish.
+    • Forgiving input: decimal comma or dot, grouping like "1,234.5", fractions like "1 1/2", and a unit typed or pasted after the number ("5 km") switches the unit for you.
+    • All units at once: the value in every unit of the category, each one copyable.
+    • Feet and inches, pounds and ounces: "5 ft 10.9 in" under the result, for height and baby weight.
+    • Tap the result to copy it; long-press to copy it with its unit.
+    • Precision your way: automatic (up to 10 significant digits) or a fixed number of decimals.
+    • Defaults that fit where you live: feet and miles first in the US, miles and stone in the UK, metric elsewhere.
+
+    12 categories, 95 units, every factor checked against its official definition: length, mass, temperature, volume, area, speed, time, digital storage, pressure, energy, power and fuel economy (km/L, L/100 km, mpg US and UK).
+
+    Works with TalkBack and large text, in light, dark and system themes. Asks for no permissions and works offline. In English, Portuguese and Spanish.
+
+    Not included: currency, which needs live rates from the internet.
+pt:
+  title: "Conversor de Unidades"
+  short: "Converta unidades offline: favoritos, busca no seu idioma, abre onde você parou"
+  full: |-
+    Digite um número, leia a resposta, copie.
+
+    O Unidades abre na sua última conversão, com o valor pronto: a resposta que você conferiu ontem já está lá antes de você tocar em nada.
+
+    • Favoritos e recentes: deixe "psi → bar" ou "xícara → mL" a um toque. Os recentes podem ser desativados e apagados.
+    • Pesquise qualquer unidade pelo nome, símbolo ou apelido comum, como "lbs", "kph" ou "polegadas", com ou sem acentos.
+    • Entrada tolerante: vírgula ou ponto decimal, separador de milhar como "1.234,5", frações como "1 1/2", e uma unidade digitada ou colada depois do número ("5 km") troca a unidade para você.
+    • Todas as unidades de uma vez: o valor em cada unidade da categoria, cada um pronto para copiar.
+    • Pés e polegadas, libras e onças: "5 ft 10,9 in" abaixo do resultado, para altura e peso de bebê.
+    • Toque no resultado para copiá-lo; toque e segure para copiar com a unidade.
+    • Precisão do seu jeito: automática (até 10 algarismos significativos) ou um número fixo de casas decimais.
+    • Padrões que combinam com onde você mora: métrico no Brasil, pés e milhas primeiro nos EUA.
+
+    12 categorias, 95 unidades, cada fator conferido com a definição oficial: comprimento, massa, temperatura, volume, área, velocidade, tempo, armazenamento digital, pressão, energia, potência e consumo de combustível (km/L, L/100 km, mpg dos EUA e do Reino Unido).
+
+    Funciona com o TalkBack e texto grande, nos temas claro, escuro e do sistema. Não pede permissões e funciona offline. Em português, inglês e espanhol.
+
+    Não inclui: moedas, que precisam de cotações atualizadas da internet.
+es:
+  title: "Conversor de Unidades"
+  short: "Convierte unidades sin conexión, con favoritos y búsqueda en tu idioma"
+  full: |-
+    Escribe un número, lee la respuesta, cópiala.
+
+    Unidades abre en tu última conversión con el valor listo: la respuesta que revisaste ayer ya está ahí antes de que toques nada.
+
+    • Favoritos y recientes: deja "psi → bar" o "taza → mL" a un toque. Los recientes se pueden desactivar y borrar.
+    • Busca cualquier unidad por nombre, símbolo o apodo común, como "lbs", "kph" o "pulgadas", con o sin acentos.
+    • Entrada flexible: coma o punto decimal, separador de miles como "1.234,5", fracciones como "1 1/2", y una unidad escrita o pegada después del número ("5 km") cambia la unidad por ti.
+    • Todas las unidades a la vez: el valor en cada unidad de la categoría, cada uno listo para copiar.
+    • Pies y pulgadas, libras y onzas: "5 ft 10,9 in" bajo el resultado, para la estatura y el peso de un bebé.
+    • Toca el resultado para copiarlo; mantenlo presionado para copiarlo con su unidad.
+    • Precisión a tu manera: automática (hasta 10 cifras significativas) o un número fijo de decimales.
+    • Valores iniciales según dónde vives: sistema métrico en Latinoamérica, pies y millas primero en EE. UU.
+
+    12 categorías, 95 unidades, cada factor verificado con su definición oficial: longitud, masa, temperatura, volumen, área, velocidad, tiempo, almacenamiento digital, presión, energía, potencia y consumo de combustible (km/L, L/100 km, mpg de EE. UU. y del Reino Unido).
+
+    Funciona con TalkBack y texto grande, en temas claro, oscuro y del sistema. No pide permisos y funciona sin conexión. En español, inglés y portugués.
+
+    No incluye: divisas, que necesitan cotizaciones actualizadas de internet.

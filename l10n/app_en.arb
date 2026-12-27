@@ -503,7 +503,7 @@
   "@aliases_yard": {
     "description": "Other words or abbreviations people type for the unit \"yard\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
   },
-  "aliases_foot": "feet, ', ft.",
+  "aliases_foot": "feet, '', ft.",
   "@aliases_foot": {
     "description": "Other words or abbreviations people type for the unit \"foot\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
   },
@@ -703,7 +703,7 @@
   "@aliases_milePerImperialGallon": {
     "description": "Other words or abbreviations people type for the unit \"milePerImperialGallon\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
   },
-  "zeroInReciprocal": "0 {unit} can't be converted",
+  "zeroInReciprocal": "0 {unit} can''t be converted",
   "@zeroInReciprocal": {
     "description": "Shown instead of a result when 0 is converted to or from a unit like litres per 100 km, where 0 has no equivalent. {unit} is the unit symbol, e.g. \"L/100 km\".",
     "placeholders": {
@@ -712,10 +712,6 @@
         "example": "L/100 km"
       }
     }
-  },
-  "settingsTitle": "Settings",
-  "@settingsTitle": {
-    "description": "Title of the settings screen, and label of the button that opens it."
   },
   "precisionLabel": "Precision",
   "@precisionLabel": {
@@ -738,7 +734,7 @@
       }
     }
   },
-  "settingNotSaved": "Couldn't save this setting; it applies until the app closes.",
+  "settingNotSaved": "Couldn''t save this setting; it applies until the app closes.",
   "@settingNotSaved": {
     "description": "Shown when a setting could not be written to storage; the new value still applies for now."
   },
@@ -858,7 +854,7 @@
   "@toLabel": {
     "description": "Caption above the unit converted to (e.g. \"To\" over \"Foot (ft)\")."
   },
-  "copyFailed": "Couldn't copy. Try again.",
+  "copyFailed": "Couldn''t copy. Try again.",
   "@copyFailed": {
     "description": "Message when copying to the clipboard failed."
   },
@@ -965,7 +961,7 @@
       }
     }
   },
-  "favoritesNotSaved": "Couldn't save favorites; the change lasts until the app closes.",
+  "favoritesNotSaved": "Couldn''t save favorites; the change lasts until the app closes.",
   "@favoritesNotSaved": {
     "description": "Message when favorites could not be written to storage."
   },
@@ -1064,5 +1060,45 @@
         "example": "4.6"
       }
     }
+  },
+  "copyTip": "Tap the result to copy it",
+  "@copyTip": {
+    "description": "Inline tip under the result on the first visits (F17); closed with ×, never shown again."
+  },
+  "closeTip": "Close tip",
+  "@closeTip": {
+    "description": "Label of the × button that closes the inline tip for good."
+  },
+  "tipCopyTitle": "Copy the result",
+  "@tipCopyTitle": {
+    "description": "Settings → Help and tips: title of the tip about copying."
+  },
+  "tipCopyBody": "Tap the result to copy the number. Long-press it, or use the \"More copy options\" button beside it, to copy it with its unit.",
+  "@tipCopyBody": {
+    "description": "Settings → Help and tips: body of the tip about copying. \"More copy options\" is the label of the ⋮ button beside the result (moreCopyOptions)."
+  },
+  "tipTypeUnitTitle": "Type a unit after the number",
+  "@tipTypeUnitTitle": {
+    "description": "Settings → Help and tips: title of the tip about typing a unit."
+  },
+  "tipTypeUnitBody": "Typing \"5 km\" converts from kilometres. Pasted text works too.",
+  "@tipTypeUnitBody": {
+    "description": "Settings → Help and tips: body of the tip about typing a unit after the number. Keep \"5 km\" as is."
+  },
+  "tipSearchTitle": "Search in your language",
+  "@tipSearchTitle": {
+    "description": "Settings → Help and tips: title of the tip about unit search."
+  },
+  "tipSearchBody": "Search finds any unit by name, symbol or a common nickname, like \"lbs\" or \"kph\".",
+  "@tipSearchBody": {
+    "description": "Settings → Help and tips: body of the tip about unit search. Keep \"lbs\" and \"kph\" as is."
+  },
+  "tipFavoritesTitle": "Keep the pairs you use",
+  "@tipFavoritesTitle": {
+    "description": "Settings → Help and tips: title of the tip about favorites."
+  },
+  "tipFavoritesBody": "Tap the star under the result to keep the current pair at the top. Long-press a pair there to remove it.",
+  "@tipFavoritesBody": {
+    "description": "Settings → Help and tips: body of the tip about favorites. The star is the Favorite button under the result."
   }
 }
