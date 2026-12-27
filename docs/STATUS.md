@@ -36,6 +36,6 @@ Last update: 2026-12-27
 - App icon (UNT-18): hand-authored SVGs in `assets/icon/` (own work, in `ASSETS.yaml` and NOTICE), `tool/gen_icons.py` (CairoSVG 2.8.2) writes the adaptive + themed Android icon, legacy mipmaps, the iOS 1024 px default/dark/tinted set and `store/icon-512.png`; `docs/icon.md`. Launcher name checked: en "Units", pt and es "Unidades" (B8, sync).
 
 ## Next
-- UNT-21 (RC); move `tool/gen_icons.py` into kit when `serenity_tool icons` lands in roadmap `specs/units.md` §10.
+- 1.0.0 is store-ready (UNT-21, 2026-12-27). Left for the maintainer: store accounts, the device protocol rows (UNT-P1–P10) and the production release click. Move `tool/gen_icons.py` into kit when `serenity_tool icons` lands.
 - Unit search and favorites.
 - Phase 1 leftovers: competitor teardown, screen list, store keywords.
