@@ -40,7 +40,7 @@ blocks it. Copy into the RC PR (UNT-21) and update there.
 | D32 Locale formatting | ✅ | serenity_text `SignificantFormatter` / `LocaleNumberParser` over `intl` |
 | D33 Pseudo-locale run | ✅ | CI: en-XA and ar-XB goldens (converter, picker, settings with core's strings) and the emulator run in both pseudo-locales |
 | D34 1.0 languages; Android 13+ per-app language | ✅ / **protocol** | en, pt (Brazil), es (Latin America) ship. `serenity_tool sync` writes `locales_config.xml` + `android:localeConfig`, the localized app name (`strings.xml`, `InfoPlist.strings`) and `CFBundleLocalizations`; checking the per-app language picker on a device is UNT-P8 |
-| D35 Works in airplane mode | ✅ / **protocol** | No network use at all and no `INTERNET` permission in this build (no store library); UNT-P6 |
+| D35 Works in airplane mode | ✅ / **protocol** | The app's own code never uses the network; only the store sheet needs it and Support and rate says when it's unavailable. `INTERNET` is in the APK for Google's Play Billing diagnostics only (kit ADR 0008); UNT-P6 |
 | D36 Tests | ✅ | 100 % line coverage (CI gate 95 %), goldens light/dark/2×/RTL, integration test per acceptance criterion on the emulator |
 | D37 No known crash | **protocol** | UNT-P10 before each release |
 | D38 System back | ✅ / **protocol** | Back closes sheets and pickers; with search text it clears the search first (D38 widget test); predictive back on a phone: UNT-P7 |
@@ -48,7 +48,7 @@ blocks it. Copy into the RC PR (UNT-21) and update there.
 | D40 Edge to edge, 320 dp, ≥ 840 dp, landscape | ✅ / **protocol** | Max width 600 dp centred; tablet golden at ≥ 840 dp; 320 dp and landscape: UNT-P7 |
 | D41 System theme, manual override | ✅ | Follows the system; Settings → Appearance overrides (F14 test); goldens in light and dark |
 | D42 Empty, loading, error states | ✅ | No match in search ("No unit matches …" + Clear search), All units with no number ("Enter a number first" + Back), invalid input; no loading state (nothing loads) |
-| D43 Icons | ❌ open | UNT-18 waits on a kit icon pipeline (`serenity_tool` has no `icons` command at b35daa8); the APK still has Flutter's default icon and the launcher name "units" for every language |
+| D43 Icons | ✅ | Adaptive icon with `<monochrome>` (themed) and legacy mipmaps; iOS 1024 px default, dark and tinted appearances; Play 512 px icon. Built from `assets/icon/*.svg` by `tool/gen_icons.py` (`docs/icon.md`); localized launcher name Units / Unidades / Unidades from sync (UNT-18) |
 | D44 About | ✅ | Core Help and about: version, Apache 2.0, source code link, open-source licences, "This app collects no data", privacy, diagnostics (F14 test, golden) |
 | D45 No interruption in the first session; one message in the app's life | ✅ | The supporter card never shows on install day or before the 3rd session, and only once (F15 tests) |
 | D46 Usable with notifications denied | N/A | Units sends no notifications |

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- units app icon: iOS default (light) appearance, opaque, full square (iOS applies the corner mask).
+     Same mark and colours as the Android layers, framed at 80 of the 108 dp canvas.
+     Own work, Apache-2.0. Rebuild PNGs with tool/gen_icons.py. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="14 14 80 80">
+  <rect x="14" y="14" width="80" height="80" fill="#2F5D7C"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M31 37H72M65 30l7 7-7 7" stroke="#FFFFFF" stroke-width="7"/>
+    <path d="M77 55H36M43 48l-7 7 7 7" stroke="#F5A35C" stroke-width="7"/>
+    <path d="M37 71.5H71M37 71.5v8M45.5 71.5v4M54 71.5v8M62.5 71.5v4M71 71.5v8" stroke="#8EC1E3" stroke-width="4"/>
+  </g>
+</svg>

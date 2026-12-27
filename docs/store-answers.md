@@ -5,24 +5,31 @@ Store column is kept for when iOS ships. Re-check every answer when a dependency
 
 ## Permissions (release APK)
 
-None. `serenity.yaml` declares `permissions: {android: [], ios: []}` and `build-android` checks the release APK
-against it. units builds on core's `NoStoreSupporterStore` (kit ADR 0008): no Play Billing Library, so no
-`com.android.vending.BILLING`, no `INTERNET`, no `ACCESS_NETWORK_STATE` and no Google transport libraries. The optional
-supporter purchase comes back in its own PR on `serenity_billing` (UNT-15), which re-does this section and Data
-safety.
+| Permission | From | Why | Degraded mode |
+| --- | --- | --- | --- |
+| `com.android.vending.BILLING` | Play Billing Library (`serenity_billing` → `in_app_purchase_android` → `com.android.billingclient:billing:9.1.0`) | the optional one-time supporter purchase | none needed: without the Play Store the purchase row says the store isn't available; the converter is unaffected |
+| `android.permission.INTERNET` | Play Billing Library's Google transport (`com.google.android.datatransport:transport-backend-cct`) | Google's library sends its billing diagnostics to Google | none needed: the app's own code never opens a connection (`network: false`, Dart network scan); offline, only the store sheet is unavailable |
+| `android.permission.ACCESS_NETWORK_STATE` | the same transport library | it checks connectivity before sending | as above |
+
+`serenity_tool sync` derives all three into the managed manifest block because the app's lock has `serenity_billing`
+(kit ADR 0008), so `serenity.yaml` keeps `permissions: {android: [], ios: []}`. `build-android` lets the Google
+transport, Firebase encoder and Play services modules through only under `com.android.billingclient:billing`
+(`policy.yaml forbidden_native.allowed_via`); the maintainer kept Play billing on 2026-12-27.
 
 ## Google Play: Data safety
 
 | Question | Answer |
 | --- | --- |
-| Does your app collect or share any of the required user data types? | **No** |
-| Is all of the user data collected by your app encrypted in transit? | Not applicable (nothing is collected or sent) |
-| Do you provide a way for users to request that their data is deleted? | Not applicable (nothing leaves the phone; uninstalling removes everything) |
-| Data shared with third parties | None |
+| Does your app collect or share any of the required user data types? | **No**: units' own code collects and sends nothing. Google Play's billing library, used only for the optional purchase, sends diagnostics to Google under Google's own policies. **Verify at store setup** against Play's current Data safety guidance for the Play Billing Library; if Play asks apps to declare its diagnostics, declare exactly what that guidance names (e.g. App info and performance → Diagnostics, collected, not shared, required for the purchase) and change this row |
+| Is all of the user data collected by your app encrypted in transit? | Not applicable for the app; Google's library sends over HTTPS |
+| Do you provide a way for users to request that their data is deleted? | Not applicable (nothing leaves the phone from the app; uninstalling removes everything) |
+| Data shared with third parties | None by the app |
 
 Notes: favorites, recents, the last conversion and settings stay in the app's preferences on the phone (included in
-Android Auto Backup, which the user controls). This build sells nothing and contains no store library. No analytics,
-ads, crash reporting or account.
+Android Auto Backup, which the user controls). The supporter purchase is handled by Google Play under its own
+privacy policy; the app only learns that it succeeded. No analytics, ads, crash reporting or account. The Play
+listing's org block says the same ("We collect no data … whose billing library sends diagnostics to Google",
+`serenity_tool store`).
 
 ## Google Play: other declarations
 
@@ -30,8 +37,8 @@ ads, crash reporting or account.
 | --- | --- |
 | Ads | **No**, the app contains no ads |
 | App access | All functionality is available without special access (no login) |
-| Content rating (IARC questionnaire) | Category "Utility, productivity, communication or other"; every content question **No** (no violence, sexuality, language, controlled substances, gambling, user interaction, sharing of location or personal info) → expected **Everyone / PEGI 3 / USK 0 / ClassInd L** |
-| Target audience and content | General audience. Units doesn't opt into the "Designed for Families" programme (units.md Q3). **Verify:** selecting age groups under 13 makes Play's Families policy apply even without the programme |
+| Content rating (IARC questionnaire) | Category "Utility, productivity, communication or other"; every content question **No** (no violence, sexuality, language, controlled substances, gambling, user interaction, sharing of location or personal info; the purchase is a digital tip, not gambling) → expected **Everyone / PEGI 3 / USK 0 / ClassInd L** |
+| Target audience and content | General audience. Units doesn't opt into the "Designed for Families" programme (units.md Q3). **Verify:** selecting age groups under 13 makes Play's Families policy apply even without the programme; the Play Billing transport libraries above would then need review too |
 | News app | No |
 | COVID-19 tracing / status | No |
 | Government app | No |
@@ -46,7 +53,7 @@ ads, crash reporting or account.
 | Item | Answer |
 | --- | --- |
 | App Privacy | **Data Not Collected** |
-| `PrivacyInfo.xcprivacy` | written by `serenity_tool sync`: `NSPrivacyTracking` false, no tracking domains, no collected data types, required-reason APIs `NSPrivacyAccessedAPICategoryUserDefaults` (`CA92.1`, the app's own preferences) and `NSPrivacyAccessedAPICategoryFileTimestamp` (`C617.1`, kit core). shared_preferences ships its own manifest |
+| `PrivacyInfo.xcprivacy` | written by `serenity_tool sync`: `NSPrivacyTracking` false, no tracking domains, no collected data types, required-reason APIs `NSPrivacyAccessedAPICategoryUserDefaults` (`CA92.1`, the app's own preferences) and `NSPrivacyAccessedAPICategoryFileTimestamp` (`C617.1`, kit core). shared_preferences and in_app_purchase_storekit ship their own manifests |
 | Age rating | 4+ |
-| In-app purchase | none in this build (UNT-15's billing PR adds `org.serenityapps.units.supporter`, a non-consumable that unlocks nothing) |
+| In-app purchase | one non-consumable, `org.serenityapps.units.supporter`, unlocks nothing |
 | Export compliance | uses no encryption beyond the OS's (`ITSAppUsesNonExemptEncryption` false) |

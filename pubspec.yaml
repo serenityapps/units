@@ -13,6 +13,11 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   intl: ^0.20.3
+  serenity_billing:
+    git:
+      url: https://github.com/serenityapps/kit
+      ref: a0057c9ea7ae1daebef463472f94a740f70c98f3 # kit 0.3.0
+      path: packages/serenity_billing
   serenity_core:
     git:
       url: https://github.com/serenityapps/kit

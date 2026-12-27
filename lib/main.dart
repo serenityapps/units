@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+import 'package:serenity_billing/serenity_billing.dart';
 import 'package:serenity_core/serenity_core.dart';
 
 import 'package:units/app.dart';
@@ -17,7 +18,13 @@ Future<void> main() async {
   };
   runApp(
     UnitsApp(
-      dependencies: composeDependencies(stores: stores, clock: clock),
+      dependencies: composeDependencies(
+        stores: stores,
+        clock: clock,
+        // Google Play / App Store product `org.serenityapps.units.supporter`
+        // (UNT-15): one optional non-consumable that unlocks nothing.
+        supporterStore: InAppPurchaseSupporterStore(appId: appId),
+      ),
     ),
   );
 }

@@ -19,5 +19,6 @@ Not included: currency, which needs live rates from the internet.
 
 Part of serenityapps:
 • Open source: the code is public at https://github.com/serenityapps/units
-• No data tracking: no analytics, no account, works offline
+• We collect no data: no analytics, no account, works offline. The optional purchase goes through Google Play, whose billing library sends diagnostics to Google.
 • Ad free
+• Purchases optional: a one-time supporter tip that unlocks nothing
