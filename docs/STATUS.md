@@ -1,6 +1,6 @@
 # Status
 
-Last update: 2026-12-26
+Last update: 2026-12-27
 
 ## Done
 - Phase 1: PRODUCT.md, phase plans, conversion engine (8 categories, 60 units) with tests.
@@ -33,8 +33,9 @@ Last update: 2026-12-26
 - Kit bumped to 3437da9 with `serenity_tool sync` (workflows c229720, Java 21): billing is opt in (kit ADR 0008), so units now runs on core's default `NoStoreSupporterStore` (no price, so the supporter card never shows; Support and rate shows the calm free-app line) and the release APK has no permissions and no Play Billing or Google transport libraries; the release-lint workaround for `in_app_purchase_android` is gone. Strict managed l10n (`use-escaping`: straight apostrophes doubled in the ARBs), very_good_analysis lints fixed, per-app language and localized app name from sync (`locales_config.xml`, `strings.xml`, `InfoPlist.strings` added to the Runner target), pseudo core strings regenerated (`supportFreeApp`). Goldens: the unit picker gains core's Back button, Settings at 2× text follows the new `SettingsRow` layout. F15 tests keep `FakeSupporterStore`.
 - Google Play supporter purchase (UNT-15, maintainer 2026-12-27 "Keep billing, reword text"): `serenity_billing` at the same kit SHA, `main` passes `InAppPurchaseSupporterStore(appId: appId)` (product `org.serenityapps.units.supporter`); tests keep `FakeSupporterStore`. Sync derives `BILLING`, `INTERNET` and `ACCESS_NETWORK_STATE`; `serenity_tool store` writes the reworded Play line; `docs/store-answers.md` permissions and Data safety re-done.
 - Size and release checks (UNT-20): `size_budget_kb.apk_arm64: 17570` in `serenity.yaml` (15,972 KB measured + 10 %); `docs/release-checklist.md` runs DELIGHT D01–D46 (✅, N/A, protocol or open: D34 per-app language and D43 icons wait on the kit); `docs/device-protocol.md` (UNT-P1–P10).
+- App icon (UNT-18): hand-authored SVGs in `assets/icon/` (own work, in `ASSETS.yaml` and NOTICE), `tool/gen_icons.py` (CairoSVG 2.8.2) writes the adaptive + themed Android icon, legacy mipmaps, the iOS 1024 px default/dark/tinted set and `store/icon-512.png`; `docs/icon.md`. Launcher name checked: en "Units", pt and es "Unidades" (B8, sync).
 
 ## Next
-- UNT-18 once the kit has an icon pipeline, and UNT-21 (RC) in roadmap `specs/units.md` §10.
+- UNT-21 (RC); move `tool/gen_icons.py` into kit when `serenity_tool icons` lands in roadmap `specs/units.md` §10.
 - Unit search and favorites.
 - Phase 1 leftovers: competitor teardown, screen list, store keywords.

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- units app icon: Android 13+ themed-icon layer (108 dp canvas). Only the alpha channel is used; the launcher
+     tints it. Same mark as foreground.svg. Own work, Apache-2.0. Rebuild PNGs with tool/gen_icons.py. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
+  <g fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M31 37H72M65 30l7 7-7 7" stroke-width="7"/>
+    <path d="M77 55H36M43 48l-7 7 7 7" stroke-width="7"/>
+    <path d="M37 71.5H71M37 71.5v8M45.5 71.5v4M54 71.5v8M62.5 71.5v4M71 71.5v8" stroke-width="4"/>
+  </g>
+</svg>

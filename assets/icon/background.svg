@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- units app icon: adaptive background layer (108 dp canvas). Colour: serenity_ui light primary #2F5D7C.
+     Own work, Apache-2.0. Rebuild PNGs with tool/gen_icons.py. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
+  <rect width="108" height="108" fill="#2F5D7C"/>
+</svg>

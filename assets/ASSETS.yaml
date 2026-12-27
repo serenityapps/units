@@ -1,0 +1,53 @@
+# Files under assets/ (roadmap specs/PLATFORM.md §6, ENGINEERING §13.3), own work included.
+# Checked by `serenity_tool assets` (and `check`); NOTICE's assets block is generated from it with
+# `dart run serenity_tool assets --write`. The icon SVGs are build sources only (tool/gen_icons.py makes the
+# launcher, iOS and store PNGs from them); they are not bundled in the app.
+assets:
+  - path: assets/icon/background.svg
+    title: units app icon, adaptive background layer
+    author: The serenityapps contributors
+    licence: Apache-2.0
+    source_url: https://github.com/serenityapps/units/blob/main/assets/icon/background.svg
+    sha256: b2f2f9edd5c90178880f1d62f7275a090d097ef41c972e7de0985d7399e54bc2
+    checked_on: 2026-12-27
+    processing: none; own work, hand-authored SVG (UNT-18)
+  - path: assets/icon/foreground.svg
+    title: units app icon, adaptive foreground layer
+    author: The serenityapps contributors
+    licence: Apache-2.0
+    source_url: https://github.com/serenityapps/units/blob/main/assets/icon/foreground.svg
+    sha256: 22a931f2ce74415b4bd7605b1c74646f3b9339f0a7622e87d3cfc16593aa9e6b
+    checked_on: 2026-12-27
+    processing: none; own work, hand-authored SVG (UNT-18)
+  - path: assets/icon/monochrome.svg
+    title: units app icon, Android themed (monochrome) layer
+    author: The serenityapps contributors
+    licence: Apache-2.0
+    source_url: https://github.com/serenityapps/units/blob/main/assets/icon/monochrome.svg
+    sha256: 822740fd956d62339ecdfcc3526c128c79d8b3e824c7843e2f131064327d2ccf
+    checked_on: 2026-12-27
+    processing: none; own work, hand-authored SVG (UNT-18)
+  - path: assets/icon/ios-light.svg
+    title: units app icon, iOS default appearance
+    author: The serenityapps contributors
+    licence: Apache-2.0
+    source_url: https://github.com/serenityapps/units/blob/main/assets/icon/ios-light.svg
+    sha256: 385ebb3539962a7fe4709853dd61a9a17604391fa9dfb10f47ec5d175c8d2201
+    checked_on: 2026-12-27
+    processing: none; own work, hand-authored SVG (UNT-18)
+  - path: assets/icon/ios-dark.svg
+    title: units app icon, iOS dark appearance
+    author: The serenityapps contributors
+    licence: Apache-2.0
+    source_url: https://github.com/serenityapps/units/blob/main/assets/icon/ios-dark.svg
+    sha256: 872d3746f315a1ebd04255a1901fcfcf70c61ca9599ae7a9696e4c7655221c87
+    checked_on: 2026-12-27
+    processing: none; own work, hand-authored SVG (UNT-18)
+  - path: assets/icon/ios-tinted.svg
+    title: units app icon, iOS tinted appearance
+    author: The serenityapps contributors
+    licence: Apache-2.0
+    source_url: https://github.com/serenityapps/units/blob/main/assets/icon/ios-tinted.svg
+    sha256: 4eda7d83a51db0f1c56d9acd4b416dcdf3a775f6446d32926f9f88ecf62f35f8
+    checked_on: 2026-12-27
+    processing: none; own work, hand-authored SVG (UNT-18)

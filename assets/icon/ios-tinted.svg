@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- units app icon: iOS 18 tinted appearance. Opaque grayscale on black: iOS maps luminance to the user's tint, so
+     the arrows are brightest and the ruler is dimmer. Own work, Apache-2.0. Rebuild PNGs with tool/gen_icons.py. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="14 14 80 80">
+  <rect x="14" y="14" width="80" height="80" fill="#000000"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M31 37H72M65 30l7 7-7 7" stroke="#FFFFFF" stroke-width="7"/>
+    <path d="M77 55H36M43 48l-7 7 7 7" stroke="#D6D6D6" stroke-width="7"/>
+    <path d="M37 71.5H71M37 71.5v8M45.5 71.5v4M54 71.5v8M62.5 71.5v4M71 71.5v8" stroke="#9A9A9A" stroke-width="4"/>
+  </g>
+</svg>

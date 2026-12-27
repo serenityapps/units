@@ -48,7 +48,7 @@ blocks it. Copy into the RC PR (UNT-21) and update there.
 | D40 Edge to edge, 320 dp, ≥ 840 dp, landscape | ✅ / **protocol** | Max width 600 dp centred; tablet golden at ≥ 840 dp; 320 dp and landscape: UNT-P7 |
 | D41 System theme, manual override | ✅ | Follows the system; Settings → Appearance overrides (F14 test); goldens in light and dark |
 | D42 Empty, loading, error states | ✅ | No match in search ("No unit matches …" + Clear search), All units with no number ("Enter a number first" + Back), invalid input; no loading state (nothing loads) |
-| D43 Icons | ❌ open | UNT-18 waits on a kit icon pipeline (`serenity_tool` has no `icons` command at b35daa8); the APK still has Flutter's default icon and the launcher name "units" for every language |
+| D43 Icons | ✅ | Adaptive icon with `<monochrome>` (themed) and legacy mipmaps; iOS 1024 px default, dark and tinted appearances; Play 512 px icon. Built from `assets/icon/*.svg` by `tool/gen_icons.py` (`docs/icon.md`); localized launcher name Units / Unidades / Unidades from sync (UNT-18) |
 | D44 About | ✅ | Core Help and about: version, Apache 2.0, source code link, open-source licences, "This app collects no data", privacy, diagnostics (F14 test, golden) |
 | D45 No interruption in the first session; one message in the app's life | ✅ | The supporter card never shows on install day or before the 3rd session, and only once (F15 tests) |
 | D46 Usable with notifications denied | N/A | Units sends no notifications |
