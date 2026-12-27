@@ -424,8 +424,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/serenity_billing"
-      ref: "3437da9d1e5f988496e264c93c3c21597b5892fb"
-      resolved-ref: "3437da9d1e5f988496e264c93c3c21597b5892fb"
+      ref: a0057c9ea7ae1daebef463472f94a740f70c98f3
+      resolved-ref: a0057c9ea7ae1daebef463472f94a740f70c98f3
       url: "https://github.com/serenityapps/kit"
     source: git
     version: "0.3.0"
