@@ -17,11 +17,7 @@ Future<void> main() async {
   };
   runApp(
     UnitsApp(
-      dependencies: composeDependencies(
-        stores: stores,
-        clock: clock,
-        supporterStore: InAppPurchaseSupporterStore(appId: appId),
-      ),
+      dependencies: composeDependencies(stores: stores, clock: clock),
     ),
   );
 }

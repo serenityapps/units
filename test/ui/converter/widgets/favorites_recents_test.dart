@@ -13,7 +13,7 @@ import 'package:units/ui/settings/widgets/settings_screen.dart';
 import '../../../../testing/converter_helpers.dart';
 import '../../../../testing/fakes/app_dependencies.dart';
 
-final _settingsList = find
+final Finder _settingsList = find
     .descendant(
       of: find.byType(SettingsView),
       matching: find.byType(Scrollable),

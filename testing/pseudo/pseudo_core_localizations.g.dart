@@ -54,6 +54,9 @@ class PseudoCoreLocalizations extends CoreLocalizations {
   String get supportExplainer => pseudo(_en.supportExplainer);
 
   @override
+  String get supportFreeApp => pseudo(_en.supportFreeApp);
+
+  @override
   String supportOnce(String price) => pseudo(_en.supportOnce(price));
 
   @override

@@ -1,6 +1,10 @@
+# Managed by serenity_tool sync (kit templates/app/l10n.yaml, ENGINEERING §10, PLATFORM §7.10); edits go to the kit.
 arb-dir: l10n
 template-arb-file: app_en.arb
 output-localization-file: app_localizations.dart
 output-class: AppLocalizations
 output-dir: lib/l10n
 nullable-getter: false
+required-resource-attributes: true                  # every key needs its "@key" entry with a description
+untranslated-messages-file: build/untranslated.json # keys a locale lacks; build/ exists once `flutter pub get` ran
+use-escaping: true                                  # ICU quoting: a straight ' is written '' (prefer ’ in copy)

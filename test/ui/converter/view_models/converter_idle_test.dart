@@ -59,13 +59,15 @@ void main() {
     clock.elapse(const Duration(seconds: 2));
     idle.fieldFocused = true;
     expect(idle.value, isFalse);
-    idle.fieldFocused = true;
-    idle.fieldFocused = false;
+    idle
+      ..fieldFocused = true
+      ..fieldFocused = false;
     expect(idle.value, isTrue);
     idle.keyboardOpen = true;
     expect(idle.value, isFalse);
-    idle.keyboardOpen = true;
-    idle.keyboardOpen = false;
+    idle
+      ..keyboardOpen = true
+      ..keyboardOpen = false;
     expect(idle.value, isTrue);
     idle.onScreen = false;
     expect(idle.value, isFalse);
@@ -78,15 +80,15 @@ void main() {
     final gate = Completer<void>();
     var calls = 0;
     idle.dispose();
-    idle = make(
-      beforeIdle: () {
-        calls++;
-        return gate.future;
-      },
-    );
-    idle
-      ..onScreen = true
-      ..result = 'a';
+    idle =
+        make(
+            beforeIdle: () {
+              calls++;
+              return gate.future;
+            },
+          )
+          ..onScreen = true
+          ..result = 'a';
     clock.elapse(const Duration(seconds: 2));
     expect(calls, 1);
     expect(idle.value, isFalse);
@@ -112,8 +114,9 @@ void main() {
     await Future<void>.delayed(Duration.zero);
     expect(other.value, isFalse);
 
-    final pending = ConverterIdle(clock: clock)..result = 'a';
-    pending.dispose();
+    ConverterIdle(clock: clock)
+      ..result = 'a'
+      ..dispose();
     expect(clock.pendingTimers, 0);
   });
 }

@@ -48,7 +48,7 @@ abstract final class MixedUnitFormatter {
   /// Mixed parts are shown from one whole major unit up to this many.
   static const maxMajor = 999999;
 
-  static const _minorPerMajor = {
+  static const Map<MixedKind, int> _minorPerMajor = {
     MixedKind.feetInches: 12,
     MixedKind.poundsOunces: 16,
   };

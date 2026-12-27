@@ -503,7 +503,7 @@
   "@aliases_yard": {
     "description": "Other words or abbreviations people type for the unit \"yard\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
   },
-  "aliases_foot": "feet, ', ft.",
+  "aliases_foot": "feet, '', ft.",
   "@aliases_foot": {
     "description": "Other words or abbreviations people type for the unit \"foot\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
   },
@@ -703,7 +703,7 @@
   "@aliases_milePerImperialGallon": {
     "description": "Other words or abbreviations people type for the unit \"milePerImperialGallon\", comma-separated, matched when searching or typing a value with a unit (e.g. \"5 km\"). Not shown on screen."
   },
-  "zeroInReciprocal": "0 {unit} can't be converted",
+  "zeroInReciprocal": "0 {unit} can''t be converted",
   "@zeroInReciprocal": {
     "description": "Shown instead of a result when 0 is converted to or from a unit like litres per 100 km, where 0 has no equivalent. {unit} is the unit symbol, e.g. \"L/100 km\".",
     "placeholders": {
@@ -734,7 +734,7 @@
       }
     }
   },
-  "settingNotSaved": "Couldn't save this setting; it applies until the app closes.",
+  "settingNotSaved": "Couldn''t save this setting; it applies until the app closes.",
   "@settingNotSaved": {
     "description": "Shown when a setting could not be written to storage; the new value still applies for now."
   },
@@ -854,7 +854,7 @@
   "@toLabel": {
     "description": "Caption above the unit converted to (e.g. \"To\" over \"Foot (ft)\")."
   },
-  "copyFailed": "Couldn't copy. Try again.",
+  "copyFailed": "Couldn''t copy. Try again.",
   "@copyFailed": {
     "description": "Message when copying to the clipboard failed."
   },
@@ -961,7 +961,7 @@
       }
     }
   },
-  "favoritesNotSaved": "Couldn't save favorites; the change lasts until the app closes.",
+  "favoritesNotSaved": "Couldn''t save favorites; the change lasts until the app closes.",
   "@favoritesNotSaved": {
     "description": "Message when favorites could not be written to storage."
   },

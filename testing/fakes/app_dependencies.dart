@@ -57,7 +57,9 @@ AppDependencies fakeDependencies({
         (InMemoryConverterStateRepository()..save(metreToKilometre).ignore()),
     // A returning user's: the copy tip (F17) is closed unless a test passes
     // fresh settings.
-    settings: settings ?? (InMemoryUnitsSettingsRepository()..closeCopyTip()),
+    settings:
+        settings ??
+        (InMemoryUnitsSettingsRepository()..closeCopyTip().ignore()),
     favorites:
         favorites ??
         PrefsFavoritesRepository(

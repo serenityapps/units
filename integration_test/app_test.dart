@@ -423,7 +423,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(SupportCard, skipOffstage: false), findsOneWidget);
       expect(
-        find.text(core(tester).supportOnce('US\$ 2.99'), skipOffstage: false),
+        find.text(core(tester).supportOnce(r'US$ 2.99'), skipOffstage: false),
         findsOneWidget,
       );
       await shot(tester, 'support_card');

@@ -146,7 +146,8 @@ void main() {
       await _pickPrecision(tester, '1 casa decimal', row: 'Precisão');
       expect(
         find.text(
-          'Não foi possível salvar esta configuração; ela vale até o app fechar.',
+          'Não foi possível salvar esta configuração; '
+          'ela vale até o app fechar.',
         ),
         findsOneWidget,
       );
@@ -193,7 +194,7 @@ void main() {
       await _openSettings(tester);
       await tester.tap(find.widgetWithText(SettingsRow, 'Support and rate'));
       await tester.pumpAndSettle();
-      expect(find.text('Support · US\$ 2.99 once'), findsOneWidget);
+      expect(find.text(r'Support · US$ 2.99 once'), findsOneWidget);
     });
 
     testWidgets('Help and about: source code and licences', (tester) async {

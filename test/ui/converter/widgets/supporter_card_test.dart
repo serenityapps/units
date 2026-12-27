@@ -79,7 +79,7 @@ void main() {
     await settle(tester, const Duration(milliseconds: 1));
     expect(card, findsOneWidget);
     expect(find.text('Support this app'), findsOneWidget);
-    expect(find.text('Support · US\$ 2.99 once'), findsOneWidget);
+    expect(find.text(r'Support · US$ 2.99 once'), findsOneWidget);
     expect(find.text('Rate on Google Play'), findsOneWidget);
     expect(find.text('No thanks'), findsOneWidget);
     expect(
@@ -149,9 +149,9 @@ void main() {
   ) async {
     await reachThirdSession(tester);
     await settle(tester);
-    await tester.ensureVisible(find.text('Support · US\$ 2.99 once'));
+    await tester.ensureVisible(find.text(r'Support · US$ 2.99 once'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Support · US\$ 2.99 once'));
+    await tester.tap(find.text(r'Support · US$ 2.99 once'));
     await tester.pumpAndSettle();
     expect(store.calls, contains('buy'));
     expect(card, findsNothing);

@@ -371,8 +371,8 @@ class ConverterViewModel extends ChangeNotifier {
     return added;
   }
 
-  /// Removes a favorite chip (F6); returns the list before, for [restoreFavorites]
-  /// (the view's Undo).
+  /// Removes a favorite chip (F6); returns the list before, for
+  /// [restoreFavorites] (the view's Undo).
   Future<(List<ConversionPair>, Result<void>)> removeFavorite(
     ConversionPair pair,
   ) async {

@@ -84,14 +84,15 @@ AboutInfo aboutUnits(AppLocalizations l) =>
 /// The production dependencies over the opened [stores], as `main` builds
 /// them; null [stores] (they didn't open, already logged) keeps everything in
 /// memory, so the app still works, unsaved. Relaunch tests compose the app
-/// through this too, with a fake [supporterStore] (`main` passes the store's
-/// `InAppPurchaseSupporterStore`).
+/// through this too, with a fake [supporterStore]. units sells nothing yet, so
+/// `main` keeps core's [NoStoreSupporterStore]: no price, so no supporter card,
+/// and Support and rate shows its calm free-app line (PLATFORM §7.5).
 AppDependencies composeDependencies({
   required KeyValueStores? stores,
   required Clock clock,
   ClipboardService? clipboard,
   RegionSource? region,
-  required SupporterStore supporterStore,
+  SupporterStore supporterStore = const NoStoreSupporterStore(),
 }) {
   final prefs = Prefs(
     appKey: appKey,

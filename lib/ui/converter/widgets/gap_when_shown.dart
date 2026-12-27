@@ -13,35 +13,42 @@ class GapWhenShown extends SingleChildRenderObjectWidget {
   final double gap;
 
   @override
-  RenderObject createRenderObject(BuildContext context) => _RenderGap(gap);
+  RenderObject createRenderObject(BuildContext context) =>
+      RenderGapWhenShown(gap);
 
   @override
-  void updateRenderObject(BuildContext context, _RenderGap renderObject) {
+  void updateRenderObject(
+    BuildContext context,
+    RenderGapWhenShown renderObject,
+  ) {
     renderObject.gap = gap;
   }
 }
 
-class _RenderGap extends RenderShiftedBox {
-  _RenderGap(this._gap) : super(null);
+/// [GapWhenShown]'s render box: lays the child out and adds the gap above it
+/// only when the child has height.
+class RenderGapWhenShown extends RenderShiftedBox {
+  RenderGapWhenShown(this._gap) : super(null);
 
   double _gap;
+  double get gap => _gap;
   set gap(double value) {
-    if (value == _gap) return;
+    if (value == gap) return;
     _gap = value;
     markNeedsLayout();
   }
 
   @override
   void performLayout() {
-    final child = this.child!;
-    child.layout(
-      BoxConstraints(
-        minWidth: constraints.minWidth,
-        maxWidth: constraints.maxWidth,
-        maxHeight: constraints.maxHeight,
-      ),
-      parentUsesSize: true,
-    );
+    final child = this.child!
+      ..layout(
+        BoxConstraints(
+          minWidth: constraints.minWidth,
+          maxWidth: constraints.maxWidth,
+          maxHeight: constraints.maxHeight,
+        ),
+        parentUsesSize: true,
+      );
     final shown = child.size.height > 0;
     final top = shown ? _gap : 0.0;
     (child.parentData! as BoxParentData).offset = Offset(0, top);

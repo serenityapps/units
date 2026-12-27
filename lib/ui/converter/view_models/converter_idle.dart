@@ -13,10 +13,10 @@ import 'package:serenity_core/serenity_core.dart';
 /// rules see this session's use too).
 class ConverterIdle extends ChangeNotifier implements ValueListenable<bool> {
   ConverterIdle({
-    required Clock clock,
+    required this._clock,
     this.beforeIdle,
     this.settle = const Duration(seconds: 2),
-  }) : _clock = clock;
+  });
 
   /// How long the result must stay the same (F15: "never within 2 s of a
   /// result change").
@@ -44,30 +44,34 @@ class ConverterIdle extends ChangeNotifier implements ValueListenable<bool> {
 
   /// The converter is (or stops being) the route on top: a pushed screen
   /// or an open sheet ends the idle moment.
+  bool get onScreen => _onScreen;
   set onScreen(bool on) {
-    if (on == _onScreen) return;
+    if (on == onScreen) return;
     _onScreen = on;
     _update();
   }
 
   /// A text field (value or search) has focus.
+  bool get fieldFocused => _fieldFocused;
   set fieldFocused(bool focused) {
-    if (focused == _fieldFocused) return;
+    if (focused == fieldFocused) return;
     _fieldFocused = focused;
     _update();
   }
 
   /// The on-screen keyboard covers part of the screen.
+  bool get keyboardOpen => _keyboardOpen;
   set keyboardOpen(bool open) {
-    if (open == _keyboardOpen) return;
+    if (open == keyboardOpen) return;
     _keyboardOpen = open;
     _update();
   }
 
   /// The result shown now (anything with ==); a different one restarts the
   /// [settle] wait.
+  Object? get result => _result;
   set result(Object? result) {
-    if (_hasResult && result == _result) return;
+    if (_hasResult && result == this.result) return;
     _hasResult = true;
     _result = result;
     _settled = false;

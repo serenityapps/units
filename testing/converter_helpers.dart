@@ -16,7 +16,7 @@ Future<void> input(WidgetTester tester, String text) async {
 }
 
 /// The converter's value field (the search field is an EditableText too).
-final valueField = find.descendant(
+final Finder valueField = find.descendant(
   of: find.byType(SerenityNumberField),
   matching: find.byType(EditableText),
 );

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:serenity_core/serenity_core.dart';
@@ -65,7 +67,7 @@ class _PseudoCoreDelegate extends LocalizationsDelegate<CoreLocalizations> {
 
   @override
   Future<CoreLocalizations> load(Locale locale) =>
-      SynchronousFuture(PseudoCoreLocalizations(_english!));
+      SynchronousFuture(PseudoCoreLocalizations(_english));
 
   @override
   bool shouldReload(_PseudoCoreDelegate old) => false;
@@ -73,10 +75,12 @@ class _PseudoCoreDelegate extends LocalizationsDelegate<CoreLocalizations> {
 
 /// Core's English strings, loaded once (core's delegate loads them
 /// synchronously).
-final CoreLocalizations? _english = () {
+final CoreLocalizations _english = () {
   CoreLocalizations? en;
-  CoreLocalizations.delegate.load(const Locale('en')).then((l) => en = l);
-  return en;
+  unawaited(
+    CoreLocalizations.delegate.load(const Locale('en')).then((l) => en = l),
+  );
+  return en!;
 }();
 
 /// The delegates for a `SERENITY_LOCALE` tag: the pseudo-locales en-XA and

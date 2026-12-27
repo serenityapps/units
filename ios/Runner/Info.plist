@@ -67,6 +67,12 @@
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
 	<!-- BEGIN serenity managed: info (serenity_tool sync; edit the kit templates instead) -->
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>en</string>
+		<string>pt</string>
+		<string>es</string>
+	</array>
 	<!-- END serenity managed: info -->
 </dict>
 </plist>

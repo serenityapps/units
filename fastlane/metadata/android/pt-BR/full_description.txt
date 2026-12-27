@@ -21,4 +21,3 @@ Parte do serenityapps:
 • Código aberto: o código é público em https://github.com/serenityapps/units
 • Sem rastreamento de dados: sem análises, sem conta, funciona offline
 • Sem anúncios
-• Compras opcionais: uma contribuição única de apoio que não desbloqueia nada

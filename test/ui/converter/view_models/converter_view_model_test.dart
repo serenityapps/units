@@ -508,14 +508,16 @@ void main() {
     });
 
     test('labels set later re-run the current query', () {
-      final vm = make()..setQuery('polegada');
-      vm.setLabels(AppUnitLabels(lookupAppLocalizations(const Locale('pt'))));
+      final vm = make()
+        ..setQuery('polegada')
+        ..setLabels(AppUnitLabels(lookupAppLocalizations(const Locale('pt'))));
       expect(vm.searchResults.first.units.first, unit('inch'));
     });
 
     test('a unit of another category becomes from, with its partner', () {
-      final vm = withLabels()..setQuery('psi');
-      vm.applySearchResult(unit('psi'));
+      final vm = withLabels()
+        ..setQuery('psi')
+        ..applySearchResult(unit('psi'));
       expect(vm.category, UnitCategory.pressure);
       expect(vm.from, unit('psi'));
       expect(vm.to, isNot(unit('psi')));
@@ -724,10 +726,11 @@ void main() {
         ..pickTo(unit('inch'))
         ..setText('0,3048');
       expect(vm.mixed, const MixedResult(MixedKind.feetInches, '1', '0'));
-      vm.setText('3,3');
-      vm.setCategory(UnitCategory.mass);
-      vm.pickFrom(unit('kilogram'));
-      vm.pickTo(unit('pound'));
+      vm
+        ..setText('3,3')
+        ..setCategory(UnitCategory.mass)
+        ..pickFrom(unit('kilogram'))
+        ..pickTo(unit('pound'));
       expect(vm.mixed, const MixedResult(MixedKind.poundsOunces, '7', '4,4'));
     });
 

@@ -49,7 +49,7 @@ void main() {
     () {
       expect(MixedUnitFormatter.split(0.5, foot), isNull);
       expect(MixedUnitFormatter.split(11.9, inch), isNull);
-      expect(MixedUnitFormatter.split(1e7, foot), isNull);
+      expect(MixedUnitFormatter.split(10000000, foot), isNull);
       expect(MixedUnitFormatter.split(double.infinity, foot), isNull);
       expect(MixedUnitFormatter.split(5, const UnitId('metre')), isNull);
     },
