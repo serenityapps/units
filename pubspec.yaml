@@ -1,7 +1,7 @@
 name: units
 description: Offline, private unit converter. Part of serenityapps.
 publish_to: none
-version: 0.1.0+1
+version: 1.0.0+1000000
 
 environment:
   sdk: ^3.14.0

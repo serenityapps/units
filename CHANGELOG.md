@@ -5,6 +5,8 @@ All notable changes to this app are recorded here, following
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-27
+
 ### Added
 - The app opens on the converter with the last category, units and value (F2).
 - "Too large to show" instead of a broken number when a result overflows.
