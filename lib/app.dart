@@ -84,9 +84,10 @@ AboutInfo aboutUnits(AppLocalizations l) =>
 /// The production dependencies over the opened [stores], as `main` builds
 /// them; null [stores] (they didn't open, already logged) keeps everything in
 /// memory, so the app still works, unsaved. Relaunch tests compose the app
-/// through this too, with a fake [supporterStore]. units sells nothing yet, so
-/// `main` keeps core's [NoStoreSupporterStore]: no price, so no supporter card,
-/// and Support and rate shows its calm free-app line (PLATFORM §7.5).
+/// through this too, with a fake [supporterStore]; `main` passes
+/// serenity_billing's `InAppPurchaseSupporterStore` (product
+/// `org.serenityapps.units.supporter`, PLATFORM §7.5). The default, core's
+/// [NoStoreSupporterStore], sells nothing.
 AppDependencies composeDependencies({
   required KeyValueStores? stores,
   required Clock clock,

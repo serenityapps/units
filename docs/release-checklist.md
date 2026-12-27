@@ -40,7 +40,7 @@ blocks it. Copy into the RC PR (UNT-21) and update there.
 | D32 Locale formatting | ✅ | serenity_text `SignificantFormatter` / `LocaleNumberParser` over `intl` |
 | D33 Pseudo-locale run | ✅ | CI: en-XA and ar-XB goldens (converter, picker, settings with core's strings) and the emulator run in both pseudo-locales |
 | D34 1.0 languages; Android 13+ per-app language | ✅ / **protocol** | en, pt (Brazil), es (Latin America) ship. `serenity_tool sync` writes `locales_config.xml` + `android:localeConfig`, the localized app name (`strings.xml`, `InfoPlist.strings`) and `CFBundleLocalizations`; checking the per-app language picker on a device is UNT-P8 |
-| D35 Works in airplane mode | ✅ / **protocol** | No network use at all and no `INTERNET` permission in this build (no store library); UNT-P6 |
+| D35 Works in airplane mode | ✅ / **protocol** | The app's own code never uses the network; only the store sheet needs it and Support and rate says when it's unavailable. `INTERNET` is in the APK for Google's Play Billing diagnostics only (kit ADR 0008); UNT-P6 |
 | D36 Tests | ✅ | 100 % line coverage (CI gate 95 %), goldens light/dark/2×/RTL, integration test per acceptance criterion on the emulator |
 | D37 No known crash | **protocol** | UNT-P10 before each release |
 | D38 System back | ✅ / **protocol** | Back closes sheets and pickers; with search text it clears the search first (D38 widget test); predictive back on a phone: UNT-P7 |

@@ -19,5 +19,6 @@ Não inclui: moedas, que precisam de cotações atualizadas da internet.
 
 Parte do serenityapps:
 • Código aberto: o código é público em https://github.com/serenityapps/units
-• Sem rastreamento de dados: sem análises, sem conta, funciona offline
+• Não coletamos dados: sem análises, sem conta, funciona offline. A compra opcional passa pelo Google Play, cuja biblioteca de faturamento envia diagnósticos ao Google.
 • Sem anúncios
+• Compras opcionais: uma contribuição única de apoio que não desbloqueia nada
