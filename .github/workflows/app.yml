@@ -13,55 +13,61 @@ on:
 
 permissions: {}
 
+# Pull requests cancel their older runs. Runs on main are grouped by commit and never cancelled, so a release waiting
+# for the maintainer's production approval survives later merges.
 concurrency:
-  group: app-${{ github.ref }}
-  cancel-in-progress: true
+  group: app-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   ci:
-    uses: serenityapps/workflows/.github/workflows/ci.yml@58a8879f6218adfea4d6efd8f38465f163eec2f1
+    uses: serenityapps/workflows/.github/workflows/ci.yml@e246f9a514162799b2a9aabc7c35bd9958f54078
     permissions:
       contents: read
     with:
       kind: app
   android:
     needs: ci
-    uses: serenityapps/workflows/.github/workflows/build-android.yml@58a8879f6218adfea4d6efd8f38465f163eec2f1
+    uses: serenityapps/workflows/.github/workflows/build-android.yml@e246f9a514162799b2a9aabc7c35bd9958f54078
     permissions:
       contents: read
     with:
       sign: throwaway
   ios:
     needs: ci
-    uses: serenityapps/workflows/.github/workflows/build-ios.yml@58a8879f6218adfea4d6efd8f38465f163eec2f1
+    uses: serenityapps/workflows/.github/workflows/build-ios.yml@e246f9a514162799b2a9aabc7c35bd9958f54078
     permissions:
       contents: read
   integration:
     needs: ci
-    uses: serenityapps/workflows/.github/workflows/integration-test.yml@58a8879f6218adfea4d6efd8f38465f163eec2f1
+    uses: serenityapps/workflows/.github/workflows/integration-test.yml@e246f9a514162799b2a9aabc7c35bd9958f54078
     permissions:
       contents: read
   test-release:
     needs: [android, integration]
     if: github.event_name == 'push'
-    uses: serenityapps/workflows/.github/workflows/test-release.yml@58a8879f6218adfea4d6efd8f38465f163eec2f1
+    uses: serenityapps/workflows/.github/workflows/test-release.yml@e246f9a514162799b2a9aabc7c35bd9958f54078
     permissions:
       contents: write
   release:
     needs: [android, ios, integration]
     if: github.event_name == 'push'
-    uses: serenityapps/workflows/.github/workflows/release.yml@58a8879f6218adfea4d6efd8f38465f163eec2f1
+    uses: serenityapps/workflows/.github/workflows/release.yml@e246f9a514162799b2a9aabc7c35bd9958f54078
     permissions:
       contents: write
+  # Every push to main: a version bump goes to Play's internal track, then waits for the maintainer to approve
+  # production (publish-play.yml). A manual run with publish=play-internal uploads without a version bump.
   publish-play:
     needs: [ci, android, ios, integration]
-    if: inputs.publish == 'play-internal'
-    uses: serenityapps/workflows/.github/workflows/publish-play.yml@58a8879f6218adfea4d6efd8f38465f163eec2f1
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.publish == 'play-internal')
+    uses: serenityapps/workflows/.github/workflows/publish-play.yml@e246f9a514162799b2a9aabc7c35bd9958f54078
     permissions:
       contents: read
+    with:
+      force: ${{ inputs.publish == 'play-internal' }}
   publish-ios:
     needs: [ci, android, ios, integration]
     if: inputs.publish == 'testflight'
-    uses: serenityapps/workflows/.github/workflows/publish-appstore.yml@58a8879f6218adfea4d6efd8f38465f163eec2f1
+    uses: serenityapps/workflows/.github/workflows/publish-appstore.yml@e246f9a514162799b2a9aabc7c35bd9958f54078
     permissions:
       contents: read
