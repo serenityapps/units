@@ -20,9 +20,9 @@ transport, Firebase encoder and Play services modules through only under `com.an
 
 | Question | Answer |
 | --- | --- |
-| Does your app collect or share any of the required user data types? | **No**: units' own code collects and sends nothing. Google Play's billing library, used only for the optional purchase, sends diagnostics to Google under Google's own policies. **Verify at store setup** against Play's current Data safety guidance for the Play Billing Library; if Play asks apps to declare its diagnostics, declare exactly what that guidance names (e.g. App info and performance → Diagnostics, collected, not shared, required for the purchase) and change this row |
-| Is all of the user data collected by your app encrypted in transit? | Not applicable for the app; Google's library sends over HTTPS |
-| Do you provide a way for users to request that their data is deleted? | Not applicable (nothing leaves the phone from the app; uninstalling removes everything) |
+| Does your app collect or share any of the required user data types? | **Yes, declared on the safe side (maintainer's form, 2026-12-31):** App info and performance → **Diagnostics**: collected, not shared, not processed ephemerally, required, purpose App functionality. units' own code collects and sends nothing; the diagnostics are what Google Play's billing library sends to Google (kept on 2026-12-27, "Keep billing, reword text"). Google's guidance doesn't say whether that library's own telemetry counts as collection; if Google confirms it doesn't, switch to No |
+| Is all of the user data collected by your app encrypted in transit? | **Yes** (Google's library sends over HTTPS) |
+| Do you provide a way for users to request that their data is deleted? | **No** (the app holds no account or data off the phone; Google's diagnostics fall under Google's policies) |
 | Data shared with third parties | None by the app |
 
 Notes: favorites, recents, the last conversion and settings stay in the app's preferences on the phone (included in

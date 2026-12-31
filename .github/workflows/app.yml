@@ -63,6 +63,9 @@ jobs:
     uses: serenityapps/workflows/.github/workflows/publish-play.yml@e246f9a514162799b2a9aabc7c35bd9958f54078
     permissions:
       contents: read
+    # GitHub hands the release-test and release environment secrets to the called jobs only with inherit (the first
+    # units run found none without it). Apps keep no other secrets (PLATFORM §3.6); maintainer, 2026-12-31.
+    secrets: inherit
     with:
       force: ${{ inputs.publish == 'play-internal' }}
   publish-ios:
