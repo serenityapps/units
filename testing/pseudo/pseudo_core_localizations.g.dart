@@ -183,4 +183,123 @@ class PseudoCoreLocalizations extends CoreLocalizations {
 
   @override
   String get noThanks => pseudo(_en.noThanks);
+
+  @override
+  String durationHours(int count) => pseudo(_en.durationHours(count));
+
+  @override
+  String durationMinutes(int count) => pseudo(_en.durationMinutes(count));
+
+  @override
+  String durationSeconds(int count) => pseudo(_en.durationSeconds(count));
+
+  @override
+  String durationJoin2(String first, String second) =>
+      pseudo(_en.durationJoin2(first, second));
+
+  @override
+  String durationJoin3(String first, String second, String third) =>
+      pseudo(_en.durationJoin3(first, second, third));
+
+  @override
+  String timeLeft(String time) => pseudo(_en.timeLeft(time));
+
+  @override
+  String get transportStart => pseudo(_en.transportStart);
+
+  @override
+  String get transportPause => pseudo(_en.transportPause);
+
+  @override
+  String get transportResume => pseudo(_en.transportResume);
+
+  @override
+  String get transportStop => pseudo(_en.transportStop);
+
+  @override
+  String get transportSkip => pseudo(_en.transportSkip);
+
+  @override
+  String get transportBack => pseudo(_en.transportBack);
+
+  @override
+  String stepperDecrease(String name) => pseudo(_en.stepperDecrease(name));
+
+  @override
+  String stepperIncrease(String name) => pseudo(_en.stepperIncrease(name));
+
+  @override
+  String get volume => pseudo(_en.volume);
+
+  @override
+  String volumePercent(int percent) => pseudo(_en.volumePercent(percent));
+
+  @override
+  String volumeSpoken(int percent) => pseudo(_en.volumeSpoken(percent));
+
+  @override
+  String get volumeTest => pseudo(_en.volumeTest);
+
+  @override
+  String textFieldClear(String name) => pseudo(_en.textFieldClear(name));
+
+  @override
+  String textFieldCount(int length, int max) =>
+      pseudo(_en.textFieldCount(length, max));
+
+  @override
+  String textFieldCharactersLeft(int count) =>
+      pseudo(_en.textFieldCharactersLeft(count));
+
+  @override
+  String get color => pseudo(_en.color);
+
+  @override
+  String get colorCustom => pseudo(_en.colorCustom);
+
+  @override
+  String colorCustomName(String color) => pseudo(_en.colorCustomName(color));
+
+  @override
+  String colorFamily(String family) => pseudo(_en.colorFamily(family));
+
+  @override
+  String get colorHue => pseudo(_en.colorHue);
+
+  @override
+  String get colorSaturation => pseudo(_en.colorSaturation);
+
+  @override
+  String get colorBrightness => pseudo(_en.colorBrightness);
+
+  @override
+  String colorDegrees(int degrees) => pseudo(_en.colorDegrees(degrees));
+
+  @override
+  String colorHueSpoken(int degrees, String color) =>
+      pseudo(_en.colorHueSpoken(degrees, color));
+
+  @override
+  String get colorOcean => pseudo(_en.colorOcean);
+
+  @override
+  String get colorLagoon => pseudo(_en.colorLagoon);
+
+  @override
+  String get colorSage => pseudo(_en.colorSage);
+
+  @override
+  String get colorSand => pseudo(_en.colorSand);
+
+  @override
+  String get colorSunset => pseudo(_en.colorSunset);
+
+  @override
+  String get colorRose => pseudo(_en.colorRose);
+
+  @override
+  String get colorLavender => pseudo(_en.colorLavender);
+
+  @override
+  String get colorSlate => pseudo(_en.colorSlate);
 }
