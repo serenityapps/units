@@ -16,27 +16,27 @@ dependencies:
   serenity_billing:
     git:
       url: https://github.com/serenityapps/kit
-      ref: e273a4a3ac43e91ea385326285e5140d215a843f # kit 0.3.0
+      ref: c17964caf1c83dc95e3ee442d5992d522106df08 # kit 0.3.0
       path: packages/serenity_billing
   serenity_core:
     git:
       url: https://github.com/serenityapps/kit
-      ref: e273a4a3ac43e91ea385326285e5140d215a843f # kit 0.3.0
+      ref: c17964caf1c83dc95e3ee442d5992d522106df08 # kit 0.3.0
       path: packages/serenity_core
   serenity_text:
     git:
       url: https://github.com/serenityapps/kit
-      ref: e273a4a3ac43e91ea385326285e5140d215a843f # kit 0.3.0
+      ref: c17964caf1c83dc95e3ee442d5992d522106df08 # kit 0.3.0
       path: packages/serenity_text
   serenity_time:
     git:
       url: https://github.com/serenityapps/kit
-      ref: e273a4a3ac43e91ea385326285e5140d215a843f # kit 0.3.0
+      ref: c17964caf1c83dc95e3ee442d5992d522106df08 # kit 0.3.0
       path: packages/serenity_time
   serenity_ui:
     git:
       url: https://github.com/serenityapps/kit
-      ref: e273a4a3ac43e91ea385326285e5140d215a843f # kit 0.3.0
+      ref: c17964caf1c83dc95e3ee442d5992d522106df08 # kit 0.3.0
       path: packages/serenity_ui
 
 dev_dependencies:
@@ -47,12 +47,12 @@ dev_dependencies:
   serenity_test:
     git:
       url: https://github.com/serenityapps/kit
-      ref: e273a4a3ac43e91ea385326285e5140d215a843f # kit 0.3.0
+      ref: c17964caf1c83dc95e3ee442d5992d522106df08 # kit 0.3.0
       path: packages/serenity_test
   serenity_tool:
     git:
       url: https://github.com/serenityapps/kit
-      ref: e273a4a3ac43e91ea385326285e5140d215a843f # kit 0.3.0
+      ref: c17964caf1c83dc95e3ee442d5992d522106df08 # kit 0.3.0
       path: packages/serenity_tool
   very_good_analysis: ^10.0.0
 

@@ -6,6 +6,7 @@ All notable changes to this app are recorded here, following
 ## [Unreleased]
 
 ### Changed
+- Kit c17964c and workflows e246f9a: a `pubspec.yaml` version bump merged to main now goes to Google Play's internal track by itself, then waits for the maintainer to approve production in the run. No change in the app.
 - Kit e273a4a and workflows 58a8879: `publish=play-internal` now builds the app bundle, signs it with the upload key and uploads it to Google Play's internal track (after the maintainer approves the run). No change in the app.
 
 ## [1.0.0] - 2026-12-27
