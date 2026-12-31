@@ -54,7 +54,7 @@ dev_dependencies:
       url: https://github.com/serenityapps/kit
       ref: a0a77249fcb703fc287cd49fee15239fe725604e # kit 0.3.0
       path: packages/serenity_tool
-  very_good_analysis: ^10.0.0
+  very_good_analysis: ^11.1.0
 
 flutter:
   generate: true
